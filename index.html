@@ -37,7 +37,8 @@
   .score { font-variant-numeric: tabular-nums; font-weight: 700; }
   .row { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
   .row:first-of-type { border-top: 0; }
-  .typename { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin: 10px 0 2px; }
+  .typename { font-size: 15px; font-weight: 700; margin: 18px 0 4px; padding: 5px 10px; border-left: 4px solid currentColor; border-radius: 4px; background: color-mix(in srgb, currentColor 9%, transparent); }
+  .typename .n { font-weight: 400; font-size: 12px; opacity: .8; margin-left: 6px; }
   .bars { display: grid; grid-template-columns: 1fr 34px; gap: 2px 8px; font-size: 12px; margin-top: 8px; }
   .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 5px; }
   .bar > span { display: block; height: 100%; }
@@ -271,7 +272,7 @@ function render() {
         html += `<div class="meta" style="margin-top:4px">Alternatives by type, best first within each type${pickable ? ' (click one to see its details and use it in the stack)' : ''}</div>`;
         for (const t of L.types) {
           if (!byType[t.id]) continue;
-          html += `<div class="typename">${esc(t.name)}</div>` + byType[t.id].map(x => mine && x === r.pick
+          html += `<div class="typename" style="color:${color}">${esc(t.name)}<span class="n">${byType[t.id].length} ${byType[t.id].length === 1 ? 'solution' : 'solutions'}</span></div>` + byType[t.id].map(x => mine && x === r.pick
             ? card(x, `Your choice, used in the stack (click it again to go back to the recommended one)`, true)
             : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)} <span class="meta">– ${esc(x.s.why || '')}</span>${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
         }
