@@ -98,7 +98,7 @@ const NET_COST = 0.10;   // Section 6.2: cost weight of networking lowered when 
 const RANK = { 'ok': 0, 'own code': 1, 'not documented': 2, 'not checked': 2, 'no': 3 };
 let D, state = { ptype: 'default', scale: '10k', f: {}, wOver: {}, sel: {} };
 
-fetch('data.json').then(r => r.json()).then(data => { D = data; init(); })
+fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(data => { D = data; init(); })
   .catch(e => { document.getElementById('results').innerHTML =
     '<section class="card"><b>Could not load data.json.</b> Open the page through a web server (for example GitHub Pages), not as a local file.</section>'; });
 
