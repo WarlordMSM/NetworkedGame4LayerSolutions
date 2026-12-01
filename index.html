@@ -416,7 +416,8 @@ function tieBox(r, top) {
   const diff = o => {
     const d = [];
     if (o.e.rank !== pick.e.rank) d.push(o.e.compat.st === 'ok' ? 'works with the other picks' : `${o.e.compat.st === 'own code' ? 'trade-off' : o.e.compat.st === 'no' ? 'does not work' : 'check before use'}: ${o.e.compat.why}`);
-    if (o.e.replaced && !pick.e.replaced) d.push(`hosting changes to ${o.e.h ? o.e.h.s.name : 'none'}`);
+    if (o.e.replaced && o.e.replaced.from === o.x.s.name) d.push(`does not work with the other picks: ${o.e.replaced.why}`);
+    else if (o.e.replaced && !pick.e.replaced) d.push(`hosting changes to ${o.e.h ? o.e.h.s.name : 'none'}`);
     if (o.e.forced.H && !pick.e.forced.H) d.push(`brings its own hosting (${o.e.forced.H.part ? o.e.forced.H.part.s.name : 'removed by a filter'})`);
     const dc = o.e.cost - pick.e.cost; if (Math.abs(dc) > 5e-6) d.push(`stack cost ${dc > 0 ? '+' : '−'}${k(Math.abs(dc))} USD per 1,000 MAU`);
     return d.length ? d.join('; ') : 'same stack otherwise';
