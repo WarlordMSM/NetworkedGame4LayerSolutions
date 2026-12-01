@@ -1,0 +1,3627 @@
+{
+ "meta": {
+  "title": "Online services for multiplayer Unity games - decision framework",
+  "generated": "2026-12-01",
+  "sample": false,
+  "note": ""
+ },
+ "layers": [
+  {
+   "id": "N",
+   "name": "Real-time networking",
+   "types": [
+    {
+     "id": "N-a",
+     "name": "Networking libraries"
+    },
+    {
+     "id": "N-b",
+     "name": "Networking with vendor servers"
+    },
+    {
+     "id": "N-c",
+     "name": "Realtime servers"
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "name": "Transport and relay",
+   "types": [
+    {
+     "id": "T-a",
+     "name": "Transports"
+    },
+    {
+     "id": "T-b",
+     "name": "P2P connection and relay services"
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Server hosting",
+   "types": [
+    {
+     "id": "H-a",
+     "name": "General game server hosting"
+    },
+    {
+     "id": "H-c",
+     "name": "Product clouds"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Backend services",
+   "types": [
+    {
+     "id": "B-a",
+     "name": "Managed game backends"
+    },
+    {
+     "id": "B-b",
+     "name": "Self-hostable backends"
+    },
+    {
+     "id": "B-c",
+     "name": "Platform services"
+    }
+   ]
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "1",
+   "name": "Networking and server functionality"
+  },
+  {
+   "id": "2",
+   "name": "Performance and scalability"
+  },
+  {
+   "id": "3",
+   "name": "Backend functionality"
+  },
+  {
+   "id": "4",
+   "name": "Platform and technical compatibility"
+  },
+  {
+   "id": "5",
+   "name": "Reliability, security and compliance"
+  },
+  {
+   "id": "6",
+   "name": "Operations and life cycle"
+  },
+  {
+   "id": "7",
+   "name": "Developer experience and support"
+  },
+  {
+   "id": "8",
+   "name": "Costs"
+  },
+  {
+   "id": "9",
+   "name": "Business fit"
+  }
+ ],
+ "projectTypes": [
+  {
+   "id": "default",
+   "name": "Default (average of the four project types)",
+   "weights": {
+    "1": 0.1084,
+    "2": 0.1697,
+    "3": 0.0994,
+    "4": 0.0675,
+    "5": 0.108,
+    "6": 0.0672,
+    "7": 0.087,
+    "8": 0.1754,
+    "9": 0.1174
+   }
+  },
+  {
+   "id": "indie-coop",
+   "name": "Indie co-op game",
+   "weights": {
+    "1": 0.0656,
+    "2": 0.0383,
+    "3": 0.0383,
+    "4": 0.0656,
+    "5": 0.0383,
+    "6": 0.0656,
+    "7": 0.2229,
+    "8": 0.3113,
+    "9": 0.154
+   }
+  },
+  {
+   "id": "comp-shooter",
+   "name": "Competitive shooter",
+   "weights": {
+    "1": 0.2291,
+    "2": 0.3171,
+    "3": 0.0437,
+    "4": 0.0437,
+    "5": 0.1606,
+    "6": 0.0437,
+    "7": 0.0437,
+    "8": 0.0749,
+    "9": 0.0437
+   }
+  },
+  {
+   "id": "mobile-f2p",
+   "name": "Mobile free-to-play game",
+   "weights": {
+    "1": 0.0321,
+    "2": 0.0525,
+    "3": 0.2087,
+    "4": 0.1316,
+    "5": 0.0525,
+    "6": 0.0525,
+    "7": 0.0525,
+    "8": 0.2087,
+    "9": 0.2087
+   }
+  },
+  {
+   "id": "mmo-world",
+   "name": "Persistent online world (MMO scale)",
+   "weights": {
+    "1": 0.1068,
+    "2": 0.2711,
+    "3": 0.1068,
+    "4": 0.029,
+    "5": 0.1805,
+    "6": 0.1068,
+    "7": 0.029,
+    "8": 0.1068,
+    "9": 0.0631
+   }
+  }
+ ],
+ "filters": [
+  {
+   "id": "F1",
+   "label": "Network architecture",
+   "kind": "single",
+   "prop": "topology",
+   "layers": [
+    "N",
+    "T"
+   ],
+   "options": [
+    "Dedicated server",
+    "Client-hosted",
+    "Peer-to-peer",
+    "Shared authority"
+   ]
+  },
+  {
+   "id": "F2",
+   "label": "Local network or offline play needed",
+   "kind": "bool",
+   "prop": "lanPlay",
+   "layers": [
+    "N",
+    "T"
+   ]
+  },
+  {
+   "id": "F3",
+   "label": "Hosting preference",
+   "kind": "single",
+   "prop": "hosting",
+   "layers": [
+    "N",
+    "H",
+    "B"
+   ],
+   "options": [
+    "Managed",
+    "Self-hosted"
+   ]
+  },
+  {
+   "id": "F4",
+   "label": "Target platforms (all must be supported)",
+   "kind": "multi",
+   "prop": "platforms",
+   "layers": [
+    "N",
+    "T",
+    "H",
+    "B"
+   ],
+   "options": [
+    "PC",
+    "Console",
+    "Mobile",
+    "Web (WebGL)",
+    "VR"
+   ]
+  },
+  {
+   "id": "F5",
+   "label": "Scale per match or world",
+   "kind": "level",
+   "prop": "scale",
+   "layers": [
+    "N",
+    "H"
+   ],
+   "options": [
+    "Small rooms",
+    "Hundreds of players",
+    "MMO scale"
+   ]
+  },
+  {
+   "id": "F6",
+   "label": "Exit requirement",
+   "kind": "single",
+   "prop": "exit",
+   "layers": [
+    "N",
+    "T",
+    "H",
+    "B"
+   ],
+   "options": [
+    "Open source",
+    "Self-hostable",
+    "Data export"
+   ]
+  },
+  {
+   "id": "F7",
+   "label": "Server-authoritative logic required",
+   "kind": "bool",
+   "prop": "serverAuthority",
+   "layers": [
+    "N"
+   ]
+  },
+  {
+   "id": "F8",
+   "label": "Netcode features needed (add-on or sample at least)",
+   "kind": "multi",
+   "prop": "netcode",
+   "layers": [
+    "N"
+   ],
+   "options": [
+    "Prediction",
+    "Rollback",
+    "Lag compensation",
+    "Interest management"
+   ]
+  },
+  {
+   "id": "F9",
+   "label": "Backend features needed",
+   "kind": "multi",
+   "prop": "backend",
+   "layers": [
+    "B"
+   ],
+   "options": [
+    "Accounts",
+    "Player data",
+    "Matchmaking and lobbies",
+    "Leaderboards",
+    "Social",
+    "Chat and voice",
+    "Economy and purchases",
+    "Cloud code",
+    "Remote config"
+   ]
+  },
+  {
+   "id": "F10",
+   "label": "EU data location and data processing agreement",
+   "kind": "bool",
+   "prop": "euData",
+   "layers": [
+    "N",
+    "T",
+    "H",
+    "B"
+   ]
+  },
+  {
+   "id": "F11",
+   "label": "Server-side language",
+   "kind": "single",
+   "prop": "languages",
+   "layers": [
+    "N",
+    "B"
+   ],
+   "options": [
+    "C#",
+    "TypeScript",
+    "Go",
+    "Lua",
+    "Rust"
+   ]
+  },
+  {
+   "id": "F12",
+   "label": "Budget: max. monthly cost per MAU (USD) at the chosen scale",
+   "kind": "max",
+   "prop": "costPerMau",
+   "layers": [
+    "N",
+    "T",
+    "H",
+    "B"
+   ]
+  },
+  {
+   "id": "F13",
+   "label": "Risk tolerance: at least 1.5 years old and 2 published games",
+   "kind": "bool",
+   "prop": "mature",
+   "layers": [
+    "N",
+    "T",
+    "H",
+    "B"
+   ]
+  }
+ ],
+ "solutions": [
+  {
+   "id": "s1",
+   "name": "Unity Netcode for GameObjects",
+   "layer": "N",
+   "type": "N-a",
+   "scores": {
+    "1": 2.17,
+    "2": 1.67,
+    "4": 2.33,
+    "5": 1.67,
+    "6": 2.67,
+    "7": 2.6,
+    "8": 3.0,
+    "9": 3.0
+   },
+   "notDocumented": 4,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Interest management"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)",
+     "VR"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2021-05-06",
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: business fit (3.0), costs (3.0); weakest: performance (1.7), reliability and security (1.7)"
+  },
+  {
+   "id": "s2",
+   "name": "Mirror",
+   "layer": "N",
+   "type": "N-a",
+   "scores": {
+    "1": 2.33,
+    "2": 1.89,
+    "4": 2.0,
+    "5": 2.67,
+    "6": 2.67,
+    "7": 2.0,
+    "8": 3.0,
+    "9": 3.0
+   },
+   "notDocumented": 3,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2018-07-22",
+    "publishedGames": 1000,
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: business fit (3.0), costs (3.0); weakest: performance (1.9), platforms (2.0)"
+  },
+  {
+   "id": "s3",
+   "name": "Fish-Networking",
+   "layer": "N",
+   "type": "N-a",
+   "scores": {
+    "1": 2.5,
+    "2": 2.11,
+    "4": 2.0,
+    "5": 1.67,
+    "6": 2.33,
+    "7": 2.0,
+    "8": 3.0,
+    "9": 2.5
+   },
+   "notDocumented": 3,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2021-12-24",
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), business fit (2.5); weakest: reliability and security (1.7), platforms (2.0)"
+  },
+  {
+   "id": "s4",
+   "name": "PurrNet",
+   "layer": "N",
+   "type": "N-a",
+   "scores": {
+    "1": 2.83,
+    "2": 1.67,
+    "4": 2.5,
+    "5": 1.33,
+    "6": 2.0,
+    "7": 2.0,
+    "8": 3.0,
+    "9": 2.5
+   },
+   "notDocumented": 3,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted",
+     "Peer-to-peer",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2024-11-29",
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), networking functions (2.8); weakest: reliability and security (1.3), performance (1.7)"
+  },
+  {
+   "id": "s5",
+   "name": "Netick",
+   "layer": "N",
+   "type": "N-a",
+   "scores": {
+    "1": 2.67,
+    "2": 1.88,
+    "4": 2.5,
+    "5": 1.33,
+    "6": 1.5,
+    "7": 1.4,
+    "8": 3.0,
+    "9": 2.5
+   },
+   "notDocumented": 4,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2022-09-10",
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), networking functions (2.7); weakest: reliability and security (1.3), developer experience (1.4)"
+  },
+  {
+   "id": "s6",
+   "name": "Photon Fusion",
+   "layer": "N",
+   "type": "N-b",
+   "scores": {
+    "1": 2.67,
+    "2": 2.0,
+    "4": 1.75,
+    "5": 2.5,
+    "6": 1.5,
+    "7": 2.4,
+    "8": 1.5,
+    "9": 2.0
+   },
+   "notDocumented": 1,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 1,
+    "hosting": [
+     "Managed"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)",
+     "VR"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "euData": true,
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Per player",
+    "firstRelease": "2022-03-17",
+    "ownStack": [
+     "T"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.00313,
+      "100k": 0.00281
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0025
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0025
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.00125
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0125,
+      "100k": 0.005
+     }
+    }
+   },
+   "why": "Strongest: networking functions (2.7), reliability and security (2.5); weakest: operations and life cycle (1.5), costs (1.5)"
+  },
+  {
+   "id": "s7",
+   "name": "Coherence",
+   "layer": "N",
+   "type": "N-b",
+   "scores": {
+    "1": 2.67,
+    "2": 2.0,
+    "4": 2.0,
+    "5": 2.57,
+    "6": 1.75,
+    "7": 2.2,
+    "8": 2.5,
+    "9": 2.33
+   },
+   "notDocumented": 2,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Client-hosted",
+     "Peer-to-peer",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Interest management"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": true,
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Revenue share",
+    "publishedGames": 7,
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: networking functions (2.7), reliability and security (2.6); weakest: operations and life cycle (1.8), performance (2.0)"
+  },
+  {
+   "id": "s8",
+   "name": "Coherence",
+   "layer": "H",
+   "type": "H-c",
+   "scores": {
+    "2": 3.0,
+    "4": 2.0,
+    "5": 2.67,
+    "6": 1.75,
+    "7": 2.0,
+    "8": 1.5,
+    "9": 2.67
+   },
+   "notDocumented": 3,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": true,
+    "pricing": "Revenue share",
+    "publishedGames": 7,
+    "costPerMau": {
+     "default": {
+      "1k": 0.01028,
+      "10k": 0.01027,
+      "100k": 0.01027
+     },
+     "comp-shooter": {
+      "1k": 0.01356,
+      "10k": 0.01356,
+      "100k": 0.01356
+     },
+     "mobile-f2p": {
+      "1k": 0.00306,
+      "10k": 0.00306,
+      "100k": 0.00306
+     },
+     "mmo-world": {
+      "1k": 0.01421,
+      "10k": 0.01421,
+      "100k": 0.01421
+     }
+    }
+   },
+   "why": "Strongest: performance (3.0), business fit (2.7); weakest: costs (1.5), operations and life cycle (1.8)"
+  },
+  {
+   "id": "s9",
+   "name": "Normcore",
+   "layer": "N",
+   "type": "N-b",
+   "scores": {
+    "1": 1.8,
+    "2": 1.57,
+    "4": 3.0,
+    "5": 1.67,
+    "6": 1.86,
+    "7": 1.8,
+    "8": 2.5,
+    "9": 2.0
+   },
+   "notDocumented": 9,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)",
+     "VR"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2019-05-07",
+    "ownStack": [
+     "H"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: platforms (3.0), costs (2.5); weakest: performance (1.6), reliability and security (1.7)"
+  },
+  {
+   "id": "s10",
+   "name": "Normcore",
+   "layer": "H",
+   "type": "H-c",
+   "scores": {
+    "4": 3.0,
+    "6": 1.5,
+    "7": 3.0,
+    "8": 1.5
+   },
+   "notDocumented": 6,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2019-05-07",
+    "costPerMau": {
+     "default": {
+      "1k": 0.03675,
+      "10k": 0.0049,
+      "100k": 0.00699
+     },
+     "indie-coop": {
+      "1k": 0.049,
+      "10k": 0.0049,
+      "100k": 0.01445
+     },
+     "comp-shooter": {
+      "1k": 0.049,
+      "10k": 0.0049,
+      "100k": 0.00744
+     },
+     "mobile-f2p": {
+      "1k": 0.049,
+      "10k": 0.0049,
+      "100k": 0.00559
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0049,
+      "100k": 0.00049
+     }
+    }
+   },
+   "why": "Strongest: developer experience (3.0), platforms (3.0); weakest: operations and life cycle (1.5), costs (1.5)"
+  },
+  {
+   "id": "s11",
+   "name": "Reactor",
+   "layer": "N",
+   "type": "N-b",
+   "scores": {
+    "1": 2.0,
+    "2": 1.78,
+    "4": 2.0,
+    "5": 0.0,
+    "6": 1.57,
+    "7": 1.6,
+    "8": 3.0,
+    "9": 2.0
+   },
+   "notDocumented": 9,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Shared authority"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 1,
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Flat subscription",
+    "firstRelease": "2021-03-10",
+    "publishedGames": 4,
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: costs (3.0), business fit (2.0); weakest: reliability and security (0.0), operations and life cycle (1.6)"
+  },
+  {
+   "id": "s12",
+   "name": "Reactor",
+   "layer": "H",
+   "type": "H-c",
+   "scores": {
+    "4": 2.0,
+    "6": 1.4,
+    "7": 1.0,
+    "8": 1.0
+   },
+   "notDocumented": 8,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "pricing": "Flat subscription",
+    "firstRelease": "2021-03-10",
+    "publishedGames": 4,
+    "costPerMau": {
+     "default": {
+      "1k": 0.02,
+      "10k": 0.01145,
+      "100k": 0.01145
+     },
+     "comp-shooter": {
+      "1k": 0.02,
+      "10k": 0.01325,
+      "100k": 0.01325
+     },
+     "mobile-f2p": {
+      "1k": 0.02,
+      "10k": 0.00681,
+      "100k": 0.00681
+     },
+     "mmo-world": {
+      "1k": 0.02,
+      "10k": 0.0143,
+      "100k": 0.0143
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: platforms (2.0), operations and life cycle (1.4); weakest: developer experience (1.0), costs (1.0)"
+  },
+  {
+   "id": "s13",
+   "name": "Nakama",
+   "layer": "N",
+   "type": "N-c",
+   "scores": {
+    "1": 1.4,
+    "2": 1.33,
+    "4": 1.67,
+    "5": 2.62,
+    "6": 2.25,
+    "7": 2.2,
+    "8": 2.0,
+    "9": 2.67
+   },
+   "notDocumented": 2,
+   "props": {
+    "topology": [
+     "Dedicated server",
+     "Shared authority"
+    ],
+    "serverAuthority": true,
+    "netcode": [
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 1,
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "Console",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": true,
+    "languages": [
+     "TypeScript",
+     "Go",
+     "Lua"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2017-01-14",
+    "publishedGames": 8,
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: business fit (2.7), reliability and security (2.6); weakest: performance (1.3), networking functions (1.4)"
+  },
+  {
+   "id": "s14",
+   "name": "Nakama",
+   "layer": "H",
+   "type": "H-c",
+   "scores": {
+    "4": 1.67,
+    "5": 2.8,
+    "6": 2.2,
+    "7": 3.0,
+    "8": 0.5
+   },
+   "notDocumented": 1,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": true,
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2017-01-14",
+    "publishedGames": 8,
+    "costPerMau": {
+     "default": {
+      "1k": 0.73333,
+      "10k": 0.3,
+      "100k": 0.32667
+     },
+     "comp-shooter": {
+      "1k": 0.6,
+      "10k": 0.2,
+      "100k": 0.32
+     },
+     "mobile-f2p": {
+      "1k": 0.6,
+      "10k": 0.1,
+      "100k": 0.08
+     },
+     "mmo-world": {
+      "1k": 1.0,
+      "10k": 0.6,
+      "100k": 0.58
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: developer experience (3.0), reliability and security (2.8); weakest: costs (0.5), platforms (1.7)"
+  },
+  {
+   "id": "s15",
+   "name": "Nakama",
+   "layer": "B",
+   "type": "B-b",
+   "scores": {
+    "3": 3.0,
+    "4": 1.67,
+    "5": 2.62,
+    "6": 2.25,
+    "7": 2.5,
+    "8": 0.5,
+    "9": 2.67
+   },
+   "notDocumented": 2,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "Console",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": true,
+    "languages": [
+     "TypeScript",
+     "Go",
+     "Lua"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2017-01-14",
+    "publishedGames": 8,
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.6,
+      "10k": 0.06,
+      "100k": 0.007
+     },
+     "indie-coop": {
+      "1k": 0.6,
+      "10k": 0.06,
+      "100k": 0.006
+     },
+     "comp-shooter": {
+      "1k": 0.6,
+      "10k": 0.06,
+      "100k": 0.006
+     },
+     "mobile-f2p": {
+      "1k": 0.6,
+      "10k": 0.06,
+      "100k": 0.006
+     },
+     "mmo-world": {
+      "1k": 0.6,
+      "10k": 0.06,
+      "100k": 0.01
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: costs (0.5), platforms (1.7)"
+  },
+  {
+   "id": "s16",
+   "name": "Colyseus",
+   "layer": "N",
+   "type": "N-c",
+   "scores": {
+    "1": 1.67,
+    "2": 2.0,
+    "4": 2.0,
+    "5": 2.0,
+    "6": 2.25,
+    "7": 2.4,
+    "8": 2.0,
+    "9": 2.33
+   },
+   "notDocumented": 4,
+   "props": {
+    "topology": [
+     "Dedicated server"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Prediction",
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 2,
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable"
+    ],
+    "languages": [
+     "TypeScript"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2015-11-22",
+    "publishedGames": 3,
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: developer experience (2.4), business fit (2.3); weakest: networking functions (1.7), performance (2.0)"
+  },
+  {
+   "id": "s17",
+   "name": "Colyseus",
+   "layer": "H",
+   "type": "H-c",
+   "scores": {
+    "2": 0.0,
+    "4": 2.0,
+    "5": 2.33,
+    "6": 2.25,
+    "7": 2.5,
+    "8": 1.5,
+    "9": 2.0
+   },
+   "notDocumented": 5,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Open source",
+     "Self-hostable"
+    ],
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2015-11-22",
+    "publishedGames": 3,
+    "costPerMau": {
+     "default": {
+      "1k": 0.018,
+      "10k": 0.0054,
+      "100k": 0.00456
+     },
+     "comp-shooter": {
+      "1k": 0.018,
+      "10k": 0.0036,
+      "100k": 0.00324
+     },
+     "mobile-f2p": {
+      "1k": 0.018,
+      "10k": 0.0018,
+      "100k": 0.00126
+     },
+     "mmo-world": {
+      "1k": 0.018,
+      "10k": 0.0108,
+      "100k": 0.00918
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: developer experience (2.5), reliability and security (2.3); weakest: performance (0.0), costs (1.5)"
+  },
+  {
+   "id": "s18",
+   "name": "SpacetimeDB",
+   "layer": "N",
+   "type": "N-c",
+   "scores": {
+    "1": 1.5,
+    "2": 1.44,
+    "4": 2.5,
+    "5": 1.8,
+    "6": 2.12,
+    "7": 2.2,
+    "8": 2.5,
+    "9": 2.33
+   },
+   "notDocumented": 5,
+   "props": {
+    "topology": [
+     "Dedicated server"
+    ],
+    "lanPlay": true,
+    "serverAuthority": true,
+    "netcode": [
+     "Lag compensation",
+     "Interest management"
+    ],
+    "scale": 3,
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#",
+     "TypeScript",
+     "Rust",
+     "C++"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2023-08-02",
+    "publishedGames": 1,
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    },
+    "mature": false
+   },
+   "why": "Strongest: costs (2.5), platforms (2.5); weakest: performance (1.4), networking functions (1.5)"
+  },
+  {
+   "id": "s19",
+   "name": "SpacetimeDB",
+   "layer": "H",
+   "type": "H-c",
+   "scores": {
+    "2": 3.0,
+    "4": 2.5,
+    "5": 1.5,
+    "6": 2.12,
+    "7": 2.0,
+    "8": 1.5,
+    "9": 2.33
+   },
+   "notDocumented": 6,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2023-08-02",
+    "publishedGames": 1,
+    "costPerMau": {
+     "default": {
+      "1k": 0.025,
+      "10k": 0.00444,
+      "100k": 0.00479
+     },
+     "comp-shooter": {
+      "1k": 0.025,
+      "10k": 0.00789,
+      "100k": 0.00911
+     },
+     "mobile-f2p": {
+      "1k": 0.025,
+      "10k": 0.0025,
+      "100k": 0.0011
+     },
+     "mmo-world": {
+      "1k": 0.025,
+      "10k": 0.00295,
+      "100k": 0.00417
+     }
+    },
+    "mature": false
+   },
+   "why": "Strongest: performance (3.0), platforms (2.5); weakest: reliability and security (1.5), costs (1.5)"
+  },
+  {
+   "id": "s20",
+   "name": "Steamworks",
+   "layer": "B",
+   "type": "B-c",
+   "scores": {
+    "3": 2.0,
+    "4": 1.33,
+    "5": 1.5,
+    "6": 1.5,
+    "7": 2.0,
+    "8": 3.0,
+    "9": 2.67
+   },
+   "notDocumented": 5,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "platforms": [
+     "PC"
+    ],
+    "euData": false,
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2014-02-07",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), business fit (2.7); weakest: platforms (1.3), reliability and security (1.5)"
+  },
+  {
+   "id": "s21",
+   "name": "Epic Online Services",
+   "layer": "B",
+   "type": "B-c",
+   "scores": {
+    "2": 1.0,
+    "3": 2.0,
+    "4": 2.0,
+    "5": 1.86,
+    "6": 2.0,
+    "7": 1.75,
+    "8": 3.0,
+    "9": 2.67
+   },
+   "notDocumented": 2,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "euData": false,
+    "pricing": "Free or self-hosted",
+    "firstRelease": "2021-08-19",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), business fit (2.7); weakest: performance (1.0), developer experience (1.8)"
+  },
+  {
+   "id": "s22",
+   "name": "Edgegap",
+   "layer": "H",
+   "type": "H-a",
+   "scores": {
+    "1": 2.0,
+    "2": 2.5,
+    "4": 1.0,
+    "5": 2.33,
+    "6": 1.71,
+    "7": 2.5,
+    "8": 1.0,
+    "9": 3.0
+   },
+   "notDocumented": 3,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "pricing": "Per resource use",
+    "publishedGames": 25,
+    "costPerMau": {
+     "default": {
+      "1k": 0.01102,
+      "10k": 0.01102,
+      "100k": 0.01102
+     },
+     "comp-shooter": {
+      "1k": 0.01025,
+      "10k": 0.01025,
+      "100k": 0.01025
+     },
+     "mobile-f2p": {
+      "1k": 0.00277,
+      "10k": 0.00278,
+      "100k": 0.00277
+     },
+     "mmo-world": {
+      "1k": 0.02004,
+      "10k": 0.02004,
+      "100k": 0.02004
+     }
+    }
+   },
+   "why": "Strongest: business fit (3.0), developer experience (2.5); weakest: platforms (1.0), costs (1.0)"
+  },
+  {
+   "id": "s23",
+   "name": "Amazon GameLift",
+   "layer": "H",
+   "type": "H-a",
+   "scores": {
+    "1": 3.0,
+    "2": 3.0,
+    "4": 2.0,
+    "5": 2.4,
+    "6": 1.88,
+    "7": 3.0,
+    "8": 1.5,
+    "9": 2.33
+   },
+   "notDocumented": 0,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "euData": true,
+    "pricing": "Per resource use",
+    "firstRelease": "2021-08-27",
+    "costPerMau": {
+     "default": {
+      "1k": 0.00649,
+      "10k": 0.00649,
+      "100k": 0.00649
+     },
+     "comp-shooter": {
+      "1k": 0.00454,
+      "10k": 0.00454,
+      "100k": 0.00454
+     },
+     "mobile-f2p": {
+      "1k": 0.00164,
+      "10k": 0.00164,
+      "100k": 0.00164
+     },
+     "mmo-world": {
+      "1k": 0.01329,
+      "10k": 0.01329,
+      "100k": 0.01329
+     }
+    }
+   },
+   "why": "Strongest: developer experience (3.0), performance (3.0); weakest: costs (1.5), operations and life cycle (1.9)"
+  },
+  {
+   "id": "s24",
+   "name": "Gameye",
+   "layer": "H",
+   "type": "H-a",
+   "scores": {
+    "1": 2.0,
+    "2": 2.5,
+    "4": 2.5,
+    "5": 2.5,
+    "6": 2.0,
+    "7": 2.33,
+    "8": 1.5,
+    "9": 2.0
+   },
+   "notDocumented": 2,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "euData": true,
+    "pricing": "Per resource use",
+    "firstRelease": "2019-01-01",
+    "publishedGames": 2,
+    "costPerMau": {
+     "default": {
+      "1k": 0.00899,
+      "10k": 0.00899,
+      "100k": 0.00899
+     },
+     "comp-shooter": {
+      "1k": 0.00629,
+      "10k": 0.00629,
+      "100k": 0.00629
+     },
+     "mobile-f2p": {
+      "1k": 0.00227,
+      "10k": 0.00227,
+      "100k": 0.00227
+     },
+     "mmo-world": {
+      "1k": 0.01842,
+      "10k": 0.01842,
+      "100k": 0.01842
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: reliability and security (2.5), platforms (2.5); weakest: costs (1.5), networking functions (2.0)"
+  },
+  {
+   "id": "s25",
+   "name": "PlayFab",
+   "layer": "H",
+   "type": "H-a",
+   "scores": {
+    "1": 3.0,
+    "2": 2.5,
+    "4": 1.75,
+    "5": 2.17,
+    "6": 2.0,
+    "7": 2.0,
+    "8": 2.0,
+    "9": 2.33
+   },
+   "notDocumented": 2,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "euData": false,
+    "pricing": "Per resource use",
+    "firstRelease": "2014-09-25",
+    "publishedGames": 171,
+    "costPerMau": {
+     "default": {
+      "1k": 0.00065,
+      "10k": 0.00501,
+      "100k": 0.00819
+     },
+     "comp-shooter": {
+      "1k": 0.00152,
+      "10k": 0.00285,
+      "100k": 0.00687
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.00022,
+      "100k": 0.00173
+     },
+     "mmo-world": {
+      "1k": 0.00044,
+      "10k": 0.01196,
+      "100k": 0.01598
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: networking functions (3.0), performance (2.5); weakest: platforms (1.8), operations and life cycle (2.0)"
+  },
+  {
+   "id": "s26",
+   "name": "PlayFab",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 1.0,
+    "3": 3.0,
+    "4": 1.75,
+    "5": 2.0,
+    "6": 2.14,
+    "7": 2.0,
+    "8": 2.0,
+    "9": 2.33
+   },
+   "notDocumented": 2,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "euData": false,
+    "languages": [
+     "C#",
+     "TypeScript"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2014-09-25",
+    "publishedGames": 171,
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0001,
+      "10k": 0.0001,
+      "100k": 0.0001
+     },
+     "indie-coop": {
+      "1k": 7e-05,
+      "10k": 7e-05,
+      "100k": 7e-05
+     },
+     "comp-shooter": {
+      "1k": 7e-05,
+      "10k": 7e-05,
+      "100k": 7e-05
+     },
+     "mobile-f2p": {
+      "1k": 0.00013,
+      "10k": 0.00013,
+      "100k": 0.00013
+     },
+     "mmo-world": {
+      "1k": 0.00012,
+      "10k": 0.00012,
+      "100k": 0.00012
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: backend functions (3.0), business fit (2.3); weakest: performance (1.0), platforms (1.8)"
+  },
+  {
+   "id": "s27",
+   "name": "AccelByte Gaming Services",
+   "layer": "H",
+   "type": "H-a",
+   "scores": {
+    "1": 1.0,
+    "2": 2.5,
+    "4": 2.25,
+    "5": 2.2,
+    "6": 1.88,
+    "7": 2.0,
+    "8": 3.0,
+    "9": 2.33
+   },
+   "notDocumented": 3,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "exit": [
+     "Self-hostable",
+     "Data export"
+    ],
+    "pricing": "Per player",
+    "firstRelease": "2019-10-16",
+    "costPerMau": {
+     "default": {
+      "1k": 0.00546,
+      "10k": 0.00546,
+      "100k": 0.00546
+     },
+     "comp-shooter": {
+      "1k": 0.00636,
+      "10k": 0.00636,
+      "100k": 0.00636
+     },
+     "mobile-f2p": {
+      "1k": 0.00137,
+      "10k": 0.00137,
+      "100k": 0.00137
+     },
+     "mmo-world": {
+      "1k": 0.00865,
+      "10k": 0.00865,
+      "100k": 0.00865
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), performance (2.5); weakest: networking functions (1.0), operations and life cycle (1.9)"
+  },
+  {
+   "id": "s28",
+   "name": "AccelByte Gaming Services",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 2.0,
+    "3": 3.0,
+    "4": 2.25,
+    "5": 2.33,
+    "6": 2.0,
+    "7": 1.75,
+    "8": 2.0,
+    "9": 2.67
+   },
+   "notDocumented": 3,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable",
+     "Data export"
+    ],
+    "languages": [
+     "C#",
+     "Go",
+     "Java",
+     "Python"
+    ],
+    "pricing": "Per player",
+    "firstRelease": "2019-10-16",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.00187,
+      "100k": 0.00287
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.00121,
+      "100k": 0.00221
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.00121,
+      "100k": 0.00221
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.001
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.00506,
+      "100k": 0.00607
+     }
+    }
+   },
+   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: developer experience (1.8), performance (2.0)"
+  },
+  {
+   "id": "s29",
+   "name": "Unity Gaming Services",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 1.0,
+    "3": 3.0,
+    "4": 1.75,
+    "5": 2.17,
+    "6": 1.57,
+    "7": 2.0,
+    "8": 2.5,
+    "9": 2.67
+   },
+   "notDocumented": 4,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "languages": [
+     "C#",
+     "TypeScript"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2021-10-21",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 1e-05
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 2e-05
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 2e-05
+     }
+    }
+   },
+   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: performance (1.0), operations and life cycle (1.6)"
+  },
+  {
+   "id": "s30",
+   "name": "brainCloud",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "3": 3.0,
+    "4": 1.75,
+    "5": 2.0,
+    "6": 2.14,
+    "7": 1.75,
+    "8": 2.0,
+    "9": 2.0
+   },
+   "notDocumented": 3,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": false,
+    "languages": [
+     "TypeScript"
+    ],
+    "pricing": "Flat subscription",
+    "firstRelease": "2014-11-12",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0015,
+      "100k": 0.00028
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0015,
+      "100k": 0.00026
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0015,
+      "100k": 0.00026
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0015,
+      "100k": 0.0003
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0015,
+      "100k": 0.0003
+     }
+    }
+   },
+   "why": "Strongest: backend functions (3.0), operations and life cycle (2.1); weakest: platforms (1.8), developer experience (1.8)"
+  },
+  {
+   "id": "s31",
+   "name": "Beamable",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 0.0,
+    "3": 3.0,
+    "4": 1.67,
+    "5": 2.2,
+    "6": 1.6,
+    "7": 1.0,
+    "8": 0.0,
+    "9": 1.0
+   },
+   "notDocumented": 8,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Mobile",
+     "Web (WebGL)"
+    ],
+    "exit": [
+     "Self-hostable"
+    ],
+    "languages": [
+     "C#"
+    ],
+    "pricing": "Flat subscription",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.125,
+      "10k": 0.0595,
+      "100k": 0.01895
+     },
+     "indie-coop": {
+      "1k": 0.125,
+      "10k": 0.0595,
+      "100k": 0.01895
+     },
+     "comp-shooter": {
+      "1k": 0.125,
+      "10k": 0.0595,
+      "100k": 0.01895
+     },
+     "mobile-f2p": {
+      "1k": 0.125,
+      "10k": 0.0595,
+      "100k": 0.01895
+     },
+     "mmo-world": {
+      "1k": 0.125,
+      "10k": 0.0595,
+      "100k": 0.01895
+     }
+    }
+   },
+   "why": "Strongest: backend functions (3.0), reliability and security (2.2); weakest: performance (0.0), costs (0.0)"
+  },
+  {
+   "id": "s32",
+   "name": "LootLocker",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 2.0,
+    "3": 2.0,
+    "4": 2.5,
+    "5": 2.0,
+    "6": 1.71,
+    "7": 2.25,
+    "8": 0.5,
+    "9": 1.67
+   },
+   "notDocumented": 2,
+   "props": {
+    "hosting": [
+     "Managed",
+     "Self-hosted"
+    ],
+    "platforms": [
+     "PC",
+     "Console",
+     "Mobile",
+     "Web (WebGL)",
+     "VR"
+    ],
+    "exit": [
+     "Self-hostable",
+     "Data export"
+    ],
+    "euData": true,
+    "pricing": "Per player",
+    "firstRelease": "2022-05-11",
+    "publishedGames": 9,
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Leaderboards",
+     "Social",
+     "Economy and purchases",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0185
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0185
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0185
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0185
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0185
+     }
+    },
+    "mature": true
+   },
+   "why": "Strongest: platforms (2.5), developer experience (2.2); weakest: costs (0.5), business fit (1.7)"
+  },
+  {
+   "id": "s33",
+   "name": "Snapser",
+   "layer": "H",
+   "type": "H-a",
+   "scores": {
+    "1": 2.0,
+    "2": 2.0,
+    "4": 1.0,
+    "5": 1.5,
+    "6": 1.14,
+    "7": 1.5,
+    "8": 0.0,
+    "9": 1.33
+   },
+   "notDocumented": 8,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "pricing": "Flat subscription",
+    "costPerMau": {
+     "default": {
+      "1k": 0.10865,
+      "10k": 0.01955,
+      "100k": 0.01064
+     },
+     "comp-shooter": {
+      "1k": 0.10804,
+      "10k": 0.01894,
+      "100k": 0.01003
+     },
+     "mobile-f2p": {
+      "1k": 0.10143,
+      "10k": 0.01233,
+      "100k": 0.00342
+     },
+     "mmo-world": {
+      "1k": 0.11648,
+      "10k": 0.02738,
+      "100k": 0.01847
+     }
+    }
+   },
+   "why": "Strongest: performance (2.0), networking functions (2.0); weakest: costs (0.0), platforms (1.0)"
+  },
+  {
+   "id": "s34",
+   "name": "Snapser",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 1.0,
+    "3": 3.0,
+    "4": 1.0,
+    "5": 2.0,
+    "6": 1.29,
+    "7": 1.25,
+    "8": 0.0,
+    "9": 1.33
+   },
+   "notDocumented": 7,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "pricing": "Flat subscription",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Matchmaking and lobbies",
+     "Leaderboards",
+     "Social",
+     "Chat and voice",
+     "Economy and purchases",
+     "Cloud code",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.249,
+      "10k": 0.0249,
+      "100k": 0.00501
+     },
+     "indie-coop": {
+      "1k": 0.249,
+      "10k": 0.0249,
+      "100k": 0.00412
+     },
+     "comp-shooter": {
+      "1k": 0.249,
+      "10k": 0.0249,
+      "100k": 0.00412
+     },
+     "mobile-f2p": {
+      "1k": 0.249,
+      "10k": 0.0249,
+      "100k": 0.00249
+     },
+     "mmo-world": {
+      "1k": 0.249,
+      "10k": 0.0249,
+      "100k": 0.00932
+     }
+    }
+   },
+   "why": "Strongest: backend functions (3.0), reliability and security (2.0); weakest: costs (0.0), performance (1.0)"
+  },
+  {
+   "id": "s35",
+   "name": "Firebase",
+   "layer": "B",
+   "type": "B-a",
+   "scores": {
+    "2": 2.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 2.62,
+    "6": 2.0,
+    "7": 2.0,
+    "8": 3.0,
+    "9": 2.5
+   },
+   "notDocumented": 3,
+   "props": {
+    "hosting": [
+     "Managed"
+    ],
+    "platforms": [
+     "Mobile"
+    ],
+    "exit": [
+     "Data export"
+    ],
+    "euData": true,
+    "languages": [
+     "TypeScript",
+     "Python"
+    ],
+    "pricing": "Per resource use",
+    "firstRelease": "2016-11-14",
+    "backend": [
+     "Accounts",
+     "Player data",
+     "Cloud code",
+     "Remote config"
+    ],
+    "costPerMau": {
+     "default": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 1e-05
+     },
+     "indie-coop": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "comp-shooter": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 0.0
+     },
+     "mobile-f2p": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 1e-05
+     },
+     "mmo-world": {
+      "1k": 0.0,
+      "10k": 0.0,
+      "100k": 1e-05
+     }
+    }
+   },
+   "why": "Strongest: costs (3.0), reliability and security (2.6); weakest: backend functions (1.0), platforms (1.0)"
+  }
+ ],
+ "compat": [
+  {
+   "a": "Nakama",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Nakama",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "PlayFab",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "PlayFab",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Unity Gaming Services",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Unity Gaming Services",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Unity Gaming Services",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Unity Gaming Services",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Amazon GameLift",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "brainCloud",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "AccelByte Gaming Services",
+   "b": "other hosts",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Beamable",
+   "b": "other hosts",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Snapser",
+   "b": "other hosts",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Coherence",
+   "b": "Edgegap",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Coherence",
+   "b": "Unity Gaming Services",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Coherence",
+   "b": "Steamworks",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Coherence",
+   "b": "Epic Online Services",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Fish-Networking",
+   "b": "Edgegap",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Fish-Networking",
+   "b": "Edgegap",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Fish-Networking",
+   "b": "Unity Gaming Services",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Fish-Networking",
+   "b": "Steamworks",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Fish-Networking",
+   "b": "Epic Online Services",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Photon Fusion",
+   "b": "Edgegap",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Photon Fusion",
+   "b": "Unity Gaming Services",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Photon Fusion",
+   "b": "Steamworks",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Photon Fusion",
+   "b": "Epic Online Services",
+   "kind": "relay",
+   "status": "no"
+  },
+  {
+   "a": "Mirror",
+   "b": "Edgegap",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Mirror",
+   "b": "Steamworks",
+   "kind": "relay",
+   "status": "own code"
+  },
+  {
+   "a": "Mirror",
+   "b": "Epic Online Services",
+   "kind": "relay",
+   "status": "own code"
+  },
+  {
+   "a": "Netick",
+   "b": "Unity Gaming Services",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Netick",
+   "b": "Steamworks",
+   "kind": "relay",
+   "status": "own code"
+  },
+  {
+   "a": "Netick",
+   "b": "Epic Online Services",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Unity Netcode for GameObjects",
+   "b": "Unity Gaming Services",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "Unity Netcode for GameObjects",
+   "b": "Steamworks",
+   "kind": "relay",
+   "status": "own code"
+  },
+  {
+   "a": "PurrNet",
+   "b": "Unity Gaming Services",
+   "kind": "relay",
+   "status": "ok"
+  },
+  {
+   "a": "brainCloud",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "brainCloud",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "brainCloud",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "brainCloud",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "brainCloud",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "Firebase",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Firebase",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Firebase",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Firebase",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Firebase",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Firebase",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Unity Gaming Services",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Unity Gaming Services",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "PlayFab",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "PlayFab",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "PlayFab",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "AccelByte Gaming Services",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "AccelByte Gaming Services",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "AccelByte Gaming Services",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "AccelByte Gaming Services",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "AccelByte Gaming Services",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Beamable",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Beamable",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Beamable",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Beamable",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Beamable",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Beamable",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Snapser",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Snapser",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Snapser",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Snapser",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Snapser",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "LootLocker",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "LootLocker",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "LootLocker",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "LootLocker",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "LootLocker",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "LootLocker",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "not documented"
+  },
+  {
+   "a": "Nakama",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Nakama",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Nakama",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Nakama",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Steamworks",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Steamworks",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Steamworks",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Steamworks",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Steamworks",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Steamworks",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Epic Online Services",
+   "b": "Amazon GameLift",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Epic Online Services",
+   "b": "PlayFab",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Epic Online Services",
+   "b": "Edgegap",
+   "kind": "host",
+   "status": "ok"
+  },
+  {
+   "a": "Epic Online Services",
+   "b": "Gameye",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Epic Online Services",
+   "b": "AccelByte Gaming Services",
+   "kind": "host",
+   "status": "own code"
+  },
+  {
+   "a": "Epic Online Services",
+   "b": "Snapser",
+   "kind": "host",
+   "status": "own code"
+  }
+ ],
+ "transports": [
+  {
+   "n": "Unity Netcode for GameObjects",
+   "opt": "Unity Transport",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "default"
+  },
+  {
+   "n": "Unity Netcode for GameObjects",
+   "opt": "Unity Relay",
+   "kind": "relay",
+   "rtt": 42,
+   "support": "official add-on or sample",
+   "note": ""
+  },
+  {
+   "n": "Unity Netcode for GameObjects",
+   "opt": "Photon relay",
+   "kind": "relay",
+   "rtt": 47,
+   "support": "third-party tool",
+   "note": ""
+  },
+  {
+   "n": "Unity Netcode for GameObjects",
+   "opt": "Steam P2P (Steam Datagram Relay)",
+   "kind": "relay",
+   "rtt": null,
+   "support": "third-party tool, own code",
+   "note": "not measured"
+  },
+  {
+   "n": "Mirror",
+   "opt": "KCP",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "default"
+  },
+  {
+   "n": "Mirror",
+   "opt": "KCP encrypted",
+   "kind": "transport",
+   "rtt": 2,
+   "support": "built in",
+   "note": ""
+  },
+  {
+   "n": "Mirror",
+   "opt": "Telepathy (TCP)",
+   "kind": "transport",
+   "rtt": 3,
+   "support": "built in",
+   "note": ""
+  },
+  {
+   "n": "Mirror",
+   "opt": "Simple Web Sockets",
+   "kind": "transport",
+   "rtt": 11,
+   "support": "built in",
+   "note": "default of a WebGL build"
+  },
+  {
+   "n": "Mirror",
+   "opt": "Ignorance (ENet)",
+   "kind": "transport",
+   "rtt": -5,
+   "support": "third-party tool",
+   "note": ""
+  },
+  {
+   "n": "Mirror",
+   "opt": "Edgegap relay",
+   "kind": "relay",
+   "rtt": 30,
+   "support": "built in",
+   "note": ""
+  },
+  {
+   "n": "Mirror",
+   "opt": "EOS P2P",
+   "kind": "relay",
+   "rtt": -11,
+   "support": "third-party tool, own code",
+   "note": "direct or relay not reported"
+  },
+  {
+   "n": "Mirror",
+   "opt": "Steam P2P (Steam Datagram Relay)",
+   "kind": "relay",
+   "rtt": null,
+   "support": "third-party tool, own code",
+   "note": "hand test on two PCs"
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "Tugboat",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "default"
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "Unity Transport",
+   "kind": "transport",
+   "rtt": 37,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "Edgegap relay",
+   "kind": "relay",
+   "rtt": 48,
+   "support": "official add-on or sample",
+   "note": ""
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "Unity Relay",
+   "kind": "relay",
+   "rtt": 105,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "Photon relay",
+   "kind": "relay",
+   "rtt": 118,
+   "support": "third-party tool, own code",
+   "note": ""
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "Steam P2P (Steam Datagram Relay)",
+   "kind": "relay",
+   "rtt": null,
+   "support": "official add-on, own code",
+   "note": "hand test on two PCs"
+  },
+  {
+   "n": "Fish-Networking",
+   "opt": "EOS P2P",
+   "kind": "relay",
+   "rtt": null,
+   "support": "not possible",
+   "note": "the add-on fails in the Linux build"
+  },
+  {
+   "n": "PurrNet",
+   "opt": "UDP",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "default"
+  },
+  {
+   "n": "PurrNet",
+   "opt": "Unity Transport",
+   "kind": "transport",
+   "rtt": 7,
+   "support": "official add-on or sample",
+   "note": ""
+  },
+  {
+   "n": "PurrNet",
+   "opt": "WebSocket",
+   "kind": "transport",
+   "rtt": 2,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "PurrNet",
+   "opt": "EOS P2P",
+   "kind": "relay",
+   "rtt": 16,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "PurrNet",
+   "opt": "Unity Relay",
+   "kind": "relay",
+   "rtt": 56,
+   "support": "official add-on or sample",
+   "note": ""
+  },
+  {
+   "n": "Netick",
+   "opt": "LiteNetLib",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "default"
+  },
+  {
+   "n": "Netick",
+   "opt": "Unity Transport",
+   "kind": "transport",
+   "rtt": 29,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "Netick",
+   "opt": "Unity Transport with DTLS",
+   "kind": "transport",
+   "rtt": 28,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "Netick",
+   "opt": "EOS P2P",
+   "kind": "relay",
+   "rtt": 6,
+   "support": "official add-on, own code",
+   "note": ""
+  },
+  {
+   "n": "Netick",
+   "opt": "Unity Relay",
+   "kind": "relay",
+   "rtt": 89,
+   "support": "works (kind not stated)",
+   "note": ""
+  },
+  {
+   "n": "Netick",
+   "opt": "Photon relay",
+   "kind": "relay",
+   "rtt": 100,
+   "support": "third-party tool, own code",
+   "note": ""
+  },
+  {
+   "n": "Netick",
+   "opt": "Steam P2P (Steam Datagram Relay)",
+   "kind": "relay",
+   "rtt": null,
+   "support": "third-party tool, own code",
+   "note": "not measured"
+  },
+  {
+   "n": "Photon Fusion",
+   "opt": "own transport",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "only option"
+  },
+  {
+   "n": "Photon Fusion",
+   "opt": "Photon Cloud relay",
+   "kind": "relay",
+   "rtt": 99,
+   "support": "built in",
+   "note": "no other relay possible"
+  },
+  {
+   "n": "Coherence",
+   "opt": "own transport",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "only option"
+  },
+  {
+   "n": "Coherence",
+   "opt": "EOS relay",
+   "kind": "relay",
+   "rtt": 22,
+   "support": "official add-on or sample",
+   "note": ""
+  },
+  {
+   "n": "Coherence",
+   "opt": "Steam relay",
+   "kind": "relay",
+   "rtt": null,
+   "support": "official add-on or sample",
+   "note": "not run"
+  },
+  {
+   "n": "Coherence",
+   "opt": "Edgegap relay, Unity Relay",
+   "kind": "relay",
+   "rtt": null,
+   "support": "not possible",
+   "note": ""
+  },
+  {
+   "n": "Nakama",
+   "opt": "WebSocket (with or without TLS)",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "default"
+  },
+  {
+   "n": "Nakama",
+   "opt": "Relayed multiplayer",
+   "kind": "relay",
+   "rtt": null,
+   "support": "built in",
+   "note": "added delay not measured"
+  },
+  {
+   "n": "Nakama",
+   "opt": "TLS proxy",
+   "kind": "transport",
+   "rtt": null,
+   "support": "third-party tool",
+   "note": ""
+  },
+  {
+   "n": "Normcore",
+   "opt": "own transport",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "only option"
+  },
+  {
+   "n": "Normcore",
+   "opt": "vendor room server",
+   "kind": "relay",
+   "rtt": null,
+   "support": "built in",
+   "note": "no other relay or P2P option"
+  },
+  {
+   "n": "Reactor",
+   "opt": "TCP, RUDP, WebSocket (WebGL)",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "own transports only"
+  },
+  {
+   "n": "Colyseus",
+   "opt": "WebSocket",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "own transport only"
+  },
+  {
+   "n": "SpacetimeDB",
+   "opt": "WebSocket",
+   "kind": "transport",
+   "rtt": 0,
+   "support": "built in",
+   "note": "own transport only"
+  }
+ ]
+}
