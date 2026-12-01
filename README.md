@@ -11,7 +11,7 @@ The page recommends one solution per layer of the online stack (real-time networ
 
 ## Updating the data
 1. Change the values in the Excel files (private thesis repo).
-2. Run `python export.py <Solutions.xlsx> <this folder>` (weights, scores, filters, costs, compatibility and transport options all come from Solutions.xlsx).
+2. Run `python export.py <Solutions.xlsx> <this folder> <Cost model.xlsx>` (weights, scores, filters, costs, compatibility and transport options come from Solutions.xlsx; revenue assumptions and relay costs from Cost model.xlsx).
 3. Commit and push `data.json`. GitHub Pages updates the page; the code does not change.
 
 ## Running locally

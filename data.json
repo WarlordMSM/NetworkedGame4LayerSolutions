@@ -394,6 +394,7 @@
     "9": 3.0
    },
    "notDocumented": 4,
+   "criteriaScored": 35,
    "props": {
     "topology": [
      "Dedicated server",
@@ -472,6 +473,7 @@
     "9": 3.0
    },
    "notDocumented": 3,
+   "criteriaScored": 36,
    "props": {
     "topology": [
      "Dedicated server",
@@ -551,6 +553,7 @@
     "9": 2.5
    },
    "notDocumented": 3,
+   "criteriaScored": 36,
    "props": {
     "topology": [
      "Dedicated server",
@@ -627,6 +630,7 @@
     "9": 2.5
    },
    "notDocumented": 3,
+   "criteriaScored": 36,
    "props": {
     "topology": [
      "Dedicated server",
@@ -706,6 +710,7 @@
     "9": 2.5
    },
    "notDocumented": 4,
+   "criteriaScored": 35,
    "props": {
     "topology": [
      "Dedicated server",
@@ -781,6 +786,7 @@
     "9": 2.0
    },
    "notDocumented": 1,
+   "criteriaScored": 44,
    "props": {
     "topology": [
      "Dedicated server",
@@ -843,7 +849,8 @@
       "10k": 0.0125,
       "100k": 0.005
      }
-    }
+    },
+    "limits": "Always needs Photon Cloud for matchmaking and relay."
    },
    "why": "Strongest: networking functions (2.7), reliability and security (2.5); weakest: operations and life cycle (1.5), costs (1.5)"
   },
@@ -863,6 +870,7 @@
     "9": 2.33
    },
    "notDocumented": 2,
+   "criteriaScored": 43,
    "props": {
     "topology": [
      "Dedicated server",
@@ -941,6 +949,7 @@
     "9": 2.67
    },
    "notDocumented": 3,
+   "criteriaScored": 28,
    "props": {
     "hosting": [
      "Managed",
@@ -994,6 +1003,7 @@
     "9": 2.0
    },
    "notDocumented": 9,
+   "criteriaScored": 35,
    "props": {
     "topology": [
      "Dedicated server",
@@ -1046,7 +1056,8 @@
       "10k": 0.0,
       "100k": 0.0
      }
-    }
+    },
+    "limits": "Runs only on Normcore servers."
    },
    "why": "Strongest: platforms (3.0), costs (2.5); weakest: performance (1.6), reliability and security (1.7)"
   },
@@ -1062,6 +1073,7 @@
     "8": 1.5
    },
    "notDocumented": 6,
+   "criteriaScored": 10,
    "props": {
     "hosting": [
      "Managed",
@@ -1118,6 +1130,7 @@
     "9": 2.0
    },
    "notDocumented": 9,
+   "criteriaScored": 34,
    "props": {
     "topology": [
      "Dedicated server",
@@ -1174,6 +1187,7 @@
       "100k": 0.0
      }
     },
+    "limits": "No results for the cheating and failure tests.",
     "mature": true
    },
    "why": "Strongest: costs (3.0), business fit (2.0); weakest: reliability and security (0.0), operations and life cycle (1.6)"
@@ -1190,6 +1204,7 @@
     "8": 1.0
    },
    "notDocumented": 8,
+   "criteriaScored": 9,
    "props": {
     "hosting": [
      "Managed",
@@ -1223,6 +1238,7 @@
       "100k": 0.0143
      }
     },
+    "limits": "Reactor Cloud not tested as a host: scores from vendor documents only.",
     "mature": true
    },
    "why": "Strongest: platforms (2.0), operations and life cycle (1.4); weakest: developer experience (1.0), costs (1.0)"
@@ -1243,6 +1259,7 @@
     "9": 2.67
    },
    "notDocumented": 2,
+   "criteriaScored": 43,
    "props": {
     "topology": [
      "Dedicated server",
@@ -1320,6 +1337,7 @@
     "8": 0.5
    },
    "notDocumented": 1,
+   "criteriaScored": 16,
    "props": {
     "hosting": [
      "Managed",
@@ -1356,6 +1374,7 @@
       "100k": 0.58
      }
     },
+    "limits": "Heroic Cloud not tested as a host: scores from vendor documents only.",
     "mature": true
    },
    "why": "Strongest: developer experience (3.0), reliability and security (2.8); weakest: costs (0.5), platforms (1.7)"
@@ -1375,6 +1394,7 @@
     "9": 2.67
    },
    "notDocumented": 2,
+   "criteriaScored": 29,
    "props": {
     "hosting": [
      "Managed",
@@ -1455,6 +1475,7 @@
     "9": 2.33
    },
    "notDocumented": 4,
+   "criteriaScored": 39,
    "props": {
     "topology": [
      "Dedicated server"
@@ -1530,6 +1551,7 @@
     "9": 2.0
    },
    "notDocumented": 5,
+   "criteriaScored": 21,
    "props": {
     "hosting": [
      "Managed",
@@ -1564,6 +1586,7 @@
       "100k": 0.00918
      }
     },
+    "limits": "Colyseus Cloud not tested as a host: scores from vendor documents only.",
     "mature": true
    },
    "why": "Strongest: developer experience (2.5), reliability and security (2.3); weakest: performance (0.0), costs (1.5)"
@@ -1584,6 +1607,7 @@
     "9": 2.33
    },
    "notDocumented": 5,
+   "criteriaScored": 40,
    "props": {
     "topology": [
      "Dedicated server"
@@ -1660,6 +1684,7 @@
     "9": 2.33
    },
    "notDocumented": 6,
+   "criteriaScored": 25,
    "props": {
     "hosting": [
      "Managed",
@@ -1712,6 +1737,7 @@
     "9": 2.67
    },
    "notDocumented": 5,
+   "criteriaScored": 22,
    "props": {
     "hosting": [
      "Managed"
@@ -1757,7 +1783,8 @@
       "10k": 0.0,
       "100k": 0.0
      }
-    }
+    },
+    "limits": "Only for games sold on Steam (PC)."
    },
    "why": "Strongest: costs (3.0), business fit (2.7); weakest: platforms (1.3), reliability and security (1.5)"
   },
@@ -1777,6 +1804,7 @@
     "9": 2.67
    },
    "notDocumented": 2,
+   "criteriaScored": 27,
    "props": {
     "hosting": [
      "Managed"
@@ -1826,7 +1854,8 @@
       "10k": 0.0,
       "100k": 0.0
      }
-    }
+    },
+    "limits": "Player data stored in the US only (no EU location)."
    },
    "why": "Strongest: costs (3.0), business fit (2.7); weakest: performance (1.0), developer experience (1.8)"
   },
@@ -1846,6 +1875,7 @@
     "9": 3.0
    },
    "notDocumented": 3,
+   "criteriaScored": 24,
    "props": {
     "hosting": [
      "Managed"
@@ -1893,6 +1923,7 @@
     "9": 2.33
    },
    "notDocumented": 0,
+   "criteriaScored": 24,
    "props": {
     "hosting": [
      "Managed",
@@ -1925,7 +1956,8 @@
       "10k": 0.01329,
       "100k": 0.01329
      }
-    }
+    },
+    "limits": "Not tested as a host: scores from vendor documents only."
    },
    "why": "Strongest: developer experience (3.0), performance (3.0); weakest: costs (1.5), operations and life cycle (1.9)"
   },
@@ -1945,6 +1977,7 @@
     "9": 2.0
    },
    "notDocumented": 2,
+   "criteriaScored": 25,
    "props": {
     "hosting": [
      "Managed",
@@ -1999,6 +2032,7 @@
     "9": 2.33
    },
    "notDocumented": 2,
+   "criteriaScored": 29,
    "props": {
     "hosting": [
      "Managed"
@@ -2052,6 +2086,7 @@
     "9": 2.33
    },
    "notDocumented": 2,
+   "criteriaScored": 29,
    "props": {
     "hosting": [
      "Managed"
@@ -2130,6 +2165,7 @@
     "9": 2.33
    },
    "notDocumented": 3,
+   "criteriaScored": 28,
    "props": {
     "hosting": [
      "Managed",
@@ -2182,6 +2218,7 @@
     "9": 2.67
    },
    "notDocumented": 3,
+   "criteriaScored": 28,
    "props": {
     "hosting": [
      "Managed",
@@ -2260,6 +2297,7 @@
     "9": 2.67
    },
    "notDocumented": 4,
+   "criteriaScored": 27,
    "props": {
     "hosting": [
      "Managed"
@@ -2332,6 +2370,7 @@
     "9": 2.0
    },
    "notDocumented": 3,
+   "criteriaScored": 28,
    "props": {
     "hosting": [
      "Managed",
@@ -2409,6 +2448,7 @@
     "9": 1.0
    },
    "notDocumented": 8,
+   "criteriaScored": 23,
    "props": {
     "hosting": [
      "Managed",
@@ -2483,6 +2523,7 @@
     "9": 1.67
    },
    "notDocumented": 2,
+   "criteriaScored": 28,
    "props": {
     "hosting": [
      "Managed",
@@ -2558,6 +2599,7 @@
     "9": 1.33
    },
    "notDocumented": 8,
+   "criteriaScored": 23,
    "props": {
     "hosting": [
      "Managed"
@@ -2607,6 +2649,7 @@
     "9": 1.33
    },
    "notDocumented": 7,
+   "criteriaScored": 24,
    "props": {
     "hosting": [
      "Managed"
@@ -2672,6 +2715,7 @@
     "9": 2.5
    },
    "notDocumented": 3,
+   "criteriaScored": 28,
    "props": {
     "hosting": [
      "Managed"
@@ -2721,7 +2765,8 @@
       "10k": 0.0,
       "100k": 1e-05
      }
-    }
+    },
+    "limits": "No matchmaker or lobbies: matchmaking needs own code, for example cloud functions."
    },
    "why": "Strongest: costs (3.0), reliability and security (2.6); weakest: backend functions (1.0), platforms (1.0)"
   }
@@ -3623,5 +3668,46 @@
    "support": "built in",
    "note": "own transport only"
   }
- ]
+ ],
+ "revenue": {
+  "arpdau": [
+   0.01,
+   0.0729
+  ],
+  "days": 30,
+  "dauMau": {
+   "indie-coop": 0.0643,
+   "comp-shooter": 0.0643,
+   "mobile-f2p": 0.0798,
+   "mmo-world": 0.0643,
+   "default": 0.068175
+  }
+ },
+ "relayCost": {
+  "Unity Relay": {
+   "1k": 0.0,
+   "10k": 0.000471,
+   "100k": 0.002105
+  },
+  "Edgegap relay": {
+   "1k": 0.0,
+   "10k": 0.0008,
+   "100k": 0.00048
+  },
+  "Steam Datagram Relay": {
+   "1k": 0.0,
+   "10k": 0.0,
+   "100k": 0.0
+  },
+  "EOS P2P relay": {
+   "1k": 0.0,
+   "10k": 0.0,
+   "100k": 0.0
+  },
+  "Photon Cloud (Fusion)": {
+   "1k": 0.0,
+   "10k": 0.0,
+   "100k": 0.0025
+  }
+ }
 }

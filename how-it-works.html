@@ -56,10 +56,11 @@
     <li><b>Project type sets the weights.</b> The user chooses one of five project types. Each type has its own weights for the nine evaluation dimensions (table below). The weights come from pairwise comparisons (Analytic Hierarchy Process).</li>
     <li><b>Scale sets the costs.</b> The user chooses the number of monthly active users (MAU). The costs of each solution are calculated for that scale from its public price list and a usage profile, and shown in USD per 1,000 MAU and month.</li>
     <li><b>Filters remove what does not fit (optional).</b> Thirteen filter questions (F1–F13), for example network architecture, target platforms, hosting preference, needed backend features, EU data location, budget or risk tolerance. A solution that clearly does not meet a filter is removed. If the needed fact is not documented, the solution is kept and marked, so the team can check it.</li>
-    <li><b>Scores.</b> Every solution has a score from 0 to 3 in each of the nine dimensions. A dimension score is the average of its criteria (measured values, documented features and judged criteria, each converted to 0–3). The total score is the weighted sum of the dimension scores.</li>
-    <li><b>Pick per layer.</b> The solution with the highest total score in each layer is recommended; the others are listed by score. The user can click an alternative to use it in the stack instead.</li>
+    <li><b>Scores.</b> Every solution has a score from 0 to 3 in each of the nine dimensions. A dimension score is the average of its criteria (measured values, documented features and judged criteria, each converted to 0–3). The total score is the weighted average of the dimension scores. Each solution shows how many criteria its score rests on. Almost all networking solutions are free, so when the paid ones cost less than 10% of an average backend, the cost weight of the networking layer is lowered in that proportion.</li>
+    <li><b>Pick per layer.</b> The solution with the highest total score in each layer is recommended; the others are listed by score. Solutions less than 0.05 below the best count as <b>equal picks</b>: among them the stack takes the one that works best with the other picks, then the cheaper one, then the higher score, and the tool shows what each equal pick would change. The user can click an alternative to use it in the stack instead.</li>
     <li><b>Compatibility check.</b> The tool checks that the picks work together: a product cloud is used only with its own networking solution, and each backend–hosting pair is rated from vendor documentation as officially supported, possible with own code (a trade-off), not possible, or not documented. A pair that does not work is replaced by the next one that does.</li>
-    <li><b>Costs.</b> The costs of the layers are added up for the stack.</li>
+    <li><b>Costs against revenue.</b> The costs of the layers are added up for the stack and compared with the revenue of a game with median revenue (ARPDAU USD 0.01). If the stack takes more than half of it, the tool warns and names a cheaper alternative that scores almost as well.</li>
+    <li><b>Strengths and limits.</b> Each solution shows the dimensions where it is the best of its layer and its known limits, for example "only for games sold on Steam" or "scored from vendor documents only".</li>
   </ol>
 </section>
 
@@ -88,10 +89,10 @@
   <div class="table-wrap">
   <table>
     <tr><th>Project type</th><th>Networking</th><th>Hosting</th><th>Backend</th><th class="num">USD per 1,000 MAU and month</th></tr>
-    <tr><td>Default</td><td>Mirror (2.47)</td><td>Amazon GameLift (2.39)</td><td>AccelByte Gaming Services (2.23)</td><td class="num">8.36</td></tr>
-    <tr><td>Indie co-op</td><td>Unity Netcode for GameObjects (2.68) with Unity Relay</td><td>Not needed (hosted by a player)</td><td>Steamworks (2.36)</td><td class="num">0.47</td></tr>
-    <tr><td>Competitive shooter</td><td>Mirror (2.31)</td><td>Amazon GameLift (2.65)</td><td>Nakama on Heroic Cloud (2.17)</td><td class="num">64.54</td></tr>
-    <tr><td>Mobile free-to-play</td><td>Unity Netcode for GameObjects (2.63)</td><td>AccelByte Multiplayer Servers (2.39)</td><td>AccelByte Gaming Services (2.40)</td><td class="num">1.37</td></tr>
+    <tr><td>Default</td><td>Mirror (2.36)</td><td>Amazon GameLift (2.39)</td><td>AccelByte Gaming Services (2.23)</td><td class="num">8.36</td></tr>
+    <tr><td>Indie co-op</td><td>Unity Netcode for GameObjects (2.52) with Unity Relay</td><td>Not needed (hosted by a player)</td><td>Steamworks (2.36)</td><td class="num">0.47</td></tr>
+    <tr><td>Competitive shooter</td><td>coherence (2.29)</td><td>Amazon GameLift (2.65)</td><td>AccelByte Gaming Services (2.16)</td><td class="num">5.75</td></tr>
+    <tr><td>Mobile free-to-play</td><td>Unity Netcode for GameObjects (2.50)</td><td>AccelByte Multiplayer Servers (2.39)</td><td>AccelByte Gaming Services (2.40)</td><td class="num">1.37</td></tr>
     <tr><td>Persistent world (MMO)</td><td>Mirror (2.41)</td><td>Amazon GameLift (2.49)</td><td>AccelByte Gaming Services (2.23)</td><td class="num">18.35</td></tr>
   </table>
   </div>
@@ -99,15 +100,15 @@
 
   <h3>Main points</h3>
   <ul>
-    <li><b>Networking:</b> free libraries win for every project type. All networking solutions score close to each other on performance, so the libraries win on costs and business fit. The margins are small; coherence is the best networking solution with vendor servers in every profile.</li>
+    <li><b>Networking:</b> free libraries are picked for four of the five profiles, also with the lowered cost weight, because they score well on business fit, operations and reliability and all networking solutions are close on performance. For the shooter, coherence, Mirror and Photon Fusion are equal picks, and coherence has the highest score. Paid networking leads in platform compatibility (Normcore) and in the tests of visible corrections and hit agreement (Photon Fusion, Normcore).</li>
     <li><b>Hosting:</b> Amazon GameLift is picked for the default, the shooter and the persistent world. AccelByte Multiplayer Servers wins for the mobile game because its servers are cheap for short sessions. The co-op game needs no hosting.</li>
-    <li><b>Backend:</b> the closest layer; the second place is never more than 0.07 behind. Steamworks for the co-op game serves only games sold on Steam; Epic Online Services and Firebase are almost equal and work on all platforms.</li>
+    <li><b>Backend:</b> the closest layer, with equal picks in four profiles. AccelByte Gaming Services is picked for all profiles except the co-op game. For the shooter it is taken over Nakama (0.01 higher) because it costs USD 1.21 instead of USD 60 per 1,000 MAU. Steamworks for the co-op game serves only games sold on Steam; Epic Online Services and Firebase are equal picks and work on all platforms.</li>
     <li><b>Compatibility:</b> no recommended stack has a pair that does not work or needs own code.</li>
-    <li><b>Costs:</b> the shooter stack is expensive mainly because of the fixed fee of Heroic Cloud. With AccelByte Gaming Services as the backend, the same stack costs USD 5.75.</li>
+    <li><b>Costs:</b> the persistent world takes 95% of the revenue of a game with median revenue, almost all for game servers, and the tool warns about it. The other stacks take at most 41% (the default stack).</li>
   </ul>
 
   <h3>Sensitivity check</h3>
-  <p>Each of the nine weights was lowered and raised by 25%, one at a time (90 runs over the five project types). The hosting pick never changed, and the whole stack stayed the same in 73 runs. The default and the co-op game did not change at all. The shooter changed in 12 of 18 runs: Mirror and coherence are almost equal, and so are Nakama and AccelByte Gaming Services, so for the shooter the framework offers two equal options in these layers.</p>
+  <p>Each of the nine weights was lowered and raised by 25%, one at a time (90 runs over the five project types). The hosting pick never changed, and the whole stack stayed the same in 82 runs. The default and the co-op game did not change at all. The changes are between equal picks or close to them: Unity Netcode for GameObjects and Mirror for the mobile game (3 runs), AccelByte Gaming Services and brainCloud for the persistent world (4 runs), and Nakama for the shooter when costs weigh less (1 run).</p>
 </section>
 
 <section>

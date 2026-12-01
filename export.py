@@ -1,11 +1,12 @@
 """Export the framework data from the thesis Excel files to data.json for the web page.
 
 Usage (from the Thesis repo):
-    python export.py <Solutions.xlsx> <output folder of NetworkedGame4LayerSolutions>
+    python export.py <Solutions.xlsx> <output folder of NetworkedGame4LayerSolutions> [<Cost model.xlsx>]
+    With the cost model, the page also gets the revenue assumptions (Section 5.2) and the relay costs of the co-op game.
 
 Expected sheets (added to the Excel files when the scoring starts):
   Solutions.xlsx
-    - "Scores":     Solution | Layer (N/T/H/B) | Type (e.g. N-a) | D1 .. D9 (0-3, empty = not documented) | Not documented | Why (one line)
+    - "Scores":     Solution | Layer (N/T/H/B) | Type (e.g. N-a) | D1 .. D9 (0-3, empty = not documented) | Not documented | Criteria scored | Why (one line)
     - "Properties": Solution | Layer | topology | lanPlay | hosting | platforms | scale | exit | serverAuthority |
                     netcode | backend | euData | languages | pricing | firstRelease | publishedGames | ownStack |
                     cost <default | project type id> <1k | 10k | 100k> ...
@@ -25,6 +26,9 @@ from openpyxl import load_workbook
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')
 LISTS = {'topology', 'hosting', 'platforms', 'exit', 'netcode', 'backend', 'languages', 'ownStack'}
 BOOLS = {'lanPlay', 'serverAuthority', 'euData'}
+ARPDAU = [0.01, 0.0729]  # Section 5.2: median and upper quartile (GameAnalytics, 2026)
+PROFILE_IDS = {'Indie co-op': 'indie-coop', 'Competitive shooter': 'comp-shooter', 'Mobile free-to-play': 'mobile-f2p',
+               'MMO-scale persistent world': 'mmo-world', 'Default (mean of the four)': 'default'}
 
 
 def rows(ws):
@@ -69,7 +73,19 @@ def ahp_types(wb):
     return [{'id': 'default', 'name': 'Default (average of the four project types)', 'weights': {str(d + 1): round(dflt[d], 4) for d in range(9)}}] + out
 
 
-def main(sol_path, out_dir):
+def cost_model(path):
+    """Revenue per MAU inputs (DAU/MAU per project type) and relay costs per MAU (co-op) from Cost model.xlsx."""
+    wb = load_workbook(path, data_only=True)
+    ws = wb['Profiles']; head = [c.value for c in ws[1]]
+    dau = next(r for r in ws.iter_rows(values_only=True) if r[0] == 'DAU / MAU')
+    revenue = {'arpdau': ARPDAU, 'days': 30, 'dauMau': {PROFILE_IDS[h]: float(dau[i]) for i, h in enumerate(head) if h in PROFILE_IDS}}
+    relay = {}
+    for r in list(wb['Relay costs (co-op)'].iter_rows(values_only=True))[1:]:
+        if r[0]: relay[r[0]] = {'1k': (r[1] or 0) / 1000, '10k': (r[2] or 0) / 10000, '100k': (r[3] or 0) / 100000}
+    return revenue, relay
+
+
+def main(sol_path, out_dir, cost_path=None):
     base = json.load(open(TEMPLATE, encoding='utf-8'))
     wb = load_workbook(sol_path, data_only=True)
     props = {(r['Solution'], r['Layer']): r for r in rows(wb['Properties']) if r.get('Layer') in ('N', 'T', 'H', 'B')}
@@ -93,7 +109,7 @@ def main(sol_path, out_dir):
             pr['mature'] = (datetime.datetime.now() - fr).days >= 548 and int(pg) >= 2
         scores = {str(d): float(r[f'D{d}']) for d in range(1, 10) if r.get(f'D{d}') not in (None, '')}
         sols.append({'id': f's{i}', 'name': r['Solution'], 'layer': r['Layer'], 'type': r['Type'],
-                     'scores': scores, 'notDocumented': int(r.get('Not documented') or 0),
+                     'scores': scores, 'notDocumented': int(r.get('Not documented') or 0), 'criteriaScored': int(r.get('Criteria scored') or 0),
                      'props': pr, 'why': r.get('Why') or ''})
     types = ahp_types(load_workbook(sol_path))
     # compatibility pairs (Section 4.5): relay options of a netcode and backend-host pairs
@@ -112,6 +128,8 @@ def main(sol_path, out_dir):
         tro.append({'n': r['Networking solution'], 'opt': r['Option'], 'kind': r.get('Kind'), 'rtt': r.get('Added RTT (ms)'), 'support': r.get('Support'), 'note': r.get('Note') or ''})
     base['transports'] = tro
     base['solutions'], base['projectTypes'] = sols, types
+    if cost_path:
+        base['revenue'], base['relayCost'] = cost_model(cost_path)
     base['meta'].update({'generated': datetime.date.today().isoformat(), 'sample': False, 'note': ''})
     out = os.path.join(out_dir, 'data.json')
     json.dump(base, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -119,5 +137,5 @@ def main(sol_path, out_dir):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3: sys.exit(__doc__)
+    if len(sys.argv) not in (3, 4): sys.exit(__doc__)
     main(*sys.argv[1:])

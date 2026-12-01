@@ -59,6 +59,13 @@
   table.tr td, table.tr th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   table.tr th { font-weight: 600; color: #555; }
   table.tr td.num { text-align: right; white-space: nowrap; }
+  .tie { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 0 0 10px; }
+  .eq { font-size: 11px; font-weight: 700; color: #334155; background: #e2e8f0; border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
+  .good { color: #166534; font-size: 12px; }
+  .lim { color: var(--warn); font-size: 12px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+  .stack span { border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: 13px; }
+  .stack b { color: #fff; border-radius: 4px; padding: 0 5px; margin-right: 5px; font-size: 12px; }
   footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 24px 30px; }
 </style>
 </head>
@@ -86,6 +93,9 @@
 
 <script>
 const COLORS = { N: 'var(--N)', T: 'var(--T)', H: 'var(--H)', B: 'var(--B)' };
+const TIE = 0.05;        // Section 6.2: picks less than 0.05 apart count as equal
+const NET_COST = 0.10;   // Section 6.2: cost weight of networking lowered when paid netcode costs less than 10% of the average backend
+const RANK = { 'ok': 0, 'own code': 1, 'not documented': 2, 'not checked': 2, 'no': 3 };
 let D, state = { ptype: 'default', scale: '10k', f: {}, wOver: {}, sel: {} };
 
 fetch('data.json').then(r => r.json()).then(data => { D = data; init(); })
@@ -95,7 +105,7 @@ fetch('data.json').then(r => r.json()).then(data => { D = data; init(); })
 function init() {
   document.getElementById('title').textContent = D.meta.title;
   if (D.meta.sample) { const s = document.getElementById('sample'); s.hidden = false; s.textContent = D.meta.note; }
-  document.getElementById('foot').textContent = 'Data generated ' + D.meta.generated + '. Scores 0–3 per dimension; total = weighted average of the documented dimensions.';
+  document.getElementById('foot').textContent = 'Data generated ' + D.meta.generated + '. Scores 0–3 per dimension; total = weighted average of the documented dimensions. Picks less than ' + TIE + ' apart count as equal.';
   const sel = document.getElementById('ptype');
   sel.innerHTML = D.projectTypes.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
   sel.onchange = () => { state.ptype = sel.value; render(); };
@@ -169,13 +179,110 @@ function costOf(s) {
   const t = c[state.ptype] !== undefined ? c[state.ptype] : c.default;
   return t ? t[state.scale] : undefined;
 }
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
 
 function weights() { return state.wOver[state.ptype] || D.projectTypes.find(p => p.id === state.ptype).weights; }
 
+// Paid networking solutions cost little next to a backend; if their mean cost is below 10% of the mean backend cost,
+// the cost dimension of the networking layer counts only in that proportion (Section 6.2).
+function netCostRatio() {
+  const paid = D.solutions.filter(s => s.layer === 'N' && (s.props || {}).pricing && s.props.pricing !== 'Free or self-hosted').map(costOf).filter(v => v !== undefined);
+  const back = D.solutions.filter(s => s.layer === 'B').map(costOf).filter(v => v !== undefined);
+  if (!paid.length || !back.length || avg(back) <= 0) return null;
+  return avg(paid) / avg(back);
+}
+function layerWeights(layer) {
+  const w = { ...weights() };
+  if (layer === 'N') { const r = netCostRatio(); if (r !== null && r < NET_COST && w['8'] !== undefined) w['8'] *= r; }
+  return w;
+}
+
 function total(s) {
-  const w = weights(); let sum = 0, ws = 0;
+  const w = layerWeights(s.layer); let sum = 0, ws = 0;
   for (const d in s.scores) { if (w[d] !== undefined) { sum += w[d] * s.scores[d]; ws += w[d]; } }
   return ws ? sum / ws : 0;
+}
+
+// relay of a co-op game: the first relay of the netcode that is built in or an official add-on (Table 4.4)
+function coopRelay(n) {
+  if (!n) return null;
+  const o = (D.transports || []).find(x => x.n === n.s.name && x.kind === 'relay' && /^built in|^official add-on or sample$/.test(String(x.support)));
+  if (!o) return null;
+  const key = Object.keys(D.relayCost || {}).find(k => k.split(' ')[0].toLowerCase() === o.opt.split(' ')[0].toLowerCase());
+  return { name: o.opt, cost: key ? D.relayCost[key][state.scale] : undefined };
+}
+
+// hosting and the other picks (Section 6.2): a product cloud hosts only its own netcode; backend-host pairs from the compatibility table
+function hostStatus(n, h, b) {
+  if (!h) return { st: 'ok' };
+  if (n && h.s.type === 'H-c' && h.s.name !== n.s.name) return { st: 'no', why: `${h.s.name} hosts only its own server, not ${n.s.name}` };
+  if (b && b.s.name !== h.s.name) {
+    const hp = (D.compat || []).filter(c => c.kind === 'host' && c.a === b.s.name);
+    const p = hp.find(c => c.b === h.s.name) || hp.find(c => c.b === 'other hosts');
+    if (!p) return { st: 'not checked', why: `${b.s.name} with ${h.s.name}: not checked` };
+    return { st: p.status, why: `${b.s.name} starting servers on ${h.s.name}: ${p.status === 'ok' ? 'officially supported' : p.status === 'own code' ? 'needs own code or a community add-on' : p.status === 'no' ? 'not possible' : 'not documented'}` };
+  }
+  return { st: 'ok' };
+}
+
+// one stack: the netcode brings its own parts, a host that does not work is replaced unless the user chose it
+function evalStack(R, n, h, b, coop) {
+  const forced = {};
+  if (n) for (const ol of ((n.s.props || {}).ownStack || [])) {
+    const o = R[ol]; if (!o) continue;
+    const part = o.kept.find(x => x.s.name === n.s.name); forced[ol] = { part: part || null, missing: !part };
+  }
+  let h1 = h, compat = { st: 'ok' }, replaced = null, relay = null;
+  if (coop) { h1 = null; relay = coopRelay(n); }
+  else if (forced.H) h1 = forced.H.part;
+  else if (h1) {
+    compat = hostStatus(n, h1, b);
+    if (compat.st === 'no' && !R.H.chosen) {
+      const alt = R.H.kept.find(x => hostStatus(n, x, b).st !== 'no');
+      replaced = { from: h1.s.name, why: compat.why }; h1 = alt || null; compat = alt ? hostStatus(n, alt, b) : compat;
+    }
+  }
+  const parts = [n, h1, b].filter(Boolean);
+  let cost = 0, known = true;
+  for (const x of parts) { const c = costOf(x.s); if (c === undefined) known = false; else cost += c; }
+  if (relay) { if (relay.cost === undefined) known = false; else cost += relay.cost; }
+  return { n, h: h1, b, forced, compat, replaced, relay, cost, known, rank: RANK[compat.st] ?? 2, score: parts.reduce((a, x) => a + x.t, 0) };
+}
+const better = (a, b) => a.rank !== b.rank ? a.rank < b.rank : Math.abs(a.cost - b.cost) > 1e-9 ? a.cost < b.cost : a.score > b.score;
+
+function compute(sel) {
+  const R = {};
+  for (const L of D.layers) {
+    const all = D.solutions.filter(s => s.layer === L.id).map(s => ({ s, t: total(s), c: check(s) }));
+    R[L.id] = { all, kept: all.filter(x => x.c.ok).sort((a, b) => b.t - a.t), removed: all.filter(x => !x.c.ok), pick: null, forcedBy: null };
+  }
+  const coop = state.ptype === 'indie-coop';
+  // equal picks: everything less than TIE below the best of the layer; the user's choice fixes a layer
+  for (const id of ['N', 'H', 'B']) {
+    const r = R[id]; if (!r) continue;
+    r.ties = r.kept.filter(x => r.kept[0].t - x.t < TIE);
+    const mine = sel[id] && r.kept.find(x => x.s.name === sel[id]); r.chosen = !!mine;
+    r.cand = mine ? [mine] : r.ties.length ? r.ties : [null];
+  }
+  if (coop) R.H.cand = [null];
+  // among equal picks the stack takes the one that works best with the other picks, then the cheaper one, then the higher score
+  let best = null;
+  for (const n of R.N.cand) for (const h of R.H.cand) for (const b of R.B.cand) {
+    const e = evalStack(R, n, h, b, coop); if (!best || better(e, best)) best = e;
+  }
+  R.N.pick = best.n; R.B.pick = best.b; R.H.pick = best.h; R.H.compat = best.compat; R.H.replaced = best.replaced;
+  if (coop) R.H.coop = true;
+  for (const ol in best.forced) { R[ol].pick = best.forced[ol].part; R[ol].forcedBy = best.n.s.name; R[ol].missing = best.forced[ol].missing; }
+  // what each equal pick would change in the stack
+  for (const id of ['N', 'H', 'B']) {
+    const r = R[id]; if (!r || r.forcedBy || (coop && id === 'H') || r.ties.length < 2) continue;
+    r.tieInfo = r.ties.map(x => {
+      const p = { N: best.n, H: best.h, B: best.b }; p[id] = x;
+      return { x, e: evalStack(R, p.N, coop ? null : p.H, p.B, coop) };
+    });
+  }
+  R.stack = best;
+  return R;
 }
 
 function render() {
@@ -189,50 +296,11 @@ function render() {
     wt.querySelectorAll('[data-w]').forEach(e => { const v = Math.max(0, parseFloat(e.value) || 0); o[e.dataset.w] = v; s += v; });
     if (s > 0) { for (const k in o) o[k] = o[k] / s; state.wOver[state.ptype] = o; render(); }
   }));
-  // 1. rank every layer across its types
-  const R = {};
-  for (const L of D.layers) {
-    const all = D.solutions.filter(s => s.layer === L.id).map(s => ({ s, t: total(s), c: check(s) }));
-    R[L.id] = { all, kept: all.filter(x => x.c.ok).sort((a, b) => b.t - a.t), removed: all.filter(x => !x.c.ok), pick: null, forcedBy: null };
-  }
-  // 2. picks; a solution that works only with its own stack brings its own parts in the other layers
-  for (const L of D.layers) {
-    const r = R[L.id]; if (r.pick || !r.kept.length) continue;
-    const mine = state.sel[L.id] && r.kept.find(x => x.s.name === state.sel[L.id]);
-    r.pick = mine || r.kept[0]; r.chosen = !!mine;
-    for (const ol of ((r.pick.s.props || {}).ownStack || [])) {
-      const o = R[ol]; if (!o) continue;
-      const part = o.kept.find(x => x.s.name === r.pick.s.name);
-      o.pick = part || null; o.forcedBy = r.pick.s.name; o.missing = !part;
-    }
-  }
-  // 3. compatibility check (Section 6.2): keep the netcode; between hosting and backend keep the backend
+  const rec = compute({});            // the recommended stack
+  const R = compute(state.sel);       // the stack with the user's choices
   const coop = state.ptype === 'indie-coop';
-  const N = R.N && R.N.pick, H = R.H && R.H.pick, B = R.B && R.B.pick;
-  function hostOk(h) {
-    if (!h) return { st: 'ok' };
-    if (N && h.s.type === 'H-c' && h.s.name !== N.s.name) return { st: 'no', why: `${h.s.name} hosts only its own server, not ${N.s.name}` };
-    if (B && B.s.name !== h.s.name && !(B.s.name === 'Nakama' && h.s.name === 'Nakama')) {
-      const hp = (D.compat || []).filter(c => c.kind === 'host' && c.a === B.s.name);
-      const p = hp.find(c => c.b === h.s.name) || hp.find(c => c.b === 'other hosts');
-      if (!p) return { st: 'not checked', why: `${B.s.name} with ${h.s.name}: not checked` };
-      return { st: p.status, why: `${B.s.name} starting servers on ${h.s.name}: ${p.status === 'ok' ? 'officially supported' : p.status === 'own code' ? 'needs own code or a community add-on' : p.status === 'no' ? 'not possible' : 'not documented'}` };
-    }
-    return { st: 'ok' };
-  }
-  if (R.H) {
-    if (coop) { R.H.pick = null; R.H.coop = true; }
-    else if (H && !R.H.forcedBy) {
-      let c = hostOk(H);
-      if (c.st === 'no' && !R.H.chosen) {
-        const alt = R.H.kept.find(x => hostOk(x).st !== 'no');
-        R.H.replaced = { from: H.s.name, why: c.why }; R.H.pick = alt || null; c = alt ? hostOk(alt) : c;
-      }
-      R.H.compat = c;
-    }
-  }
-  // 4. output
-  const out = [];
+  const notes = strengths();
+  const out = [stackCard(R, coop)];
   for (const L of D.layers) {
     const r = R[L.id], color = COLORS[L.id];
     let html = `<section class="card"><div class="layerhead"><span class="tag" style="background:${color}">${L.id}</span><h2 style="margin:0">${esc(L.name)}</h2></div>`;
@@ -248,23 +316,28 @@ function render() {
       if (!r.pick) { out.push(html + '</section>'); continue; }
     }
     if (r.coop) { out.push(html + `<p class="meta">Not needed: the co-op game is hosted by one of the players and connected through a relay (Section 3.5).</p></section>`); continue; }
+    if (L.id === 'N') html += netCostNote();
     if (r.replaced) html += `<p class="warn">${esc(r.replaced.from)} would score highest but was replaced: ${esc(r.replaced.why)}.</p>`;
     if (r.compat && r.compat.st !== 'ok') html += `<p class="${r.compat.st === 'no' ? 'none' : 'warn'}">${r.compat.st === 'no' ? 'Does not work' : r.compat.st === 'not checked' || r.compat.st === 'not documented' ? 'Check before use' : 'Trade-off'}: ${esc(r.compat.why)}.</p>`;
     if (r.forcedBy && r.missing) html += `<p class="none">${esc(r.forcedBy)} needs its own part in this layer, but that part was removed by a filter.</p>`;
     else if (!r.pick) html += `<p class="none">No solution in this layer passes the selected filters.</p>`;
     else {
       // the recommended solution stays on top; a chosen alternative opens in its own place in the list
-      const top = r.forcedBy ? r.pick : r.kept[0];
+      const recName = rec[L.id] && rec[L.id].pick ? rec[L.id].pick.s.name : null;
+      const top = r.forcedBy ? r.pick : (r.kept.find(x => x.s.name === recName) || r.kept[0]);
+      const tieSet = new Set((r.ties || []).map(x => x.s.name));
       const card = (x, label, back) => `<div class="pick${back ? ' pickable' : ''}" style="border-color:${color}"${back ? ` tabindex="0" role="button" title="Click again to go back to the recommended solution" data-sel="${L.id}|"` : ''}>
         <div class="meta">${label} · ${esc(typeName(L, x.s.type))}</div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="name">${esc(x.s.name)}</span><span class="score">${x.t.toFixed(2)} / 3</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="name">${esc(x.s.name)}${tieSet.size > 1 && tieSet.has(x.s.name) ? '<span class="eq">equal pick</span>' : ''}</span><span class="score">${x.t.toFixed(2)} / 3</span></div>
         <div>${esc(x.s.why || '')}</div>
-        <div class="meta">Pricing: ${esc((x.s.props || {}).pricing || 'not documented')}${costLine(x.s)} · ${x.s.notDocumented || 0} criteria not documented</div>
+        ${noteLines(x.s, notes)}
+        <div class="meta">Pricing: ${esc((x.s.props || {}).pricing || 'not documented')}${costLine(x.s)} · ${coverage(x.s)}</div>
         ${flagLine(x.c.flags)}
         ${bars(x.s, color)}</div>`;
       const mine = r.chosen && r.pick !== top;
       const topLabel = r.forcedBy ? `Included with ${esc(r.forcedBy)} (works only with its own stack)` : mine ? 'Recommended (not in your stack now)' : 'Recommended';
       html += card(top, topLabel);
+      if (!r.chosen) html += tieBox(r, top);
       const byType = {};
       r.kept.filter(x => x !== top).forEach(x => (byType[x.s.type] = byType[x.s.type] || []).push(x));
       const pickable = !r.forcedBy;
@@ -274,7 +347,7 @@ function render() {
           if (!byType[t.id]) continue;
           html += `<div class="typename" style="color:${color}">${esc(t.name)}<span class="n">${byType[t.id].length} ${byType[t.id].length === 1 ? 'solution' : 'solutions'}</span></div>` + byType[t.id].map(x => mine && x === r.pick
             ? card(x, `Your choice, used in the stack (click it again to go back to the recommended one)`, true)
-            : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)} <span class="meta">– ${esc(x.s.why || '')}</span>${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
+            : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${tieSet.size > 1 && tieSet.has(x.s.name) ? '<span class="eq">equal pick</span>' : ''} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
         }
       }
     }
@@ -291,6 +364,91 @@ function render() {
     res.addEventListener('click', go);
     res.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
   }
+}
+
+// the whole stack with its cost against the revenue assumed in Section 5.2
+function stackCard(R, coop) {
+  const S = R.stack, k = x => (1000 * x).toFixed(2);
+  const item = (id, txt) => `<span><b style="background:${COLORS[id]}">${id}</b>${esc(txt)}</span>`;
+  let html = `<section class="card"><h2>Your stack</h2><div class="stack">`
+    + item('N', S.n ? S.n.s.name : 'none') + item('T', coop ? (S.relay ? S.relay.name : 'relay not recorded') : 'inside the networking solution')
+    + item('H', coop ? 'not needed (hosted by a player)' : S.h ? S.h.s.name : 'none') + item('B', S.b ? S.b.s.name : 'none') + '</div>';
+  const scaleTxt = { '1k': '1,000', '10k': '10,000', '100k': '100,000' }[state.scale];
+  if (S.compat && S.compat.st !== 'ok') html += `<p class="${S.compat.st === 'no' ? 'none' : 'warn'}">${S.compat.st === 'no' ? 'Does not work' : S.compat.st === 'own code' ? 'Trade-off' : 'Check before use'}: ${esc(S.compat.why)}.</p>`;
+  html += `<div>Estimated cost: <b>${S.known ? '' : 'at least '}${k(S.cost)} USD per 1,000 MAU and month</b> at ${scaleTxt} MAU.</div>`;
+  const rv = D.revenue;
+  if (rv && rv.dauMau[state.ptype] !== undefined) {
+    const per = a => a * rv.dauMau[state.ptype] * rv.days, lo = per(rv.arpdau[0]), hi = per(rv.arpdau[1]);
+    html += `<div class="meta">Revenue assumed (Section 5.2): ${k(lo)} USD per 1,000 MAU at an ARPDAU of $${rv.arpdau[0]} (median game), ${k(hi)} USD at $${rv.arpdau[1]} (upper quartile).</div>`;
+    const share = S.cost / lo;
+    if (share > 0.5) {
+      // the layer that costs most and a cheaper alternative there that scores almost as well and works with the stack
+      const parts = [['N', S.n], ['H', S.h], ['B', S.b]].filter(p => p[1]).map(p => ({ id: p[0], x: p[1], c: costOf(p[1].s) || 0 })).sort((a, b) => b.c - a.c);
+      const big = parts[0]; let alt = null;
+      if (big && big.c > 0 && !R[big.id].forcedBy) {
+        // only alternatives that work with the rest of the stack at least as well as the current pick
+        const st = y => RANK[(big.id === 'H' ? hostStatus(S.n, y, S.b) : big.id === 'B' ? hostStatus(S.n, S.h, y) : evalStack(R, y, S.h, S.b, coop).compat).st] ?? 2;
+        alt = R[big.id].kept.filter(y => y !== big.x && big.x.t - y.t < 0.10 && (costOf(y.s) ?? Infinity) < big.c && st(y) <= S.rank)
+          .sort((a, b) => costOf(a.s) - costOf(b.s))[0];
+      }
+      html += `<p class="${share > 1 ? 'none' : 'warn'}">${share > 1 ? `The stack costs more than a game with median revenue earns` : `The stack takes ${Math.round(100 * share)}% of the revenue of a game with median revenue`} (${k(S.cost)} of ${k(lo)} USD per 1,000 MAU).`
+        + (big && big.c > 0 ? ` Most of it is ${esc(big.x.s.name)} (${k(big.c)} USD).` : '')
+        + (alt ? ` ${esc(alt.s.name)} scores ${alt.t.toFixed(2)} (within 0.10) and costs ${k(costOf(alt.s))} USD; click it below to compare.` : '') + `</p>`;
+    } else html += `<p class="ok">The stack takes ${Math.round(100 * share)}% of the revenue of a game with median revenue.</p>`;
+  }
+  return html + '</section>';
+}
+
+function netCostNote() {
+  const r = netCostRatio(), w = weights();
+  if (r === null || r >= NET_COST || w['8'] === undefined) return '';
+  const sum = Object.values(w).reduce((a, b) => a + b, 0), lw = layerWeights('N'), lsum = Object.values(lw).reduce((a, b) => a + b, 0);
+  return `<p class="meta">Costs count less in this layer: the paid networking solutions cost ${(100 * r).toFixed(1)}% of the average backend here (less than 10%), so the cost weight is ${(100 * lw['8'] / lsum).toFixed(1)}% instead of ${(100 * w['8'] / sum).toFixed(1)}% (Section 6.2).</p>`;
+}
+
+function tieBox(r, top) {
+  if (!r.tieInfo || r.tieInfo.length < 2) return '';
+  const pick = r.tieInfo.find(i => i.x === r.pick) || r.tieInfo[0], others = r.tieInfo.filter(i => i !== pick);
+  const highest = r.kept[0] === r.pick;
+  const why = others.some(o => o.e.rank > pick.e.rank) ? 'it works with the other picks without own code or open checks'
+    : others.some(o => o.e.cost - pick.e.cost > 1e-9) ? 'it costs the least of them' : highest ? 'it has the highest score' : 'it has the highest score among them';
+  const k = x => (1000 * x).toFixed(2);
+  const diff = o => {
+    const d = [];
+    if (o.e.rank !== pick.e.rank) d.push(o.e.compat.st === 'ok' ? 'works with the other picks' : `${o.e.compat.st === 'own code' ? 'trade-off' : o.e.compat.st === 'no' ? 'does not work' : 'check before use'}: ${o.e.compat.why}`);
+    if (o.e.replaced && !pick.e.replaced) d.push(`hosting changes to ${o.e.h ? o.e.h.s.name : 'none'}`);
+    if (o.e.forced.H && !pick.e.forced.H) d.push(`brings its own hosting (${o.e.forced.H.part ? o.e.forced.H.part.s.name : 'removed by a filter'})`);
+    const dc = o.e.cost - pick.e.cost; if (Math.abs(dc) > 5e-6) d.push(`stack cost ${dc > 0 ? '+' : '−'}${k(Math.abs(dc))} USD per 1,000 MAU`);
+    return d.length ? d.join('; ') : 'same stack otherwise';
+  };
+  return `<div class="tie"><b>Equal picks</b> (less than ${TIE} apart): ${r.tieInfo.map(i => `${esc(i.x.s.name)} ${i.x.t.toFixed(2)}`).join(' · ')}. The stack uses ${esc(pick.x.s.name)} because ${why}.`
+    + others.map(o => `<div class="meta">${esc(o.x.s.name)}: ${esc(diff(o))}.</div>`).join('') + `</div>`;
+}
+
+// strongest dimensions: the best score of the layer, held by at most two solutions and at least 2.5
+function strengths() {
+  const out = {};
+  for (const L of D.layers) {
+    const sols = D.solutions.filter(s => s.layer === L.id);
+    for (const d of D.dimensions) {
+      const v = sols.map(s => s.scores[d.id]).filter(x => x !== undefined); if (!v.length) continue;
+      const max = Math.max(...v); if (max < 2.5) continue;
+      const hold = sols.filter(s => s.scores[d.id] === max); if (hold.length > 2) continue;
+      for (const s of hold) (out[s.id] = out[s.id] || []).push(d.name.charAt(0).toLowerCase() + d.name.slice(1) + ` (${max.toFixed(1)}${hold.length > 1 ? ', shared with ' + hold.find(x => x !== s).name : ''})`);
+    }
+  }
+  return out;
+}
+function noteLines(s, notes, short) {
+  const st = notes[s.id], lim = (s.props || {}).limits;
+  if (short) return (st ? `<div class="good">Best in its layer: ${esc(st.join('; '))}</div>` : '') + (lim ? `<div class="lim">${esc(lim)}</div>` : '');
+  return (st ? `<div class="good">Best in its layer for ${esc(st.join('; '))}</div>` : '') + (lim ? `<div class="lim">Limit: ${esc(lim)}</div>` : '');
+}
+function coverage(s) {
+  const n = s.criteriaScored || 0, nd = s.notDocumented || 0;
+  if (!n) return `${nd} criteria not documented`;
+  const all = n + nd;
+  return nd / all > 0.2 ? `<span class="warn">based on ${n} of ${all} criteria (less data than most)</span>` : `based on ${n} of ${all} criteria`;
 }
 
 function typeName(L, id) { const t = L.types.find(t => t.id === id); return t ? t.name : id; }
