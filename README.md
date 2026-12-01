@@ -6,6 +6,7 @@ The page recommends one solution per layer of the online stack (real-time networ
 
 ## Files
 - `index.html` – the page (no build step, no server code)
+- `how-it-works.html` – how the framework works and the results for the example projects (thesis Section 6.3), for expert reviewers
 - `data.json` – the data, exported from the thesis Excel files with `export.py`
 
 ## Updating the data

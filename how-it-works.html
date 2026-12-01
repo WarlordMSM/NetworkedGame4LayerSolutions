@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works – decision framework for online services in multiplayer Unity games</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb;
+          --N: #2f6da3; --T: #3c8d47; --H: #b8611a; --B: #74499b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #111827; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header p { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
+  header a { color: #93c5fd; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 24px 48px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  h3 { font-size: 15px; margin: 16px 0 6px; }
+  p, li { max-width: 75ch; }
+  ol, ul { padding-left: 22px; }
+  .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+  .layer { border-left: 4px solid; border-radius: 6px; padding: 8px 10px; background: #fafafa; font-size: 14px; }
+  .layer b { display: block; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { color: var(--muted); font-size: 12px; }
+  .cta { display: inline-block; margin-top: 6px; padding: 7px 12px; border-radius: 6px; background: #1f2937; color: #fff; text-decoration: none; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>How the decision framework works</h1>
+  <p>Background for reviewers of the master's thesis <i>Comparison of Online Services for Game Development</i> (Prague University of Economics and Business, 2026). <a href="index.html">Open the interactive tool</a></p>
+</header>
+<main>
+
+<section>
+  <h2>What the framework does</h2>
+  <p>The framework helps a small Unity team choose the online services for a multiplayer game. It looks at the online part of a game as four layers and recommends one solution per layer, which together form a <b>stack</b>. Next to each pick it lists the alternatives with their scores, so the team can see how close they are.</p>
+  <div class="layers">
+    <div class="layer" style="border-color:var(--N)"><b>N · Real-time networking</b>Networking libraries, networking with vendor servers, realtime servers (12 solutions)</div>
+    <div class="layer" style="border-color:var(--T)"><b>T · Transport and relay</b>Transports and relay services that fit the chosen networking solution</div>
+    <div class="layer" style="border-color:var(--H)"><b>H · Server hosting</b>General game server hosting and product clouds (12 solutions)</div>
+    <div class="layer" style="border-color:var(--B)"><b>B · Backend services</b>Managed backends, self-hostable backends, platform services (11 solutions)</div>
+  </div>
+  <p>The solutions come from a shortlist of products that support Unity and are in active use. Their facts were collected from vendor documentation, pricing pages and own tests in a Unity project, and were checked between 11 November and 1 December 2026.</p>
+</section>
+
+<section>
+  <h2>How a recommendation is built</h2>
+  <ol>
+    <li><b>Project type sets the weights.</b> The user chooses one of five project types. Each type has its own weights for the nine evaluation dimensions (table below). The weights come from pairwise comparisons (Analytic Hierarchy Process).</li>
+    <li><b>Scale sets the costs.</b> The user chooses the number of monthly active users (MAU). The costs of each solution are calculated for that scale from its public price list and a usage profile, and shown in USD per 1,000 MAU and month.</li>
+    <li><b>Filters remove what does not fit (optional).</b> Thirteen filter questions (F1–F13), for example network architecture, target platforms, hosting preference, needed backend features, EU data location, budget or risk tolerance. A solution that clearly does not meet a filter is removed. If the needed fact is not documented, the solution is kept and marked, so the team can check it.</li>
+    <li><b>Scores.</b> Every solution has a score from 0 to 3 in each of the nine dimensions. A dimension score is the average of its criteria (measured values, documented features and judged criteria, each converted to 0–3). The total score is the weighted sum of the dimension scores.</li>
+    <li><b>Pick per layer.</b> The solution with the highest total score in each layer is recommended; the others are listed by score. The user can click an alternative to use it in the stack instead.</li>
+    <li><b>Compatibility check.</b> The tool checks that the picks work together: a product cloud is used only with its own networking solution, and each backend–hosting pair is rated from vendor documentation as officially supported, possible with own code (a trade-off), not possible, or not documented. A pair that does not work is replaced by the next one that does.</li>
+    <li><b>Costs.</b> The costs of the layers are added up for the stack.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>The nine dimensions and the weights per project type</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Dimension</th><th class="num">Default</th><th class="num">Indie co-op</th><th class="num">Competitive shooter</th><th class="num">Mobile free-to-play</th><th class="num">Persistent world (MMO)</th></tr>
+    <tr><td>D1 Networking and server functionality</td><td class="num">10.8%</td><td class="num">6.6%</td><td class="num">22.9%</td><td class="num">3.2%</td><td class="num">10.7%</td></tr>
+    <tr><td>D2 Performance and scalability</td><td class="num">17.0%</td><td class="num">3.8%</td><td class="num">31.7%</td><td class="num">5.3%</td><td class="num">27.1%</td></tr>
+    <tr><td>D3 Backend functionality</td><td class="num">9.9%</td><td class="num">3.8%</td><td class="num">4.4%</td><td class="num">20.9%</td><td class="num">10.7%</td></tr>
+    <tr><td>D4 Platform and technical compatibility</td><td class="num">6.8%</td><td class="num">6.6%</td><td class="num">4.4%</td><td class="num">13.2%</td><td class="num">2.9%</td></tr>
+    <tr><td>D5 Reliability, security and compliance</td><td class="num">10.8%</td><td class="num">3.8%</td><td class="num">16.1%</td><td class="num">5.3%</td><td class="num">18.1%</td></tr>
+    <tr><td>D6 Operations and life cycle</td><td class="num">6.7%</td><td class="num">6.6%</td><td class="num">4.4%</td><td class="num">5.3%</td><td class="num">10.7%</td></tr>
+    <tr><td>D7 Developer experience and support</td><td class="num">8.7%</td><td class="num">22.3%</td><td class="num">4.4%</td><td class="num">5.3%</td><td class="num">2.9%</td></tr>
+    <tr><td>D8 Costs</td><td class="num">17.5%</td><td class="num">31.1%</td><td class="num">7.5%</td><td class="num">20.9%</td><td class="num">10.7%</td></tr>
+    <tr><td>D9 Business fit</td><td class="num">11.7%</td><td class="num">15.4%</td><td class="num">4.4%</td><td class="num">20.9%</td><td class="num">6.3%</td></tr>
+  </table>
+  </div>
+  <p class="note">The default profile is the average of the four project types. In the tool the weights can be changed by hand.</p>
+</section>
+
+<section>
+  <h2>Results for the example projects</h2>
+  <p>All results are for 10,000 MAU, the weights above and no filters. Total scores (0–3) are in brackets.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Project type</th><th>Networking</th><th>Hosting</th><th>Backend</th><th class="num">USD per 1,000 MAU and month</th></tr>
+    <tr><td>Default</td><td>Mirror (2.47)</td><td>Amazon GameLift (2.39)</td><td>AccelByte Gaming Services (2.23)</td><td class="num">8.36</td></tr>
+    <tr><td>Indie co-op</td><td>Unity Netcode for GameObjects (2.68) with Unity Relay</td><td>Not needed (hosted by a player)</td><td>Steamworks (2.36)</td><td class="num">0.47</td></tr>
+    <tr><td>Competitive shooter</td><td>Mirror (2.31)</td><td>Amazon GameLift (2.65)</td><td>Nakama on Heroic Cloud (2.17)</td><td class="num">64.54</td></tr>
+    <tr><td>Mobile free-to-play</td><td>Unity Netcode for GameObjects (2.63)</td><td>AccelByte Multiplayer Servers (2.39)</td><td>AccelByte Gaming Services (2.40)</td><td class="num">1.37</td></tr>
+    <tr><td>Persistent world (MMO)</td><td>Mirror (2.41)</td><td>Amazon GameLift (2.49)</td><td>AccelByte Gaming Services (2.23)</td><td class="num">18.35</td></tr>
+  </table>
+  </div>
+  <p class="note">The cost is the sum over the layers of the stack; for the co-op game it is the cost of the relay.</p>
+
+  <h3>Main points</h3>
+  <ul>
+    <li><b>Networking:</b> free libraries win for every project type. All networking solutions score close to each other on performance, so the libraries win on costs and business fit. The margins are small; coherence is the best networking solution with vendor servers in every profile.</li>
+    <li><b>Hosting:</b> Amazon GameLift is picked for the default, the shooter and the persistent world. AccelByte Multiplayer Servers wins for the mobile game because its servers are cheap for short sessions. The co-op game needs no hosting.</li>
+    <li><b>Backend:</b> the closest layer; the second place is never more than 0.07 behind. Steamworks for the co-op game serves only games sold on Steam; Epic Online Services and Firebase are almost equal and work on all platforms.</li>
+    <li><b>Compatibility:</b> no recommended stack has a pair that does not work or needs own code.</li>
+    <li><b>Costs:</b> the shooter stack is expensive mainly because of the fixed fee of Heroic Cloud. With AccelByte Gaming Services as the backend, the same stack costs USD 5.75.</li>
+  </ul>
+
+  <h3>Sensitivity check</h3>
+  <p>Each of the nine weights was lowered and raised by 25%, one at a time (90 runs over the five project types). The hosting pick never changed, and the whole stack stayed the same in 73 runs. The default and the co-op game did not change at all. The shooter changed in 12 of 18 runs: Mirror and coherence are almost equal, and so are Nakama and AccelByte Gaming Services, so for the shooter the framework offers two equal options in these layers.</p>
+</section>
+
+<section>
+  <h2>Try it</h2>
+  <p>Choose a project type close to a game you know, add the filters that matter to you, and see whether the stack and its alternatives match your experience.</p>
+  <a class="cta" href="index.html">Open the interactive tool</a>
+</section>
+
+</main>
+</body>
+</html>
