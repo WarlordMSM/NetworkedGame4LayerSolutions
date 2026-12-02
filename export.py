@@ -26,7 +26,7 @@ from openpyxl import load_workbook
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')
 LISTS = {'topology', 'hosting', 'platforms', 'exit', 'netcode', 'backend', 'languages', 'ownStack'}
 BOOLS = {'lanPlay', 'serverAuthority', 'euData'}
-ARPDAU = [0.01, 0.0729]  # Section 5.2: median and upper quartile (GameAnalytics, 2026)
+ARPDAU = [0.043, 0.1844]  # Section 3.5: median and upper quartile, in-app purchases + ads (0.0106 + 0.0324; 0.0729 + 0.1115; GameAnalytics Benchmarks Hub, Oct 2026)
 PROFILE_IDS = {'Indie co-op': 'indie-coop', 'Competitive shooter': 'comp-shooter', 'Mobile free-to-play': 'mobile-f2p',
                'MMO-scale persistent world': 'mmo-world', 'Default (mean of the four)': 'default'}
 

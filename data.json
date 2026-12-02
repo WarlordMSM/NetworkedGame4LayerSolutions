@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Online services for multiplayer Unity games - decision framework",
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "sample": false,
   "note": ""
  },
@@ -823,6 +823,7 @@
     "ownStack": [
      "T"
     ],
+    "limits": "Always needs Photon Cloud for matchmaking and relay.",
     "costPerMau": {
      "default": {
       "1k": 0.0,
@@ -849,8 +850,7 @@
       "10k": 0.0125,
       "100k": 0.005
      }
-    },
-    "limits": "Always needs Photon Cloud for matchmaking and relay."
+    }
    },
    "why": "Strongest: networking functions (2.7), reliability and security (2.5); weakest: operations and life cycle (1.5), costs (1.5)"
   },
@@ -908,27 +908,27 @@
      "default": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.0
+      "100k": 0.00264
      },
      "indie-coop": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.0
+      "100k": 0.00249
      },
      "comp-shooter": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.0
+      "100k": 0.00249
      },
      "mobile-f2p": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.0
+      "100k": 0.00309
      },
      "mmo-world": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.0
+      "100k": 0.00249
      }
     }
    },
@@ -1030,6 +1030,7 @@
     "ownStack": [
      "H"
     ],
+    "limits": "Runs only on Normcore servers.",
     "costPerMau": {
      "default": {
       "1k": 0.0,
@@ -1056,8 +1057,7 @@
       "10k": 0.0,
       "100k": 0.0
      }
-    },
-    "limits": "Runs only on Normcore servers."
+    }
    },
    "why": "Strongest: platforms (3.0), costs (2.5); weakest: performance (1.6), reliability and security (1.7)"
   },
@@ -1160,6 +1160,7 @@
     "pricing": "Flat subscription",
     "firstRelease": "2021-03-10",
     "publishedGames": 4,
+    "limits": "No results for the cheating and failure tests.",
     "costPerMau": {
      "default": {
       "1k": 0.0,
@@ -1187,7 +1188,6 @@
       "100k": 0.0
      }
     },
-    "limits": "No results for the cheating and failure tests.",
     "mature": true
    },
    "why": "Strongest: costs (3.0), business fit (2.0); weakest: reliability and security (0.0), operations and life cycle (1.6)"
@@ -1216,6 +1216,7 @@
     "pricing": "Flat subscription",
     "firstRelease": "2021-03-10",
     "publishedGames": 4,
+    "limits": "Reactor Cloud not tested as a host: scores from vendor documents only.",
     "costPerMau": {
      "default": {
       "1k": 0.02,
@@ -1238,7 +1239,6 @@
       "100k": 0.0143
      }
     },
-    "limits": "Reactor Cloud not tested as a host: scores from vendor documents only.",
     "mature": true
    },
    "why": "Strongest: platforms (2.0), operations and life cycle (1.4); weakest: developer experience (1.0), costs (1.0)"
@@ -1352,6 +1352,7 @@
     "pricing": "Free or self-hosted",
     "firstRelease": "2017-01-14",
     "publishedGames": 8,
+    "limits": "Heroic Cloud not tested as a host: scores from vendor documents only.",
     "costPerMau": {
      "default": {
       "1k": 0.73333,
@@ -1374,7 +1375,6 @@
       "100k": 0.58
      }
     },
-    "limits": "Heroic Cloud not tested as a host: scores from vendor documents only.",
     "mature": true
    },
    "why": "Strongest: developer experience (3.0), reliability and security (2.8); weakest: costs (0.5), platforms (1.7)"
@@ -1564,6 +1564,7 @@
     "pricing": "Free or self-hosted",
     "firstRelease": "2015-11-22",
     "publishedGames": 3,
+    "limits": "Colyseus Cloud not tested as a host: scores from vendor documents only.",
     "costPerMau": {
      "default": {
       "1k": 0.018,
@@ -1586,7 +1587,6 @@
       "100k": 0.00918
      }
     },
-    "limits": "Colyseus Cloud not tested as a host: scores from vendor documents only.",
     "mature": true
    },
    "why": "Strongest: developer experience (2.5), reliability and security (2.3); weakest: performance (0.0), costs (1.5)"
@@ -1757,6 +1757,7 @@
      "Chat and voice",
      "Economy and purchases"
     ],
+    "limits": "Only for games sold on Steam (PC).",
     "costPerMau": {
      "default": {
       "1k": 0.0,
@@ -1783,8 +1784,7 @@
       "10k": 0.0,
       "100k": 0.0
      }
-    },
-    "limits": "Only for games sold on Steam (PC)."
+    }
    },
    "why": "Strongest: costs (3.0), business fit (2.7); weakest: platforms (1.3), reliability and security (1.5)"
   },
@@ -1828,6 +1828,7 @@
      "Social",
      "Chat and voice"
     ],
+    "limits": "Player data stored in the US only (no EU location).",
     "costPerMau": {
      "default": {
       "1k": 0.0,
@@ -1854,8 +1855,7 @@
       "10k": 0.0,
       "100k": 0.0
      }
-    },
-    "limits": "Player data stored in the US only (no EU location)."
+    }
    },
    "why": "Strongest: costs (3.0), business fit (2.7); weakest: performance (1.0), developer experience (1.8)"
   },
@@ -1935,6 +1935,7 @@
     "euData": true,
     "pricing": "Per resource use",
     "firstRelease": "2021-08-27",
+    "limits": "Not tested as a host: scores from vendor documents only.",
     "costPerMau": {
      "default": {
       "1k": 0.00649,
@@ -1956,8 +1957,7 @@
       "10k": 0.01329,
       "100k": 0.01329
      }
-    },
-    "limits": "Not tested as a host: scores from vendor documents only."
+    }
    },
    "why": "Strongest: developer experience (3.0), performance (3.0); weakest: costs (1.5), operations and life cycle (1.9)"
   },
@@ -2739,6 +2739,7 @@
      "Cloud code",
      "Remote config"
     ],
+    "limits": "No matchmaker or lobbies: matchmaking needs own code, for example cloud functions.",
     "costPerMau": {
      "default": {
       "1k": 0.0,
@@ -2765,8 +2766,7 @@
       "10k": 0.0,
       "100k": 1e-05
      }
-    },
-    "limits": "No matchmaker or lobbies: matchmaking needs own code, for example cloud functions."
+    }
    },
    "why": "Strongest: costs (3.0), reliability and security (2.6); weakest: backend functions (1.0), platforms (1.0)"
   }
@@ -3671,8 +3671,8 @@
  ],
  "revenue": {
   "arpdau": [
-   0.01,
-   0.0729
+   0.043,
+   0.1844
   ],
   "days": 30,
   "dauMau": {
