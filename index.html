@@ -15,8 +15,20 @@
   header h1 { margin: 0; font-size: 20px; font-weight: 600; }
   header p { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
   .sample { background: #fef3c7; color: #78350f; padding: 8px 24px; font-size: 13px; border-bottom: 1px solid #fde68a; }
-  main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  main { display: grid; grid-template-columns: 290px minmax(0, 1fr) 360px; gap: 20px; padding: 20px 24px; max-width: 1640px; margin: 0 auto; align-items: start; }
+  main > aside.filters { grid-column: 1; grid-row: 1 / span 2; }
+  #stackp { grid-column: 3; grid-row: 1; }
+  #results { grid-column: 2; grid-row: 1 / span 2; }
+  @media (max-width: 1279px) {
+    main { grid-template-columns: 290px minmax(0, 1fr); }
+    #stackp { grid-column: 2; grid-row: 1; position: static; max-height: none; }
+    #results { grid-column: 2; grid-row: 2; }
+  }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    main > aside.filters, #stackp, #results { grid-column: 1; grid-row: auto; }
+    main > aside.filters { position: static; max-height: none; }
+  }
   aside, section.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
   aside { align-self: start; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
   h2 { font-size: 15px; margin: 0 0 10px; }
@@ -32,7 +44,36 @@
   .results { display: grid; gap: 16px; }
   .layerhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
   .layerhead .tag { color: #fff; font-weight: 700; border-radius: 6px; padding: 1px 8px; font-size: 13px; }
-  .pick { border: 2px solid; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .pick { border: 2px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .pick.rec { border-style: dashed; border-color: var(--c); }
+  .pick.mine { border-style: solid; border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); box-shadow: inset 5px 0 0 var(--c); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .b-rec { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .b-mine { background: #166534; color: #fff; }
+  .b-out { background: #f1f5f9; color: #475569; font-weight: 600; }
+  .fits:empty { display: none; }
+  .fit { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 0 6px; margin: 2px 0; white-space: nowrap; border: 1px solid; }
+  .fit-ok { color: #166534; border-color: #86efac; background: #f0fdf4; }
+  .fit-own { color: #92400e; border-color: #fcd34d; background: #fffbeb; }
+  .fit-no { color: #991b1b; border-color: #fca5a5; background: #fef2f2; }
+  .fit-nd { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
+  .fit-info { color: #1e40af; border-color: #93c5fd; background: #eff6ff; }
+  #stackp { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  .sp-grid { display: grid; gap: 4px 6px; align-items: stretch; font-size: 13px; }
+  .sp-head { font-size: 12px; font-weight: 700; color: var(--muted); padding: 2px 4px; }
+  .sp-head.yours { color: #166534; }
+  .sp-tag { color: #fff; font-weight: 700; font-size: 12px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .sp-cell { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; cursor: pointer; line-height: 1.3; min-height: 40px; }
+  .sp-cell:hover { background: #f8fafc; }
+  .sp-cell.diff { background: #fffbeb; border-color: #f59e0b; }
+  .sp-link { text-align: center; line-height: 1; }
+  .sp-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  .sp-tbl th { text-align: left; font-weight: 400; font-size: 12px; color: var(--muted); padding: 4px 4px 4px 0; }
+  .sp-tbl td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; padding: 4px 2px; border-top: 1px solid var(--line); white-space: nowrap; }
+  .sp-tbl tr:first-child td, .sp-tbl tr:first-child th { border-top: 0; }
+  .advice { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
+  .legend { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; line-height: 2; }
   .pick .name { font-size: 17px; font-weight: 700; }
   .score { font-variant-numeric: tabular-nums; font-weight: 700; }
   .row { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
@@ -76,7 +117,7 @@
 </header>
 <div id="sample" class="sample" hidden></div>
 <main>
-  <aside>
+  <aside class="filters">
     <h2>Project</h2>
     <label class="f" for="ptype">Project type (sets the weights)</label>
     <select id="ptype"></select>
@@ -87,6 +128,7 @@
     <div id="filters"></div>
     <p style="margin-top:16px"><button id="reset">Clear all filters</button></p>
   </aside>
+  <aside id="stackp" aria-label="Recommended stack and your stack"></aside>
   <div class="results" id="results"></div>
 </main>
 <footer id="foot"></footer>
@@ -285,6 +327,33 @@ function compute(sel) {
   return R;
 }
 
+// fit of a solution with the rest of the stack: [css class, symbol]
+const FIT = { 'ok': ['ok', '✓'], 'own code': ['own', '⚠'], 'no': ['no', '✕'], 'not documented': ['nd', '?'], 'not checked': ['nd', '?'], 'info': ['info', '↔'] };
+function chip(st, text, why) { const f = FIT[st] || FIT['not documented']; return `<span class="fit fit-${f[0]}"${why ? ` title="${esc(why)}"` : ''}>${f[1]} ${esc(text)}</span>`; }
+const pairText = { 'ok': 'works with', 'own code': 'own code with', 'no': 'not with', 'not documented': 'not documented with', 'not checked': 'not checked with' };
+
+// how a solution would fit the rest of the current stack if it took the place of its layer's pick
+function fitOf(R, id, x, coop) {
+  const S = R.stack;
+  if (id === 'N') {
+    if (((x.s.props || {}).ownStack || []).includes('H')) return chip('info', 'brings its own hosting');
+    if (!coop && S.h && S.h.s.type === 'H-c' && S.h.s.name !== x.s.name) return chip('no', `${S.h.s.name} hosts only its own server`, 'A product cloud runs only its own networking solution');
+    return '';   // networking and backend are not checked as a pair (Section 6.2)
+  }
+  if (id === 'H') {
+    if (coop || R.H.forcedBy) return '';
+    if (S.n && x.s.type === 'H-c' && x.s.name !== S.n.s.name) return chip('no', `hosts only ${x.s.name} servers`, `${x.s.name} does not run ${S.n.s.name}`);
+    if (!S.b || S.b.s.name === x.s.name) return chip('ok', 'same vendor');
+    const st = hostStatus(null, x, S.b); return chip(st.st, `${pairText[st.st] || ''} ${S.b.s.name}`, st.why);
+  }
+  if (id === 'B') {
+    if (coop || !S.h || R.H.forcedBy) return '';
+    if (S.h.s.name === x.s.name) return chip('ok', 'same vendor');
+    const st = hostStatus(null, S.h, x); return chip(st.st, `${pairText[st.st] || ''} ${S.h.s.name}`, st.why);
+  }
+  return '';
+}
+
 function render() {
   const w = weights(), wsum = Object.values(w).reduce((a, b) => a + b, 0);
   const wt = document.getElementById('wtable');
@@ -300,10 +369,10 @@ function render() {
   const R = compute(state.sel);       // the stack with the user's choices
   const coop = state.ptype === 'indie-coop';
   const notes = strengths();
-  const out = [stackCard(R, coop)];
+  const out = [];
   for (const L of D.layers) {
     const r = R[L.id], color = COLORS[L.id];
-    let html = `<section class="card"><div class="layerhead"><span class="tag" style="background:${color}">${L.id}</span><h2 style="margin:0">${esc(L.name)}</h2></div>`;
+    let html = `<section class="card" id="layer-${L.id}" style="--c:${color}"><div class="layerhead"><span class="tag" style="background:${color}">${L.id}</span><h2 style="margin:0">${esc(L.name)}</h2></div>`;
     if (L.id === 'T') {
       const n = R.N && R.N.pick;
       const opts = n ? (D.transports || []).filter(o => o.n === n.s.name) : [];
@@ -317,8 +386,6 @@ function render() {
     }
     if (r.coop) { out.push(html + `<p class="meta">Not needed: the co-op game is hosted by one of the players and connected through a relay (Section 3.5).</p></section>`); continue; }
     if (L.id === 'N') html += netCostNote();
-    if (r.replaced) html += `<p class="warn">${esc(r.replaced.from)} would score highest but was replaced: ${esc(r.replaced.why)}.</p>`;
-    if (r.compat && r.compat.st !== 'ok') html += `<p class="${r.compat.st === 'no' ? 'none' : 'warn'}">${r.compat.st === 'no' ? 'Does not work' : r.compat.st === 'not checked' || r.compat.st === 'not documented' ? 'Check before use' : 'Trade-off'}: ${esc(r.compat.why)}.</p>`;
     if (r.forcedBy && r.missing) html += `<p class="none">${esc(r.forcedBy)} needs its own part in this layer, but that part was removed by a filter.</p>`;
     else if (!r.pick) html += `<p class="none">No solution in this layer passes the selected filters.</p>`;
     else {
@@ -326,28 +393,29 @@ function render() {
       const recName = rec[L.id] && rec[L.id].pick ? rec[L.id].pick.s.name : null;
       const top = r.forcedBy ? r.pick : (r.kept.find(x => x.s.name === recName) || r.kept[0]);
       const tieSet = new Set((r.ties || []).map(x => x.s.name));
-      const card = (x, label, back) => `<div class="pick${back ? ' pickable' : ''}" style="border-color:${color}"${back ? ` tabindex="0" role="button" title="Click again to go back to the recommended solution" data-sel="${L.id}|"` : ''}>
-        <div class="meta">${label} · ${esc(typeName(L, x.s.type))}</div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="name">${esc(x.s.name)}${tieSet.size > 1 && tieSet.has(x.s.name) ? '<span class="eq">equal pick</span>' : ''}</span><span class="score">${x.t.toFixed(2)} / 3</span></div>
+      const eq = x => tieSet.size > 1 && tieSet.has(x.s.name) ? '<span class="eq">equal pick</span>' : '';
+      const pickable = !r.forcedBy;
+      const card = (x, isRec, isMine, sel) => `<div class="pick${isRec ? ' rec' : ''}${isMine ? ' mine' : ''}${sel !== undefined ? ' pickable' : ''}"${sel !== undefined ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(sel)}" title="${isMine ? 'Click to go back to the recommended solution' : 'Click to use it in your stack again'}"` : ''}>
+        <div class="badges">${isRec ? '<span class="badge b-rec">★ Recommended</span>' : ''}${isMine ? '<span class="badge b-mine">✓ In your stack</span>' : isRec ? '<span class="badge b-out">not in your stack · click to use it</span>' : ''}${r.forcedBy ? `<span class="badge b-out">included with ${esc(r.forcedBy)}</span>` : ''}<span class="meta">${esc(typeName(L, x.s.type))}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="name">${esc(x.s.name)}${eq(x)}</span><span class="score">${x.t.toFixed(2)} / 3</span></div>
+        <div class="fits">${fitOf(R, L.id, x, coop)}</div>
         <div>${esc(x.s.why || '')}</div>
         ${noteLines(x.s, notes)}
         <div class="meta">Pricing: ${esc((x.s.props || {}).pricing || 'not documented')}${costLine(x.s)} · ${coverage(x.s)}</div>
         ${flagLine(x.c.flags)}
         ${bars(x.s, color)}</div>`;
       const mine = r.chosen && r.pick !== top;
-      const topLabel = r.forcedBy ? `Included with ${esc(r.forcedBy)} (works only with its own stack)` : mine ? 'Recommended (not in your stack now)' : 'Recommended';
-      html += card(top, topLabel);
+      html += card(top, !r.forcedBy, !mine, mine ? '' : (r.chosen ? '' : undefined));
       if (!r.chosen) html += tieBox(r, top);
       const byType = {};
       r.kept.filter(x => x !== top).forEach(x => (byType[x.s.type] = byType[x.s.type] || []).push(x));
-      const pickable = !r.forcedBy;
       if (Object.keys(byType).length) {
-        html += `<div class="meta" style="margin-top:4px">Alternatives by type, best first within each type${pickable ? ' (click one to see its details and use it in the stack)' : ''}</div>`;
+        html += `<div class="meta" style="margin-top:4px">Alternatives by type, best first within each type${pickable ? ' (click one to use it in your stack; the stack panel shows what changes)' : ''}</div>`;
         for (const t of L.types) {
           if (!byType[t.id]) continue;
           html += `<div class="typename" style="color:${color}">${esc(t.name)}<span class="n">${byType[t.id].length} ${byType[t.id].length === 1 ? 'solution' : 'solutions'}</span></div>` + byType[t.id].map(x => mine && x === r.pick
-            ? card(x, `Your choice, used in the stack (click it again to go back to the recommended one)`, true)
-            : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${tieSet.size > 1 && tieSet.has(x.s.name) ? '<span class="eq">equal pick</span>' : ''} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
+            ? card(x, false, true, '')
+            : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${eq(x)} ${fitOf(R, L.id, x, coop)} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
         }
       }
     }
@@ -358,45 +426,107 @@ function render() {
   }
   const res = document.getElementById('results');
   res.innerHTML = out.join('');
+  const sp = document.getElementById('stackp');
+  sp.innerHTML = stackPanel(rec, R, coop);
   if (!res.dataset.bound) {
     res.dataset.bound = '1';
-    const go = e => { if (e.target.closest('summary, details')) return; const t = e.target.closest('[data-sel]'); if (!t) return; const [l, n] = t.dataset.sel.split('|'); if (n) state.sel[l] = n; else delete state.sel[l]; render(); };
-    res.addEventListener('click', go);
-    res.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+    const go = e => {
+      if (e.target.closest('summary, details')) return;
+      const g = e.target.closest('[data-go]');
+      if (g) { const s = document.getElementById('layer-' + g.dataset.go); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (e.target.closest('[data-reset]')) { state.sel = {}; render(); return; }
+      const t = e.target.closest('[data-sel]'); if (!t) return;
+      const [l, n] = t.dataset.sel.split('|'); if (n) state.sel[l] = n; else delete state.sel[l]; render();
+    };
+    for (const el of [res, sp]) {
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest('[data-sel],[data-go],[data-reset]')) { e.preventDefault(); go(e); } } });
+    }
   }
 }
 
-// the whole stack with its cost against the revenue assumed in Section 5.2
-function stackCard(R, coop) {
-  const S = R.stack, k = x => (1000 * x).toFixed(2);
-  const item = (id, txt) => `<span><b style="background:${COLORS[id]}">${id}</b>${esc(txt)}</span>`;
-  let html = `<section class="card"><h2>Your stack</h2><div class="stack">`
-    + item('N', S.n ? S.n.s.name : 'none') + item('T', coop ? (S.relay ? S.relay.name : 'relay not recorded') : 'inside the networking solution')
-    + item('H', coop ? 'not needed (hosted by a player)' : S.h ? S.h.s.name : 'none') + item('B', S.b ? S.b.s.name : 'none') + '</div>';
+// the recommended stack and the user's stack side by side, with the links between the layers (Section 6.2)
+function stackPanel(rec, R, coop) {
+  const k = x => (1000 * x).toFixed(2);
+  const changed = Object.keys(state.sel).some(l => R[l] && R[l].chosen);
+  const cols = changed ? [['Recommended', rec, false], ['Your stack', R, true]] : [['Recommended = your stack', R, true]];
+  const nc = cols.length;
+  const name = (Rx, id) => {
+    const S = Rx.stack;
+    if (id === 'N') return S.n;
+    if (id === 'H') return coop ? null : S.h;
+    if (id === 'B') return S.b;
+    return null;
+  };
+  const cellOf = (Rx, id) => {
+    const S = Rx.stack;
+    if (id === 'T') {
+      if (coop) return S.relay ? `<b>${esc(S.relay.name)}</b><div class="meta">relay · ${S.relay.cost === undefined ? 'cost n.d.' : k(S.relay.cost) + ' USD'}</div>` : '<span class="meta">relay not recorded</span>';
+      if (Rx.T && Rx.T.forcedBy) return `<span class="meta">fixed by ${esc(Rx.T.forcedBy)}</span>`;
+      return '<span class="meta">chosen inside N</span>';
+    }
+    if (id === 'H' && coop) return '<span class="meta">not needed (a player hosts)</span>';
+    const x = name(Rx, id); if (!x) return '<span class="none">none</span>';
+    const c = costOf(x.s);
+    return `<b>${esc(x.s.name)}</b><div class="meta">${x.t.toFixed(2)} · ${c === undefined ? 'cost n.d.' : k(c) + ' USD'}${Rx[id].forcedBy ? ' · own servers' : ''}</div>`;
+  };
+  const linkOf = (Rx, a, b) => {
+    if (coop) return '';
+    const S = Rx.stack;
+    if (a === 'N') {
+      if (!S.h || !S.n) return '';
+      if (Rx.H.forcedBy) return chip('info', 'own servers');
+      if (S.h.s.type === 'H-c' && S.h.s.name !== S.n.s.name) return chip('no', 'does not fit', `${S.h.s.name} hosts only its own server, not ${S.n.s.name}`);
+      return chip('ok', 'runs on this host');
+    }
+    if (!S.h || !S.b) return '';
+    if (Rx.H.forcedBy) return chip('nd', 'not checked', 'Backend with the vendor servers of the networking solution: not checked');
+    if (S.h.s.name === S.b.s.name) return chip('ok', 'same vendor');
+    const st = hostStatus(null, S.h, S.b);
+    return chip(st.st, { 'ok': 'officially supported', 'own code': 'needs own code', 'no': 'does not work', 'not documented': 'not documented', 'not checked': 'not checked' }[st.st], st.why);
+  };
+  const grid = `style="grid-template-columns:30px repeat(${nc},minmax(0,1fr))"`;
+  let html = `<h2>Stack</h2><div class="sp-grid" ${grid}><div></div>${cols.map(c => `<div class="sp-head${c[2] && changed ? ' yours' : ''}">${c[0]}</div>`).join('')}`;
+  const layerRow = id => {
+    const recN = name(rec, id), curN = name(R, id);
+    const diff = changed && (recN && recN.s.name) !== (curN && curN.s.name);
+    return `<div class="sp-tag" style="background:${COLORS[id]}" data-go="${id}" title="Go to the layer">${id}</div>` + cols.map(c =>
+      `<div class="sp-cell${diff && c[2] ? ' diff' : ''}" data-go="${id}" tabindex="0" role="button" title="Go to the layer">${cellOf(c[1], id)}</div>`).join('');
+  };
+  const linkRow = (a, b) => coop ? '' : `<div></div>` + cols.map(c => `<div class="sp-link">${linkOf(c[1], a, b)}</div>`).join('');
+  html += layerRow('N') + linkRow('N', 'H') + layerRow('T') + layerRow('H') + linkRow('H', 'B') + layerRow('B');
+  // totals
+  const mean = Rx => { const p = [Rx.stack.n, coop ? null : Rx.stack.h, Rx.stack.b].filter(Boolean); return p.length ? p.reduce((a, x) => a + x.t, 0) / p.length : 0; };
+  const rv = D.revenue, lo = rv && rv.dauMau[state.ptype] !== undefined ? rv.arpdau[0] * rv.dauMau[state.ptype] * rv.days : null;
+  html += '</div>';
+  const row = (label, f) => `<tr><th>${label}</th>${cols.map(c => f(c[1])).join('')}</tr>`;
+  html += `<table class="sp-tbl">` + row('Mean score of the layers', Rx => `<td>${mean(Rx).toFixed(2)}</td>`)
+    + row('Cost, USD per 1,000 MAU and month', Rx => `<td>${Rx.stack.known ? '' : '≥ '}${k(Rx.stack.cost)}</td>`)
+    + (lo ? row('Share of a median game’s revenue', Rx => { const s = Rx.stack.cost / lo; return `<td class="${s > 1 ? 'none' : s > 0.5 ? 'warn' : 'ok'}">${Math.round(100 * s)}%</td>`; }) : '') + '</table>';
+  if (changed) html += `<p style="margin:10px 0 0"><button data-reset>Back to the recommended stack</button></p>`;
+  else html += `<p class="hint" style="margin:8px 0 0">Click any alternative in the lists to try it; the panel then shows your stack next to the recommended one.</p>`;
   const scaleTxt = { '1k': '1,000', '10k': '10,000', '100k': '100,000' }[state.scale];
-  if (S.compat && S.compat.st !== 'ok') html += `<p class="${S.compat.st === 'no' ? 'none' : 'warn'}">${S.compat.st === 'no' ? 'Does not work' : S.compat.st === 'own code' ? 'Trade-off' : 'Check before use'}: ${esc(S.compat.why)}.</p>`;
-  html += `<div>Estimated cost: <b>${S.known ? '' : 'at least '}${k(S.cost)} USD per 1,000 MAU and month</b> at ${scaleTxt} MAU.</div>`;
-  const rv = D.revenue;
-  if (rv && rv.dauMau[state.ptype] !== undefined) {
-    const per = a => a * rv.dauMau[state.ptype] * rv.days, lo = per(rv.arpdau[0]), hi = per(rv.arpdau[1]);
-    html += `<div class="meta">Revenue assumed (Section 5.2): ${k(lo)} USD per 1,000 MAU at an ARPDAU of $${rv.arpdau[0]} (median game), ${k(hi)} USD at $${rv.arpdau[1]} (upper quartile).</div>`;
-    const share = S.cost / lo;
-    if (share > 0.5) {
-      // the layer that costs most and a cheaper alternative there that scores almost as well and works with the stack
-      const parts = [['N', S.n], ['H', S.h], ['B', S.b]].filter(p => p[1]).map(p => ({ id: p[0], x: p[1], c: costOf(p[1].s) || 0 })).sort((a, b) => b.c - a.c);
-      const big = parts[0]; let alt = null;
-      if (big && big.c > 0 && !R[big.id].forcedBy) {
-        // only alternatives that work with the rest of the stack at least as well as the current pick
-        const st = y => RANK[(big.id === 'H' ? hostStatus(S.n, y, S.b) : big.id === 'B' ? hostStatus(S.n, S.h, y) : evalStack(R, y, S.h, S.b, coop).compat).st] ?? 2;
-        alt = R[big.id].kept.filter(y => y !== big.x && big.x.t - y.t < 0.10 && (costOf(y.s) ?? Infinity) < big.c && st(y) <= S.rank)
-          .sort((a, b) => costOf(a.s) - costOf(b.s))[0];
-      }
-      html += `<p class="${share > 1 ? 'none' : 'warn'}">${share > 1 ? `The stack costs more than a game with median revenue earns` : `The stack takes ${Math.round(100 * share)}% of the revenue of a game with median revenue`} (${k(S.cost)} of ${k(lo)} USD per 1,000 MAU).`
-        + (big && big.c > 0 ? ` Most of it is ${esc(big.x.s.name)} (${k(big.c)} USD).` : '')
-        + (alt ? ` ${esc(alt.s.name)} scores ${alt.t.toFixed(2)} (within 0.10) and costs ${k(costOf(alt.s))} USD; click it below to compare.` : '') + `</p>`;
-    } else html += `<p class="ok">The stack takes ${Math.round(100 * share)}% of the revenue of a game with median revenue.</p>`;
+  if (lo) html += `<p class="hint" style="margin:8px 0 0">At ${scaleTxt} MAU. Median revenue: ${k(lo)} USD per 1,000 MAU at an ARPDAU of $${rv.arpdau[0]} (Section 5.2); upper quartile ${k(rv.arpdau[1] * rv.dauMau[state.ptype] * rv.days)} USD.</p>`;
+  html += costAdvice(R, coop, lo);
+  html += `<div class="legend"><span class="badge b-rec">★ Recommended</span> <span class="badge b-mine">✓ In your stack</span><br>${chip('ok', 'works')} ${chip('own code', 'own code')} ${chip('no', 'does not fit')} ${chip('not documented', 'not documented')}</div>`;
+  return html;
+}
+
+// the layer that costs most and a cheaper alternative there that scores almost as well and works with the stack
+function costAdvice(R, coop, lo) {
+  const S = R.stack, k = x => (1000 * x).toFixed(2);
+  if (!lo || S.cost / lo <= 0.5) return '';
+  const parts = [['N', S.n], ['H', S.h], ['B', S.b]].filter(p => p[1]).map(p => ({ id: p[0], x: p[1], c: costOf(p[1].s) || 0 })).sort((a, b) => b.c - a.c);
+  const big = parts[0]; let alt = null;
+  if (big && big.c > 0 && !R[big.id].forcedBy) {
+    const st = y => RANK[(big.id === 'H' ? hostStatus(S.n, y, S.b) : big.id === 'B' ? hostStatus(S.n, S.h, y) : evalStack(R, y, S.h, S.b, coop).compat).st] ?? 2;
+    alt = R[big.id].kept.filter(y => y !== big.x && big.x.t - y.t < 0.10 && (costOf(y.s) ?? Infinity) < big.c && st(y) <= S.rank)
+      .sort((a, b) => costOf(a.s) - costOf(b.s))[0];
   }
-  return html + '</section>';
+  const share = S.cost / lo;
+  return `<p class="${share > 1 ? 'none' : 'warn'} advice">${share > 1 ? 'Your stack costs more than a game with median revenue earns.' : `Your stack takes ${Math.round(100 * share)}% of the revenue of a game with median revenue.`}`
+    + (big && big.c > 0 ? ` Most of it is ${esc(big.x.s.name)} (${k(big.c)} USD).` : '')
+    + (alt ? ` <span class="pickable" data-sel="${big.id}|${esc(alt.s.name)}" tabindex="0" role="button"><u>Try ${esc(alt.s.name)}</u></span>: score ${alt.t.toFixed(2)}, ${k(costOf(alt.s))} USD.` : '') + `</p>`;
 }
 
 function netCostNote() {
