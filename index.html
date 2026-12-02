@@ -96,10 +96,12 @@
   .row.pickable:hover { background: rgba(37,99,235,.07); }
   .row.pickable:focus-visible { outline: 2px solid #2563eb; }
   button.link { border: 0; background: none; color: #2563eb; cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
-  table.tr { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+  table.tr { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; table-layout: fixed; }
+  table.tr th:nth-child(1) { width: 44%; } table.tr th:nth-child(2) { width: 26%; } table.tr th:nth-child(3) { width: 30%; }
   table.tr td, table.tr th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   table.tr th { font-weight: 600; color: #555; }
-  table.tr td.num { text-align: right; white-space: nowrap; }
+  table.tr td.num, table.tr th.num { text-align: right; padding-right: 24px; }
+  table.tr td.num { white-space: nowrap; }
   .tie { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 0 0 10px; }
   .eq { font-size: 11px; font-weight: 700; color: #334155; background: #e2e8f0; border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
   .good { color: #166534; font-size: 12px; }
@@ -107,6 +109,9 @@
   .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
   .stack span { border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: 13px; }
   .stack b { color: #fff; border-radius: 4px; padding: 0 5px; margin-right: 5px; font-size: 12px; }
+  .tip { border-bottom: 1px dotted #94a3b8; cursor: help; }
+  #tipbox { position: fixed; z-index: 50; max-width: 300px; background: #1e293b; color: #f8fafc; font-size: 12.5px; line-height: 1.45; font-weight: 400;
+    padding: 7px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; display: none; white-space: normal; text-align: left; }
   footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 24px 30px; }
 </style>
 </head>
@@ -119,12 +124,12 @@
 <main>
   <aside class="filters">
     <h2>Project</h2>
-    <label class="f" for="ptype">Project type (sets the weights)</label>
+    <label class="f" for="ptype"><span class="tip" data-tip="Sets how much each of the nine dimensions counts and the usage profile behind the costs. Default is the average of the four project types.">Project type (sets the weights)</span></label>
     <select id="ptype"></select>
-    <label class="f" for="scale">Scale (monthly active users, sets the costs)</label>
+    <label class="f" for="scale"><span class="tip" data-tip="Monthly active users (MAU): the number of different players in a month. It changes the costs, because many prices have free allowances, fixed fees or volume steps.">Scale (monthly active users, sets the costs)</span></label>
     <select id="scale"><option value="1k">1,000 MAU</option><option value="10k" selected>10,000 MAU</option><option value="100k">100,000 MAU</option></select>
-    <details><summary>Show and change the weights</summary><table class="w" id="wtable"></table><p style="margin:6px 0 0"><button id="wreset">Reset to the framework weights</button></p><p class="hint">Weights in %, rescaled to add up to 100.</p></details>
-    <h2 style="margin-top:20px">Filters <span class="hint">(optional)</span></h2>
+    <details><summary><span class="tip" data-tip="The weight is how much a dimension counts in the total score of a solution. Change them to your own priorities; they are rescaled to add up to 100%.">Show and change the weights</span></summary><table class="w" id="wtable"></table><p style="margin:6px 0 0"><button id="wreset">Reset to the framework weights</button></p><p class="hint">Weights in %, rescaled to add up to 100.</p></details>
+    <h2 style="margin-top:20px"><span class="tip" data-tip="Filters remove the solutions that do not meet a hard requirement. A solution with no information for a filter is kept and marked.">Filters</span> <span class="hint">(optional)</span></h2>
     <div id="filters"></div>
     <p style="margin-top:16px"><button id="reset">Clear all filters</button></p>
   </aside>
@@ -132,19 +137,87 @@
   <div class="results" id="results"></div>
 </main>
 <footer id="foot"></footer>
+<div id="tipbox" role="tooltip"></div>
 
 <script>
 const COLORS = { N: 'var(--N)', T: 'var(--T)', H: 'var(--H)', B: 'var(--B)' };
 const TIE = 0.05;        // Section 6.2: picks less than 0.05 apart count as equal
 const NET_COST = 0.10;   // Section 6.2: cost weight of networking lowered when paid netcode costs less than 10% of the average backend
 const RANK = { 'ok': 0, 'own code': 1, 'not documented': 2, 'not checked': 2, 'no': 3 };
+// explanations shown on hover (data-tip)
+const tip = (html, t) => t ? `<span class="tip" data-tip="${esc(t)}">${html}</span>` : html;
+const TIPS = {
+  layer: { N: 'The code in the game that keeps the players in sync: it sends positions and actions between the players and the server.',
+    T: 'How the data travels: the transport protocol (for example UDP or WebSockets) and, when players cannot connect directly, a relay that forwards their traffic.',
+    H: 'Where the game servers run: a service that starts and stops server machines for the matches.',
+    B: 'Services outside the match: player accounts, saved data, matchmaking, leaderboards, purchases and similar.' },
+  type: { 'N-a': 'Code you add to the Unity project. You run the server build yourself or on any hosting service.',
+    'N-b': 'Networking that runs on the vendor\'s own cloud (rooms or relays), so it also fixes where the game runs.',
+    'N-c': 'A separate server program (not a Unity build) that holds the game state, for example Nakama, Colyseus or SpacetimeDB.',
+    'T-a': 'The low-level layer that moves the packets, for example KCP over UDP, or WebSockets for browser games.',
+    'T-b': 'Connects players directly (peer-to-peer, P2P) or forwards their traffic through a relay server when a direct connection is not possible.',
+    'H-a': 'Runs any game server build you upload, in containers or virtual machines.',
+    'H-c': 'The cloud of a networking vendor. It runs only that vendor\'s own server, not other networking solutions.',
+    'B-a': 'A backend run by the vendor as a service; the game only calls its API.',
+    'B-b': 'Backend software you can run on your own servers, often also sold as a hosted plan.',
+    'B-c': 'Services of a store or platform, such as Steam or Epic, for the players of that platform.' },
+  dim: { 1: 'What the networking or server can do: authority model, topologies and features such as prediction.',
+    2: 'Measured in the practical tests: bandwidth, server load, delays, join times and how many players fit.',
+    3: 'Which backend features are offered: accounts, player data, matchmaking, leaderboards, economy and more.',
+    4: 'Which platforms, server languages and set-ups are supported, including cross-play and self-hosting.',
+    5: 'Results of the failure and cheating tests, security measures and data protection (GDPR).',
+    6: 'The work to run and update it, monitoring, maintenance and how likely it is to stay available.',
+    7: 'How easy it is to learn and use: documentation, samples, ready-made parts, community and support.',
+    8: 'Monthly cost per player for the usage profile, plus spending limits and cost alerts.',
+    9: 'Business terms: licence, dependence on one vendor, fit with the monetization of the game and fit for small teams.' },
+  filter: { F1: 'Who runs the game logic: a dedicated server, the machine of one player (client-hosted), all players together (peer-to-peer), or players who each own some objects (shared authority).',
+    F2: 'The game must also work in a local network or without the internet.',
+    F3: 'Managed: the vendor runs it for you. Self-hosted: you run it on your own servers.',
+    F4: 'Keeps only the solutions that support every platform you tick.',
+    F5: 'How many players share one match or world.',
+    F6: 'How you could leave the vendor later: the code is open source, you can run it yourself, or at least you can export your data.',
+    F7: 'The server decides what happens in the game, not the players\' devices. This makes cheating harder.',
+    F8: 'Prediction: the player\'s own character moves at once, without waiting for the server. Rollback: the game rewinds and replays when an input arrives late. Lag compensation: the server checks hits as the shooter saw them. Interest management: each player gets only what is near them.',
+    F9: 'Backend features the game needs; all ticked ones must be offered.',
+    F10: 'Player data stored in the EU and a data processing agreement (DPA) under the GDPR.',
+    F11: 'The programming language for the code that runs on the server.',
+    F12: 'Removes solutions that cost more per monthly active user than this amount at the chosen scale. For example, 0.01 means 10 USD per 1,000 MAU.',
+    F13: 'Keeps only solutions that are at least 1.5 years old and used in at least two published games.' },
+  support: { 'built in': 'Part of the networking solution itself.', 'official add-on or sample': 'Made by the vendor as a separate package or sample.',
+    'official add-on': 'Made by the vendor as a separate package.', 'third-party tool': 'Made by someone else, for example the community.',
+    'own code': 'You have to write some code yourself.', 'not possible': 'Cannot be used with this networking solution.',
+    'works (kind not stated)': 'Works, but the documentation does not say whether it is built in or an add-on.' },
+  pricing: { 'Free or self-hosted': 'No fee for the software; you pay only for the servers you run it on.', 'Flat subscription': 'A fixed monthly plan, whatever the use within the plan.',
+    'Per player': 'Billed by the number of players, for example monthly active or peak concurrent users.', 'Per resource use': 'Billed by what is used: server hours, traffic, requests or storage.',
+    'Revenue share': 'The vendor takes a share of the game\'s revenue above a threshold.' },
+  fit: { 'ok': 'This combination is officially supported.', 'own code': 'Possible, but it needs your own code or a community add-on.', 'no': 'This combination does not work.',
+    'not documented': 'No documentation was found for this combination; check it before you rely on it.', 'not checked': 'This combination was not checked.',
+    'info': 'This networking solution runs only on its vendor\'s servers, so it also decides the hosting layer.' }
+};
+const supportTip = s => String(s).split(',').map(x => TIPS.support[x.trim()]).filter(Boolean).join(' ');
 let D, state = { ptype: 'default', scale: '10k', f: {}, wOver: {}, sel: {} };
 
 fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(data => { D = data; init(); })
   .catch(e => { document.getElementById('results').innerHTML =
     '<section class="card"><b>Could not load data.json.</b> Open the page through a web server (for example GitHub Pages), not as a local file.</section>'; });
 
+function initTips() {
+  const box = document.getElementById('tipbox');
+  const show = el => {
+    box.textContent = el.dataset.tip; box.style.display = 'block';
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    let x = Math.min(Math.max(8, r.left), window.innerWidth - b.width - 8), y = r.bottom + 6;
+    if (y + b.height > window.innerHeight - 8) y = r.top - b.height - 6;
+    box.style.left = x + 'px'; box.style.top = Math.max(8, y) + 'px';
+  };
+  const hide = () => { box.style.display = 'none'; };
+  document.addEventListener('mouseover', e => { const el = e.target.closest('[data-tip]'); if (el) show(el); else hide(); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) show(el); else hide(); });
+  document.addEventListener('scroll', hide, true);
+}
+
 function init() {
+  initTips();
   document.getElementById('title').textContent = D.meta.title;
   if (D.meta.sample) { const s = document.getElementById('sample'); s.hidden = false; s.textContent = D.meta.note; }
   document.getElementById('foot').textContent = 'Data generated ' + D.meta.generated + '. Scores 0–3 per dimension; total = weighted average of the documented dimensions. Picks less than ' + TIE + ' apart count as equal.';
@@ -172,7 +245,7 @@ function buildFilters() {
       ctl = `<label class="check"><input type="checkbox" data-f="${f.id}"> Required</label>`;
     else if (f.kind === 'max')
       ctl = `<input type="number" min="0" step="0.001" placeholder="No limit" data-f="${f.id}">`;
-    return `<label class="f">${f.id} · ${esc(f.label)}</label>${ctl}`;
+    return `<label class="f">${tip(f.id + ' · ' + esc(f.label), TIPS.filter[f.id])}</label>${ctl}`;
   }).join('');
   box.querySelectorAll('[data-f]').forEach(el => el.addEventListener('change', () => { readFilters(); render(); }));
 }
@@ -329,26 +402,26 @@ function compute(sel) {
 
 // fit of a solution with the rest of the stack: [css class, symbol]
 const FIT = { 'ok': ['ok', '✓'], 'own code': ['own', '⚠'], 'no': ['no', '✕'], 'not documented': ['nd', '?'], 'not checked': ['nd', '?'], 'info': ['info', '↔'] };
-function chip(st, text, why) { const f = FIT[st] || FIT['not documented']; return `<span class="fit fit-${f[0]}"${why ? ` title="${esc(why)}"` : ''}>${f[1]} ${esc(text)}</span>`; }
+function chip(st, text, why) { const f = FIT[st] || FIT['not documented']; const t = why || TIPS.fit[st] || TIPS.fit['not documented']; return `<span class="fit fit-${f[0]}" data-tip="${esc(t)}">${f[1]} ${esc(text)}</span>`; }
 const pairText = { 'ok': 'works with', 'own code': 'own code with', 'no': 'not with', 'not documented': 'not documented with', 'not checked': 'not checked with' };
 
 // how a solution would fit the rest of the current stack if it took the place of its layer's pick
 function fitOf(R, id, x, coop) {
   const S = R.stack;
   if (id === 'N') {
-    if (((x.s.props || {}).ownStack || []).includes('H')) return chip('info', 'brings its own hosting');
+    if (((x.s.props || {}).ownStack || []).includes('H')) return chip('info', 'brings its own hosting', `${x.s.name} runs on its vendor's own servers, so choosing it also fixes the hosting layer.`);
     if (!coop && S.h && S.h.s.type === 'H-c' && S.h.s.name !== x.s.name) return chip('no', `${S.h.s.name} hosts only its own server`, 'A product cloud runs only its own networking solution');
     return '';   // networking and backend are not checked as a pair (Section 6.2)
   }
   if (id === 'H') {
     if (coop || R.H.forcedBy) return '';
     if (S.n && x.s.type === 'H-c' && x.s.name !== S.n.s.name) return chip('no', `hosts only ${x.s.name} servers`, `${x.s.name} does not run ${S.n.s.name}`);
-    if (!S.b || S.b.s.name === x.s.name) return chip('ok', 'same vendor');
+    if (!S.b || S.b.s.name === x.s.name) return chip('ok', 'same vendor', 'Hosting and backend come from the same vendor and are made to work together.');
     const st = hostStatus(null, x, S.b); return chip(st.st, `${pairText[st.st] || ''} ${S.b.s.name}`, st.why);
   }
   if (id === 'B') {
     if (coop || !S.h || R.H.forcedBy) return '';
-    if (S.h.s.name === x.s.name) return chip('ok', 'same vendor');
+    if (S.h.s.name === x.s.name) return chip('ok', 'same vendor', 'Hosting and backend come from the same vendor and are made to work together.');
     const st = hostStatus(null, S.h, x); return chip(st.st, `${pairText[st.st] || ''} ${S.h.s.name}`, st.why);
   }
   return '';
@@ -358,7 +431,7 @@ function render() {
   const w = weights(), wsum = Object.values(w).reduce((a, b) => a + b, 0);
   const wt = document.getElementById('wtable');
   wt.innerHTML = D.dimensions.map(d =>
-    `<tr><td>${d.id} ${esc(d.name)}</td><td style="text-align:right"><input type="number" min="0" max="100" step="1" data-w="${d.id}" value="${(100 * (w[d.id] || 0) / wsum).toFixed(1)}"></td></tr>`).join('')
+    `<tr><td>${tip(d.id + ' ' + esc(d.name), TIPS.dim[d.id])}</td><td style="text-align:right"><input type="number" min="0" max="100" step="1" data-w="${d.id}" value="${(100 * (w[d.id] || 0) / wsum).toFixed(1)}"></td></tr>`).join('')
     + (state.wOver[state.ptype] ? '<tr><td colspan="2" class="warn">Your own weights are used for this project type.</td></tr>' : '');
   wt.querySelectorAll('[data-w]').forEach(el => el.addEventListener('change', () => {
     const o = {}; let s = 0;
@@ -372,14 +445,14 @@ function render() {
   const out = [];
   for (const L of D.layers) {
     const r = R[L.id], color = COLORS[L.id];
-    let html = `<section class="card" id="layer-${L.id}" style="--c:${color}"><div class="layerhead"><span class="tag" style="background:${color}">${L.id}</span><h2 style="margin:0">${esc(L.name)}</h2></div>`;
+    let html = `<section class="card" id="layer-${L.id}" style="--c:${color}"><div class="layerhead"><span class="tag" style="background:${color}">${L.id}</span><h2 style="margin:0">${tip(esc(L.name), TIPS.layer[L.id])}</h2></div>`;
     if (L.id === 'T') {
       const n = R.N && R.N.pick;
       const opts = n ? (D.transports || []).filter(o => o.n === n.s.name) : [];
       html += r.pick ? '' : `<p class="meta">Transports and relays are chosen inside the networking solution (Section 4.2)${coop ? '; the co-op game needs a relay because one player hosts the game' : ''}.</p>`;
       const cls = s => /not possible/.test(s) ? 'none' : /^built in|^official add-on or sample$/.test(s) ? 'ok' : 'warn';
-      const tab = (kind, title) => { const o = opts.filter(x => x.kind === kind); return o.length ? `<table class="tr"><tr><th>${title}</th><th>Added round-trip time</th><th>Support</th></tr>` + o.map(x =>
-        `<tr><td>${esc(x.opt)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? 'baseline' : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${esc(x.support)}</td></tr>`).join('') + '</table>' : ''; };
+      const tab = (kind, title) => { const o = opts.filter(x => x.kind === kind); return o.length ? `<table class="tr"><tr><th>${tip(title, TIPS.type[kind === 'transport' ? 'T-a' : 'T-b'])}</th><th class="num">${tip('Added round-trip time', 'Measured extra delay of a message to the server and back, compared with the default transport of this networking solution. A minus sign means faster; – means not measured.')}</th><th>${tip('Support', 'How the option is provided: built in, by the vendor as an add-on or sample, by a third party, or with your own code.')}</th></tr>` + o.map(x =>
+        `<tr><td>${esc(x.opt)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? tip('baseline', 'The default transport; the delays of the other options are compared with it.') : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${tip(esc(x.support), supportTip(x.support))}</td></tr>`).join('') + '</table>' : ''; };
       if (n && !r.pick) html += opts.length ? `<div class="meta">Options compared for ${esc(n.s.name)} (Table 4.4); change the networking pick to see its options:</div>` + tab('transport', 'Transport') + tab('relay', 'Relay or P2P connection')
         : `<p class="meta">No transport or relay options recorded for ${esc(n.s.name)}.</p>`;
       if (!r.pick) { out.push(html + '</section>'); continue; }
@@ -393,15 +466,15 @@ function render() {
       const recName = rec[L.id] && rec[L.id].pick ? rec[L.id].pick.s.name : null;
       const top = r.forcedBy ? r.pick : (r.kept.find(x => x.s.name === recName) || r.kept[0]);
       const tieSet = new Set((r.ties || []).map(x => x.s.name));
-      const eq = x => tieSet.size > 1 && tieSet.has(x.s.name) ? '<span class="eq">equal pick</span>' : '';
+      const eq = x => tieSet.size > 1 && tieSet.has(x.s.name) ? `<span class="eq" data-tip="Less than ${TIE} below the best score of the layer. A difference this small does not matter, so the stack takes the one that works best with the other picks, then the cheaper one.">equal pick</span>` : '';
       const pickable = !r.forcedBy;
-      const card = (x, isRec, isMine, sel) => `<div class="pick${isRec ? ' rec' : ''}${isMine ? ' mine' : ''}${sel !== undefined ? ' pickable' : ''}"${sel !== undefined ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(sel)}" title="${isMine ? 'Click to go back to the recommended solution' : 'Click to use it in your stack again'}"` : ''}>
-        <div class="badges">${isRec ? '<span class="badge b-rec">★ Recommended</span>' : ''}${isMine ? '<span class="badge b-mine">✓ In your stack</span>' : isRec ? '<span class="badge b-out">not in your stack · click to use it</span>' : ''}${r.forcedBy ? `<span class="badge b-out">included with ${esc(r.forcedBy)}</span>` : ''}<span class="meta">${esc(typeName(L, x.s.type))}</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="name">${esc(x.s.name)}${eq(x)}</span><span class="score">${x.t.toFixed(2)} / 3</span></div>
+      const card = (x, isRec, isMine, sel) => `<div class="pick${isRec ? ' rec' : ''}${isMine ? ' mine' : ''}${sel !== undefined ? ' pickable' : ''}"${sel !== undefined ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(sel)}" data-tip="${isMine ? 'Click to go back to the recommended solution' : 'Click to use it in your stack again'}"` : ''}>
+        <div class="badges">${isRec ? BADGE_REC : ''}${isMine ? BADGE_MINE : isRec ? '<span class="badge b-out">not in your stack · click to use it</span>' : ''}${r.forcedBy ? `<span class="badge b-out" data-tip="${esc(r.forcedBy)} runs only on its vendor's servers, so this part comes with it.">included with ${esc(r.forcedBy)}</span>` : ''}<span class="meta">${tip(esc(typeName(L, x.s.type)), TIPS.type[x.s.type])}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="name">${esc(x.s.name)}${eq(x)}</span><span class="score" data-tip="Total score: the weighted average of the dimension scores, from 0 (poor) to 3 (best), with the weights of the project type.">${x.t.toFixed(2)} / 3</span></div>
         <div class="fits">${fitOf(R, L.id, x, coop)}</div>
         <div>${esc(x.s.why || '')}</div>
         ${noteLines(x.s, notes)}
-        <div class="meta">Pricing: ${esc((x.s.props || {}).pricing || 'not documented')}${costLine(x.s)} · ${coverage(x.s)}</div>
+        <div class="meta">Pricing: ${tip(esc((x.s.props || {}).pricing || 'not documented'), TIPS.pricing[(x.s.props || {}).pricing])}${costLine(x.s)} · ${coverage(x.s)}</div>
         ${flagLine(x.c.flags)}
         ${bars(x.s, color)}</div>`;
       const mine = r.chosen && r.pick !== top;
@@ -413,14 +486,14 @@ function render() {
         html += `<div class="meta" style="margin-top:4px">Alternatives by type, best first within each type${pickable ? ' (click one to use it in your stack; the stack panel shows what changes)' : ''}</div>`;
         for (const t of L.types) {
           if (!byType[t.id]) continue;
-          html += `<div class="typename" style="color:${color}">${esc(t.name)}<span class="n">${byType[t.id].length} ${byType[t.id].length === 1 ? 'solution' : 'solutions'}</span></div>` + byType[t.id].map(x => mine && x === r.pick
+          html += `<div class="typename" style="color:${color}">${tip(esc(t.name), TIPS.type[t.id])}<span class="n">${byType[t.id].length} ${byType[t.id].length === 1 ? 'solution' : 'solutions'}</span></div>` + byType[t.id].map(x => mine && x === r.pick
             ? card(x, false, true, '')
             : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${eq(x)} ${fitOf(R, L.id, x, coop)} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
         }
       }
     }
     if (r.removed.length)
-      html += `<details><summary>${r.removed.length} removed by filters</summary>${r.removed.map(x =>
+      html += `<details><summary>${r.removed.length} removed by filters</summary><div class="meta">Each line names the filter that removed the solution.</div>${r.removed.map(x =>
         `<div class="row"><span>${esc(x.s.name)}</span><span class="meta">${esc(x.c.reason)}</span></div>`).join('')}</details>`;
     out.push(html + '</section>');
   }
@@ -461,9 +534,11 @@ function stackPanel(rec, R, coop) {
   const cellOf = (Rx, id) => {
     const S = Rx.stack;
     if (id === 'T') {
-      if (coop) return S.relay ? `<b>${esc(S.relay.name)}</b><div class="meta">relay · ${S.relay.cost === undefined ? 'cost n.d.' : k(S.relay.cost) + ' USD'}</div>` : '<span class="meta">relay not recorded</span>';
+      if (coop) return S.relay ? `<b>${esc(S.relay.name)}</b><div class="meta">${tip('relay', 'A relay forwards the traffic between the players, because one player hosts the game and others cannot always connect to that player directly.')} · ${S.relay.cost === undefined ? 'cost n.d.' : k(S.relay.cost) + ' USD'}</div>` : '<span class="meta">relay not recorded</span>';
+      const tr = S.n && (D.transports || []).find(o => o.n === S.n.s.name && o.kind === 'transport' && o.rtt === 0);
+      if (tr) return `<b>${esc(tr.opt)}</b><div class="meta">${tip(/only/.test(tr.note || '') ? `only transport of ${esc(S.n.s.name)}` : `default of ${esc(S.n.s.name)}`, 'The transport is part of the networking solution, so it is chosen there and not as a separate service. This is its default; the Transport and relay section lists the other options and their added delay.')}</div>`;
       if (Rx.T && Rx.T.forcedBy) return `<span class="meta">fixed by ${esc(Rx.T.forcedBy)}</span>`;
-      return '<span class="meta">chosen inside N</span>';
+      return `<span class="meta">${tip('chosen inside N', 'The transport is part of the networking solution, so it is chosen there and not as a separate service. The Transport and relay section lists the options.')}</span>`;
     }
     if (id === 'H' && coop) return '<span class="meta">not needed (a player hosts)</span>';
     const x = name(Rx, id); if (!x) return '<span class="none">none</span>';
@@ -475,23 +550,23 @@ function stackPanel(rec, R, coop) {
     const S = Rx.stack;
     if (a === 'N') {
       if (!S.h || !S.n) return '';
-      if (Rx.H.forcedBy) return chip('info', 'own servers');
+      if (Rx.H.forcedBy) return chip('info', 'own servers', `${S.n.s.name} runs only on its vendor's servers, so the hosting comes with it.`);
       if (S.h.s.type === 'H-c' && S.h.s.name !== S.n.s.name) return chip('no', 'does not fit', `${S.h.s.name} hosts only its own server, not ${S.n.s.name}`);
-      return chip('ok', 'runs on this host');
+      return chip('ok', 'runs on this host', `The server of ${S.n.s.name} can run on ${S.h.s.name}. General hosting services run any server build; product clouds run only their own server.`);
     }
     if (!S.h || !S.b) return '';
     if (Rx.H.forcedBy) return chip('nd', 'not checked', 'Backend with the vendor servers of the networking solution: not checked');
-    if (S.h.s.name === S.b.s.name) return chip('ok', 'same vendor');
+    if (S.h.s.name === S.b.s.name) return chip('ok', 'same vendor', 'Hosting and backend come from the same vendor and are made to work together.');
     const st = hostStatus(null, S.h, S.b);
     return chip(st.st, { 'ok': 'officially supported', 'own code': 'needs own code', 'no': 'does not work', 'not documented': 'not documented', 'not checked': 'not checked' }[st.st], st.why);
   };
   const grid = `style="grid-template-columns:30px repeat(${nc},minmax(0,1fr))"`;
-  let html = `<h2>Stack</h2><div class="sp-grid" ${grid}><div></div>${cols.map(c => `<div class="sp-head${c[2] && changed ? ' yours' : ''}">${c[0]}</div>`).join('')}`;
+  let html = `<h2>${tip('Stack', 'One solution per layer. N networking, T transport and relay, H server hosting, B backend. The small labels between the layers show whether the neighbouring picks work together.')}</h2><div class="sp-grid" ${grid}><div></div>${cols.map(c => `<div class="sp-head${c[2] && changed ? ' yours' : ''}">${c[0]}</div>`).join('')}`;
   const layerRow = id => {
     const recN = name(rec, id), curN = name(R, id);
     const diff = changed && (recN && recN.s.name) !== (curN && curN.s.name);
-    return `<div class="sp-tag" style="background:${COLORS[id]}" data-go="${id}" title="Go to the layer">${id}</div>` + cols.map(c =>
-      `<div class="sp-cell${diff && c[2] ? ' diff' : ''}" data-go="${id}" tabindex="0" role="button" title="Go to the layer">${cellOf(c[1], id)}</div>`).join('');
+    return `<div class="sp-tag" style="background:${COLORS[id]}" data-go="${id}" data-tip="${esc(TIPS.layer[id])} Click to go to the layer.">${id}</div>` + cols.map(c =>
+      `<div class="sp-cell${diff && c[2] ? ' diff' : ''}" data-go="${id}" tabindex="0" role="button">${cellOf(c[1], id)}</div>`).join('');
   };
   const linkRow = (a, b) => coop ? '' : `<div></div>` + cols.map(c => `<div class="sp-link">${linkOf(c[1], a, b)}</div>`).join('');
   html += layerRow('N') + linkRow('N', 'H') + layerRow('T') + layerRow('H') + linkRow('H', 'B') + layerRow('B');
@@ -500,15 +575,15 @@ function stackPanel(rec, R, coop) {
   const rv = D.revenue, lo = rv && rv.dauMau[state.ptype] !== undefined ? rv.arpdau[0] * rv.dauMau[state.ptype] * rv.days : null;
   html += '</div>';
   const row = (label, f) => `<tr><th>${label}</th>${cols.map(c => f(c[1])).join('')}</tr>`;
-  html += `<table class="sp-tbl">` + row('Mean score of the layers', Rx => `<td>${mean(Rx).toFixed(2)}</td>`)
-    + row('Cost, USD per 1,000 MAU and month', Rx => `<td>${Rx.stack.known ? '' : '≥ '}${k(Rx.stack.cost)}</td>`)
-    + (lo ? row('Share of a median game’s revenue', Rx => { const s = Rx.stack.cost / lo; return `<td class="${s > 1 ? 'none' : s > 0.5 ? 'warn' : 'ok'}">${Math.round(100 * s)}%</td>`; }) : '') + '</table>';
+  html += `<table class="sp-tbl">` + row(tip('Mean score of the layers', 'The average total score of the picked solutions, from 0 to 3.'), Rx => `<td>${mean(Rx).toFixed(2)}</td>`)
+    + row(tip('Cost, USD per 1,000 MAU and month', 'Estimated list-price cost of the whole stack for 1,000 monthly active users at the chosen scale (Chapter 5). The team\'s own work is not included; ≥ means a part has no price data.'), Rx => `<td>${Rx.stack.known ? '' : '≥ '}${k(Rx.stack.cost)}</td>`)
+    + (lo ? row(tip('Share of a median game’s revenue', 'Stack cost divided by the revenue of a game with median revenue (Section 5.2). Green: below 50%, orange: 50–100%, red: more than the revenue.'), Rx => { const s = Rx.stack.cost / lo; return `<td class="${s > 1 ? 'none' : s > 0.5 ? 'warn' : 'ok'}">${Math.round(100 * s)}%</td>`; }) : '') + '</table>';
   if (changed) html += `<p style="margin:10px 0 0"><button data-reset>Back to the recommended stack</button></p>`;
   else html += `<p class="hint" style="margin:8px 0 0">Click any alternative in the lists to try it; the panel then shows your stack next to the recommended one.</p>`;
   const scaleTxt = { '1k': '1,000', '10k': '10,000', '100k': '100,000' }[state.scale];
   if (lo) html += `<p class="hint" style="margin:8px 0 0">At ${scaleTxt} MAU. Median revenue: ${k(lo)} USD per 1,000 MAU at an ARPDAU of $${rv.arpdau[0]} (Section 5.2); upper quartile ${k(rv.arpdau[1] * rv.dauMau[state.ptype] * rv.days)} USD.</p>`;
   html += costAdvice(R, coop, lo);
-  html += `<div class="legend"><span class="badge b-rec">★ Recommended</span> <span class="badge b-mine">✓ In your stack</span><br>${chip('ok', 'works')} ${chip('own code', 'own code')} ${chip('no', 'does not fit')} ${chip('not documented', 'not documented')}</div>`;
+  html += `<div class="legend">${BADGE_REC} ${BADGE_MINE}<br>${chip('ok', 'works')} ${chip('own code', 'own code')} ${chip('no', 'does not fit')} ${chip('not documented', 'not documented')} ${chip('info', 'own servers')}</div>`;
   return html;
 }
 
@@ -552,7 +627,7 @@ function tieBox(r, top) {
     const dc = o.e.cost - pick.e.cost; if (Math.abs(dc) > 5e-6) d.push(`stack cost ${dc > 0 ? '+' : '−'}${k(Math.abs(dc))} USD per 1,000 MAU`);
     return d.length ? d.join('; ') : 'same stack otherwise';
   };
-  return `<div class="tie"><b>Equal picks</b> (less than ${TIE} apart): ${r.tieInfo.map(i => `${esc(i.x.s.name)} ${i.x.t.toFixed(2)}`).join(' · ')}. The stack uses ${esc(pick.x.s.name)} because ${why}.`
+  return `<div class="tie"><b data-tip="Solutions less than ${TIE} below the best score of the layer. The stack takes the one that works best with the other picks, then the cheaper one, then the higher score." class="tip">Equal picks</b> (less than ${TIE} apart): ${r.tieInfo.map(i => `${esc(i.x.s.name)} ${i.x.t.toFixed(2)}`).join(' · ')}. The stack uses ${esc(pick.x.s.name)} because ${why}.`
     + others.map(o => `<div class="meta">${esc(o.x.s.name)}: ${esc(diff(o))}.</div>`).join('') + `</div>`;
 }
 
@@ -572,22 +647,26 @@ function strengths() {
 }
 function noteLines(s, notes, short) {
   const st = notes[s.id], lim = (s.props || {}).limits;
-  if (short) return (st ? `<div class="good">Best in its layer: ${esc(st.join('; '))}</div>` : '') + (lim ? `<div class="lim">${esc(lim)}</div>` : '');
-  return (st ? `<div class="good">Best in its layer for ${esc(st.join('; '))}</div>` : '') + (lim ? `<div class="lim">Limit: ${esc(lim)}</div>` : '');
+  if (short) return (st ? `<div class="good">${tip('Best in its layer', BEST_TIP)}: ${esc(st.join('; '))}</div>` : '') + (lim ? `<div class="lim">${esc(lim)}</div>` : '');
+  return (st ? `<div class="good">${tip('Best in its layer', BEST_TIP)} for ${esc(st.join('; '))}</div>` : '') + (lim ? `<div class="lim">${tip('Limit', 'A known restriction to check before you choose it.')}: ${esc(lim)}</div>` : '');
 }
 function coverage(s) {
   const n = s.criteriaScored || 0, nd = s.notDocumented || 0;
   if (!n) return `${nd} criteria not documented`;
   const all = n + nd;
-  return nd / all > 0.2 ? `<span class="warn">based on ${n} of ${all} criteria (less data than most)</span>` : `based on ${n} of ${all} criteria`;
+  const t = 'How many of the scoring criteria had information. Criteria without information are left out of the score, not counted as 0.';
+  return nd / all > 0.2 ? `<span class="warn tip" data-tip="${esc(t + ' More than 20% are missing here, so the score rests on less data than most.')}">based on ${n} of ${all} criteria (less data than most)</span>` : tip(`based on ${n} of ${all} criteria`, t);
 }
 
+const BADGE_REC = '<span class="badge b-rec" data-tip="The pick of the framework with the weights of the project type and your filters.">★ Recommended</span>';
+const BADGE_MINE = '<span class="badge b-mine" data-tip="What you have selected. Click an alternative in the lists to try it; the stack panel compares it with the recommended stack.">✓ In your stack</span>';
+const BEST_TIP = 'The top score of its layer in this dimension, at least 2.5 and shared by at most two solutions.';
 function typeName(L, id) { const t = L.types.find(t => t.id === id); return t ? t.name : id; }
-function costLine(s) { const c = costOf(s); return c === undefined ? '' : ` · est. ${(1000 * c).toFixed(2)} USD per 1,000 MAU and month`; }
-function flagLine(f) { return f && f.length ? `<div class="warn">Filter value not documented, kept: ${esc(f.map(x => x.replace(' not documented', '')).join(', '))}</div>` : ''; }
+function costLine(s) { const c = costOf(s); return c === undefined ? '' : ` · ${tip(`est. ${(1000 * c).toFixed(2)} USD per 1,000 MAU and month`, 'Estimated list-price cost for the usage profile of the project type at the chosen scale (Chapter 5). The team\'s own work is not included.')}`; }
+function flagLine(f) { return f && f.length ? `<div class="warn">${tip('Filter value not documented', 'No information was found for this filter, so the solution is kept but marked. Check it yourself.')}, kept: ${esc(f.map(x => x.replace(' not documented', '')).join(', '))}</div>` : ''; }
 function bars(s, color) {
   return `<details><summary>Scores per dimension</summary><div class="bars">${D.dimensions.filter(d => s.scores[d.id] !== undefined).map(d =>
-    `<div>${esc(d.name)}<div class="bar"><span style="width:${100 * s.scores[d.id] / 3}%;background:${color}"></span></div></div><div style="text-align:right">${s.scores[d.id].toFixed(1)}</div>`).join('')}</div></details>`;
+    `<div>${tip(esc(d.name), TIPS.dim[d.id])}<div class="bar"><span style="width:${100 * s.scores[d.id] / 3}%;background:${color}"></span></div></div><div style="text-align:right">${s.scores[d.id].toFixed(1)}</div>`).join('')}</div></details>`;
 }
 function esc(x) { return String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 </script>
