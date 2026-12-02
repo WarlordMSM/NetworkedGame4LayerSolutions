@@ -40,7 +40,11 @@
   .chips label:has(input:checked) { background: #1f2937; color: #fff; border-color: #1f2937; }
   .check { font-size: 13px; display: flex; gap: 6px; align-items: center; }
   .hint { color: var(--muted); font-size: 12px; }
-  button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; }
+  button:hover { background: #eff6ff; }
+  button:focus-visible, summary:focus-visible, .sp-cell:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  button.primary { background: #2563eb; color: #fff; width: 100%; padding: 8px 12px; }
+  button.primary:hover { background: #1d4ed8; }
   .results { display: grid; gap: 16px; }
   .layerhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
   .layerhead .tag { color: #fff; font-weight: 700; border-radius: 6px; padding: 1px 8px; font-size: 13px; }
@@ -87,7 +91,18 @@
   .warn { color: var(--warn); font-size: 12px; }
   .none { color: var(--bad); font-weight: 600; }
   details { margin-top: 6px; }
-  summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #2563eb; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; user-select: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '▸'; display: inline-block; font-size: 11px; transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  summary:hover { text-decoration: underline; }
+  summary .tip { border-bottom: 0; }
+  details.box > summary { display: flex; width: 100%; box-sizing: border-box; border: 1px solid #2563eb; border-radius: 6px; padding: 7px 10px; background: #eff6ff; font-size: 14px; }
+  details.box > summary:hover { background: #dbeafe; text-decoration: none; }
+  details.box[open] > summary { border-radius: 6px 6px 0 0; }
+  .trylink { color: #2563eb; font-weight: 600; cursor: pointer; text-decoration: underline; }
+  .sp-cell[data-go] { cursor: pointer; }
+  .sp-cell[data-go]:hover { border-color: #2563eb; }
   table.w { border-collapse: collapse; font-size: 12px; width: 100%; }
   table.w td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
   table.w input { width: 58px; padding: 2px 4px; }
@@ -128,7 +143,7 @@
     <select id="ptype"></select>
     <label class="f" for="scale"><span class="tip" data-tip="Monthly active users (MAU): the number of different players in a month. It changes the costs, because many prices have free allowances, fixed fees or volume steps.">Scale (monthly active users, sets the costs)</span></label>
     <select id="scale"><option value="1k">1,000 MAU</option><option value="10k" selected>10,000 MAU</option><option value="100k">100,000 MAU</option></select>
-    <details><summary><span class="tip" data-tip="The weight is how much a dimension counts in the total score of a solution. Change them to your own priorities; they are rescaled to add up to 100%.">Show and change the weights</span></summary><table class="w" id="wtable"></table><p style="margin:6px 0 0"><button id="wreset">Reset to the framework weights</button></p><p class="hint">Weights in %, rescaled to add up to 100.</p></details>
+    <details class="box"><summary><span class="tip" data-tip="The weight is how much a dimension counts in the total score of a solution. Change them to your own priorities; they are rescaled to add up to 100%.">Show and change the weights</span></summary><table class="w" id="wtable"></table><p style="margin:6px 0 0"><button id="wreset">Reset to the framework weights</button></p><p class="hint">Weights in %, rescaled to add up to 100.</p></details>
     <h2 style="margin-top:20px"><span class="tip" data-tip="Filters remove the solutions that do not meet a hard requirement. A solution with no information for a filter is kept and marked.">Filters</span> <span class="hint">(optional)</span></h2>
     <div id="filters"></div>
     <p style="margin-top:16px"><button id="reset">Clear all filters</button></p>
@@ -581,7 +596,7 @@ function stackPanel(rec, R, coop) {
     + row(tip('Cost, USD per 1,000 MAU and month', 'Estimated list-price cost of the whole stack for 1,000 monthly active users at the chosen scale (Chapter 5). The team\'s own work is not included; ≥ means a part has no price data.'), Rx => `<td>${Rx.stack.known ? '' : '≥ '}${k(Rx.stack.cost)}</td>`)
     + (lo ? row(tip('Share of a median game’s revenue', 'Stack cost divided by the revenue of a typical game: median in-app purchase and ad revenue per daily player (Section 3.5). The warnings go by this share. Green: below 50%, orange: 50–100%, red: more than the revenue.'), Rx => shareCell(Rx.stack.cost / lo, true))
       + row(tip('Share of a successful game’s revenue', 'Stack cost divided by the revenue of a game in the upper quartile of in-app purchase and ad revenue (Section 3.5). Successful multiplayer games on Steam earn a similar amount per player.'), Rx => shareCell(Rx.stack.cost / hi, false)) : '') + '</table>';
-  if (changed) html += `<p style="margin:10px 0 0"><button data-reset>Back to the recommended stack</button></p>`;
+  if (changed) html += `<p style="margin:10px 0 0"><button class="primary" data-reset>↺ Back to the recommended stack</button></p>`;
   else html += `<p class="hint" style="margin:8px 0 0">Click any alternative in the lists to try it; the panel then shows your stack next to the recommended one.</p>`;
   const scaleTxt = { '1k': '1,000', '10k': '10,000', '100k': '100,000' }[state.scale];
   if (lo) html += `<p class="hint" style="margin:8px 0 0">At ${scaleTxt} MAU. Revenue per 1,000 MAU and month, in-app purchases and ads: ${k(lo)} USD for a typical game (median, $${rv.arpdau[0]} per daily player) and ${k(hi)} USD for a successful one (upper quartile, $${rv.arpdau[1]}) (Section 3.5).</p>`;
@@ -604,7 +619,7 @@ function costAdvice(R, coop, lo) {
   const share = S.cost / lo;
   return `<p class="${share > 1 ? 'none' : 'warn'} advice">${share > 1 ? 'Your stack costs more than a game with median revenue earns.' : `Your stack takes ${Math.round(100 * share)}% of the revenue of a game with median revenue.`}`
     + (big && big.c > 0 ? ` Most of it is ${esc(big.x.s.name)} (${k(big.c)} USD).` : '')
-    + (alt ? ` <span class="pickable" data-sel="${big.id}|${esc(alt.s.name)}" tabindex="0" role="button"><u>Try ${esc(alt.s.name)}</u></span>: score ${alt.t.toFixed(2)}, ${k(costOf(alt.s))} USD.` : '') + `</p>`;
+    + (alt ? ` <span class="pickable trylink" data-sel="${big.id}|${esc(alt.s.name)}" tabindex="0" role="button">Try ${esc(alt.s.name)} →</span>: score ${alt.t.toFixed(2)}, ${k(costOf(alt.s))} USD.` : '') + `</p>`;
 }
 
 function netCostNote() {
