@@ -769,12 +769,12 @@ function stackPanel(rec, R, coop) {
   const row = (label, f) => `<tr><th>${label}</th>${cols.map(c => f(c[1])).join('')}</tr>`;
   html += `<table class="sp-tbl">` + row(tip('Mean score of the layers', 'The average total score of the picked solutions, from 0 to 3.'), Rx => `<td>${mean(Rx).toFixed(2)}</td>`)
     + row(tip('Cost, USD per 1,000 MAU and month', 'Estimated list-price cost of the whole stack for 1,000 monthly active users at the chosen scale. The team\'s own work is not included; ≥ means a part has no price data.'), Rx => `<td>${Rx.stack.known ? '' : '≥ '}${k(Rx.stack.cost)}</td>`)
-    + (lo ? row(tip('Share of revenue, lower case', 'Stack cost divided by the lower revenue estimate: for PC games the median of 25 multiplayer games on Steam with typical playtime, for mobile the median in-app purchase and ad revenue. The warnings go by this share. Green: below 50%, orange: 50–100%, red: more than the revenue.'), Rx => shareCell(Rx.stack.cost / lo, true))
-      + row(tip('Share of revenue, successful game', 'Stack cost divided by the revenue of a successful game: for PC games the median of 25 multiplayer games on Steam with the playtime of the cost profiles, for mobile the upper quartile of in-app purchase and ad revenue.'), Rx => shareCell(Rx.stack.cost / hi, false)) : '') + '</table>';
+    + (lo ? row(tip('Share of revenue, typical game', 'Stack cost divided by the revenue of a typical game, neither a hit nor a failure: for PC games the median of Steam games of this type with typical playtime, for mobile the median in-app purchase and ad revenue. The warnings go by this share. Green: below 50%, orange: 50–100%, red: more than the revenue.'), Rx => shareCell(Rx.stack.cost / lo, true))
+      + row(tip('Share of revenue, successful game', 'Stack cost divided by the revenue of a successful game: for PC games the median of Steam games of this type with the longer playtime of games that keep their players, for mobile the upper quartile of in-app purchase and ad revenue.'), Rx => shareCell(Rx.stack.cost / hi, false)) : '') + '</table>';
   if (changed) html += `<p style="margin:10px 0 0"><button class="primary" data-reset>↺ Back to the recommended stack</button></p>`;
   else html += `<p class="hint" style="margin:8px 0 0">Click an alternative in the lists to compare it here.</p>`;
   const scaleTxt = { '1k': '1,000', '10k': '10,000', '100k': '100,000' }[state.scale];
-  if (lo) html += `<p class="hint" style="margin:8px 0 0">At ${scaleTxt} MAU. Revenue per 1,000 MAU a month: ${k(lo)} USD (lower case), ${k(hi)} USD (successful game).</p>`;
+  if (lo) html += `<p class="hint" style="margin:8px 0 0">At ${scaleTxt} MAU. Revenue per 1,000 MAU a month: ${k(lo)} USD (typical game), ${k(hi)} USD (successful game).</p>`;
   html += costAdvice(R, coop, lo);
   html += `<div class="legend">${BADGE_REC} ${BADGE_MINE}<br>${chip('ok', 'works')} ${chip('own code', 'own code')} ${chip('no', 'does not fit')} ${chip('not documented', 'not documented')} ${chip('info', 'own servers')}</div>`;
   return html;
@@ -792,7 +792,7 @@ function costAdvice(R, coop, lo) {
       .sort((a, b) => costOf(a.s) - costOf(b.s))[0];
   }
   const share = S.cost / lo;
-  return `<p class="${share > 1 ? 'none' : 'warn'} advice">${share > 1 ? 'Your stack costs more than the game earns in the lower revenue case.' : `Your stack takes ${Math.round(100 * share)}% of the revenue in the lower case.`}`
+  return `<p class="${share > 1 ? 'none' : 'warn'} advice">${share > 1 ? 'Your stack costs more than the game a typical game earns.' : `Your stack takes ${Math.round(100 * share)}% of the revenue of a typical game.`}`
     + (big && big.c > 0 ? ` Most of it is ${esc(big.x.s.name)} (${k(big.c)} USD).` : '')
     + (alt ? ` <span class="pickable trylink" data-sel="${big.id}|${esc(alt.s.name)}" tabindex="0" role="button">Try ${esc(alt.s.name)} →</span>: score ${alt.t.toFixed(2)}, ${k(costOf(alt.s))} USD.` : '') + `</p>`;
 }
