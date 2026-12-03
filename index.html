@@ -103,6 +103,20 @@
   .row:first-of-type { border-top: 0; }
   .typename { font-size: 15px; font-weight: 700; margin: 18px 0 4px; padding: 5px 10px; border-left: 4px solid currentColor; border-radius: 4px; background: color-mix(in srgb, currentColor 9%, transparent); }
   .typename .n { font-weight: 400; font-size: 12px; opacity: .8; margin-left: 6px; }
+  details.trace .tsum { font-size: 12px; color: var(--muted); margin: 6px 0; }
+  details.trace .twrap { overflow-x: auto; }
+  table.ttab { border-collapse: collapse; width: 100%; font-size: 12px; }
+  table.ttab th, table.ttab td { border-bottom: 1px solid var(--line); padding: 3px 5px; text-align: left; vertical-align: top; }
+  table.ttab th { font-weight: 600; background: #f9fafb; }
+  table.ttab td.num, table.ttab th.num { text-align: right; white-space: nowrap; }
+  table.ttab tr.tdim td { background: #f3f4f6; font-weight: 600; }
+  table.ttab .tsrc { color: var(--muted); font-size: 11px; }
+  table.ttab .nd { color: var(--muted); }
+  .tbasis { display: inline-block; font-size: 11px; border-radius: 999px; padding: 0 6px; border: 1px solid; white-space: nowrap; }
+  .tb-test { color: #166534; border-color: #86efac; background: #f0fdf4; }
+  .tb-doc { color: #1e40af; border-color: #93c5fd; background: #eff6ff; }
+  .tb-mix { color: #0f766e; border-color: #5eead4; background: #f0fdfa; }
+  .tb-judge { color: #92400e; border-color: #fcd34d; background: #fffbeb; }
   .bars { display: grid; grid-template-columns: 1fr 34px; gap: 2px 8px; font-size: 12px; margin-top: 8px; }
   .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 5px; }
   .bar > span { display: block; height: 100%; }
@@ -674,7 +688,7 @@ function render() {
         ${noteLines(x.s, notes)}
         <div class="meta">Pricing: ${tip(esc((x.s.props || {}).pricing || 'not documented'), TIPS.pricing[(x.s.props || {}).pricing])}${costLine(x.s)} · ${coverage(x.s)}</div>
         ${flagLine(x.c.flags)}
-        ${bars(x.s, color)}</div>`;
+        ${bars(x.s, color)}${traceBox(x.s)}</div>`;
       const mine = r.chosen && r.pick !== top;
       html += card(top, !r.forcedBy, !mine, mine ? '' : (r.chosen ? '' : undefined));
       if (!r.chosen) html += tieBox(r, top);
@@ -872,6 +886,28 @@ function flagLine(f) { return f && f.length ? `<div class="warn">${tip('Filter v
 function bars(s, color) {
   return `<details><summary>Scores per dimension</summary><div class="bars">${D.dimensions.filter(d => s.scores[d.id] !== undefined).map(d =>
     `<div>${tip(esc(d.name), TIPS.dim[d.id])}<div class="bar"><span style="width:${100 * s.scores[d.id] / 3}%;background:${color}"></span></div></div><div style="text-align:right">${s.scores[d.id].toFixed(1)}</div>`).join('')}</div></details>`;
+}
+// R3: every criterion behind the score with its value, 0-3 score, basis, source and check date; tests, documents and judgment kept apart
+const BASIS_CLS = { 'Test': 'tb-test', 'Test (author rating)': 'tb-test', 'Document': 'tb-doc', 'Documents and test': 'tb-mix', 'Author judgment': 'tb-judge', 'Author check': 'tb-judge' };
+const BASIS_TIP = { 'Test': 'Measured or checked in the Unity test project.', 'Test (author rating)': 'Rated by the author from the integration work in the test project.',
+  'Document': 'Taken from the vendor\'s public documentation or price list.', 'Documents and test': 'Combines vendor pages and the integration in the test project.',
+  'Author judgment': 'Judged by the author from the documentation with fixed meanings for 0 to 3.', 'Author check': 'Checked by the author in public channels.' };
+function traceBox(s) {
+  const T = s.trace || []; if (!T.length) return '';
+  const K = D.traceKeys, cnt = {};
+  T.forEach(t => { const b = K.basis[t[4]].replace(' (author rating)', ''); cnt[b] = (cnt[b] || 0) + 1; });
+  const LBL = { 'Test': 'from tests', 'Document': 'from documents', 'Documents and test': 'from documents and tests', 'Author judgment': 'author judgment', 'Author check': 'author check' };
+  const sum = Object.entries(cnt).map(([b, n]) => `<span class="tbasis ${BASIS_CLS[b] || ''}">${n} ${esc(LBL[b] || b)}</span>`).join(' ');
+  const rowsHtml = D.dimensions.map(d => {
+    const r = T.filter(t => t[0] === +d.id); if (!r.length) return '';
+    return `<tr class="tdim"><td colspan="4">${esc(d.name)}${s.scores[d.id] !== undefined ? ` · ${s.scores[d.id].toFixed(1)}` : ' · not documented'}</td></tr>` + r.map(t => {
+      const b = K.basis[t[4]], val = t[2] ? esc(t[2]) : '–';
+      return `<tr><td>${esc(t[1])}</td><td>${t[7] ? `<span class="tip" data-tip="${esc(t[7])}">${val}</span>` : val}</td><td class="num">${t[3] === null ? '<span class="nd">n.d.</span>' : t[3].toFixed(t[3] % 1 ? 1 : 0)}</td>`
+        + `<td><span class="tbasis ${BASIS_CLS[b] || ''}" data-tip="${esc(BASIS_TIP[b] || '')}">${esc(b)}</span><div class="tsrc">${esc(K.source[t[5]])}${K.checked[t[6]] ? ', checked ' + esc(K.checked[t[6]]) : ''}</div></td></tr>`;
+    }).join('');
+  }).join('');
+  return `<details class="trace"><summary>Where the score comes from</summary><div class="tsum">${T.length} criteria: ${sum}. A dimension score is the mean of its criteria; criteria marked n.d. had no information and are left out.</div>`
+    + `<div class="twrap"><table class="ttab"><tr><th>Criterion</th><th>Value</th><th class="num">0–3</th><th>Basis and source</th></tr>${rowsHtml}</table></div></details>`;
 }
 function esc(x) { return String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 </script>

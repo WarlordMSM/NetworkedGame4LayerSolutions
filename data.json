@@ -455,7 +455,399 @@
      }
     }
    },
-   "why": "Strongest: business fit (3.0), costs (3.0); weakest: performance (1.7), reliability and security (1.7)"
+   "why": "Strongest: business fit (3.0), costs (3.0); weakest: performance (1.7), reliability and security (1.7)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "100%: Server-authoritative, Client-authoritative / shared, Host-based",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "68%: prediction/rollback, interest management",
+     2.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "90%: Dedicated server, Client-hosted",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "60%: UDP, WebSocket",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "85.3 kbit/s (best 35.3)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "0.84 s (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "72.6%",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "50% (N1, n=3)",
+     2.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.81 ms (best 0.22)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "31.77 per player-minute (N1)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.71 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "138 players (best 196)",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 3.48%, memory 82 MB",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "Encryption=1, Auth=0, AntiCheat=0 | NGO encryption is opt-in (off by default; C4 test found it unencrypted)"
+    ],
+    [
+     6,
+     "API stability",
+     "3/3",
+     3.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=1, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Runs on any host; UGS Relay optional",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – MIT [6]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "21 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "5.6 years (first release 2021-05-06)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "2 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Library; monitoring comes from the host",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Library; servers run on the chosen host or relay (hosting layer)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "3",
+     3.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "2.4",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/3/3/3/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Unity team answers in Unity Discussions; no paid plan documented",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "83%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=3; intuitiveness (b)=3"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free; costs only from the chosen host or relay",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Library; depends on the host",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s2",
@@ -535,7 +927,399 @@
     },
     "mature": true
    },
-   "why": "Strongest: business fit (3.0), costs (3.0); weakest: performance (1.9), platforms (2.0)"
+   "why": "Strongest: business fit (3.0), costs (3.0); weakest: performance (1.9), platforms (2.0)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "100%: Server-authoritative, Client-authoritative / shared, Host-based",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "100%: prediction/rollback, lag compensation, interest management",
+     3.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "90%: Dedicated server, Client-hosted",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "80%: UDP, TCP, WebSocket",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "56.5 kbit/s (best 35.3)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "0.77 s (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "67.2%",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "40% (N1, n=3)",
+     1.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "1.19 ms (best 0.22)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "0.00 per player-minute (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.11 m (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "124 players (best 196)",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 5.29%, memory 86 MB",
+     1.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/2",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "3/3",
+     3.0,
+     1,
+     1,
+     2,
+     "Encryption=1, Auth=1, AntiCheat=1"
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "No provider needed; any host",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – MIT [4]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "36 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "8.4 years (first release 2018-07-22)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "1000 (vendor claim \"over 1000\")",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Library; docs point to Edgegap plugin for hosting",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "2.0",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/1/2/3"
+    ],
+    [
+     7,
+     "Official support",
+     "Discord; staff answers not stated",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "91%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free and open source",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s3",
@@ -612,7 +1396,399 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), business fit (2.5); weakest: reliability and security (1.7), platforms (2.0)"
+   "why": "Strongest: costs (3.0), business fit (2.5); weakest: reliability and security (1.7), platforms (2.0)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "100%: Server-authoritative, Client-authoritative / shared, Host-based",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "100%: prediction/rollback, lag compensation, interest management",
+     3.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "90%: Dedicated server, Client-hosted",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "20%: WebRTC",
+     0.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "85.5 kbit/s (best 35.3)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "0.97 s (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "93.2%",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "53% (N1, n=2)",
+     2.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.36 ms (best 0.22)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "1.50 per player-minute (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "1.10 m (N1)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "196 players (best 196)",
+     3.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 2.33%, memory 90 MB",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "Encryption=0, Auth=1, AntiCheat=0"
+    ],
+    [
+     6,
+     "API stability",
+     "1.5/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0.5, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "No provider needed; any host",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "source-available custom licence (not OSI); paid Pro [5]",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "9 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     "v3 LTS; v4 active"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "4.9 years (first release 2021-12-24)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "25 named",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Library; docs list hosting services",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/1/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Priority support via sponsorship (no times); developer answers email/Discord",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "95%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free; optional sponsorship",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s4",
@@ -692,7 +1868,399 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), networking functions (2.8); weakest: reliability and security (1.3), performance (1.7)"
+   "why": "Strongest: costs (3.0), networking functions (2.8); weakest: reliability and security (1.3), performance (1.7)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "100%: Server-authoritative, Client-authoritative / shared, Host-based",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "100%: prediction/rollback, lag compensation, interest management",
+     3.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "100%: Dedicated server, Client-hosted, Peer-to-peer",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "80%: UDP, WebSocket, WebRTC",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "63.9 kbit/s (best 35.3)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "1.46 s (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "74.1%",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "50% (N1, n=3)",
+     2.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "1.35 ms (best 0.22)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "2.00 per player-minute (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.60 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "140 players (best 196)",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 5.27%, memory 147 MB",
+     1.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "0/3",
+     0.0,
+     1,
+     1,
+     2,
+     "Encryption=0, Auth=0, AntiCheat=0"
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Open source (MIT); self-host anywhere",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – MIT [2]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "14 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "2.0 years (first release 2024-11-29)",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "4 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Library (relay dashboard shows live usage; no logs or alerts)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Library; vendor runs the free PurrTransport relay",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.2",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/1/1/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Studio support from $500/month (no times); Discord",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "99%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free (MIT); relay plans from $20/month optional",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Library (relay: up to 64/128 players per lobby by plan)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s5",
@@ -768,7 +2336,399 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), networking functions (2.7); weakest: reliability and security (1.3), developer experience (1.4)"
+   "why": "Strongest: costs (3.0), networking functions (2.7); weakest: reliability and security (1.3), developer experience (1.4)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "68%: Server-authoritative, Host-based",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "64%: prediction/rollback, lag compensation",
+     2.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "90%: Dedicated server, Client-hosted",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "100%: UDP, TCP, WebSocket, WebRTC",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "35.3 kbit/s (best 35.3)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "0.93 s (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "not measured",
+     null,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "43% (N1, n=3)",
+     1.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.45 ms (best 0.22)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "4.13 per player-minute (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "1.03 m (N1)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "132 players (best 196)",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 2.83%, memory 302 MB",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "0/3",
+     0.0,
+     1,
+     1,
+     2,
+     "Encryption=0, Auth=0, AntiCheat=0"
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "No provider needed",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary, free; 'All Rights Reserved'; Pro features [5]",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "last release 2026-06-09, count not documented",
+     2.0,
+     1,
+     1,
+     2,
+     "count not documented (Asset Store shows latest only)"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "4.2 years (first release 2022-09-10)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "1 named",
+     0.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Free library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "public channel, no user discussion seen",
+     1.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/1/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Discord only",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "95%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free core; Pro price not published",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Library",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s6",
@@ -852,7 +2812,459 @@
      }
     }
    },
-   "why": "Strongest: networking functions (2.7), reliability and security (2.5); weakest: operations and life cycle (1.5), costs (1.5)"
+   "why": "Strongest: networking functions (2.7), reliability and security (2.5); weakest: operations and life cycle (1.5), costs (1.5)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "100%: Server-authoritative, Client-authoritative / shared, Host-based",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "100%: prediction/rollback, lag compensation, interest management",
+     3.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "90%: Dedicated server, Client-hosted",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "32%: UDP",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "42.9 kbit/s (best 35.3)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "3.66 s (N1)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "63.1%",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "100% (N1, n=3)",
+     3.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.58 ms (best 0.22)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "0.00 per player-minute (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.88 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "not documented",
+     null,
+     0,
+     0,
+     0,
+     "trial limit of the vendor cloud (69 clients)"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 2.93%, memory 116 MB",
+     1.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "Encryption=1, Auth=1, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 yes, SOC 2 nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Needs Photon Cloud for matchmaking and relay; self-hosting not documented",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "8 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     "2.0 bug fixes only; 2.1 recommended"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "4.7 years (first release 2022-03-17)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "8 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Premium dashboard listed only for Enterprise; metrics/logs/alerts not documented",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Photon Cloud runs relay and matchmaking; in client-server mode the team runs the server",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.6",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/2/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Optional service levels with guaranteed times (no figures); 24/7 NOC",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "100%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0020 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     2.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits yes, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "CCU plan steps: free 100 CCU; 500 CCU $125 ... 2000 CCU $500/month; Premium min $1000/month",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "CCU caps per plan; burst on 500+ plans with 48 h to upgrade; Premium auto-scales to 50k CCU",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s7",
@@ -932,7 +3344,459 @@
      }
     }
    },
-   "why": "Strongest: networking functions (2.7), reliability and security (2.6); weakest: costs (1.5), operations and life cycle (1.8)"
+   "why": "Strongest: networking functions (2.7), reliability and security (2.6); weakest: costs (1.5), operations and life cycle (1.8)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "100%: Server-authoritative, Client-authoritative / shared, Host-based",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "68%: prediction/rollback, interest management",
+     2.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "100%: Dedicated server, Client-hosted, Peer-to-peer",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "72%: UDP, TCP, WebRTC",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "57.4 kbit/s (best 35.3)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "0.96 s (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "83.9%",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "60% (N1, n=3)",
+     2.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.72 ms (best 0.22)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "0.00 per player-minute (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.58 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "100 players (best 196)",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 12.02%, memory 115 MB",
+     0.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "78%: Windows, iOS, Android",
+     2.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/2",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "Encryption=1, Auth=1, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Vendor cloud; self-hosting and client hosting possible but with 3% revenue share above $15k/quarter",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary (ToS, Royalty Addendum) [6]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "6 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "3.4 years (first release 2023-07-04)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "7 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Online Dashboard: rooms and worlds in real time; logs; cost analysis; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "coherence Cloud hosts Replication Servers; team starts/stops and scales worlds and picks regions; self-hosting possible",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.2",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/2/1/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Premium Support add-on and Enterprise programs (no times); community support",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "91%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0072 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "3/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free under $200k; prepaid credits per use; 3% revenue share above $15k/quarter for self-hosting",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Rooms max 100 CCU and worlds max 1000 CCU (custom on request); volume prices published",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s8",
@@ -985,7 +3849,319 @@
      }
     }
    },
-   "why": "Strongest: performance (3.0), business fit (2.7); weakest: costs (1.5), operations and life cycle (1.8)"
+   "why": "Strongest: performance (3.0), business fit (2.7); weakest: costs (1.5), operations and life cycle (1.8)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "0.10 s (kind A, fastest offered)",
+     3.0,
+     0,
+     0,
+     0,
+     "kind A: 0.10 s"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "78%: Windows, iOS, Android",
+     2.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "cloud: no SLA found; status.coherence.io; AP and USW regions"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, IPHidden=0, Encryption=1, Auth=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Vendor cloud; self-hosting and client hosting possible but with 3% revenue share above $15k/quarter",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary (ToS, Royalty Addendum) [6]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "6 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "3.4 years (first release 2023-07-04)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "7 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Online Dashboard: rooms and worlds in real time; logs; cost analysis; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "coherence Cloud hosts Replication Servers; team starts/stops and scales worlds and picks regions; self-hosting possible",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "2.0",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 3/2/1/2/2"
+    ],
+    [
+     7,
+     "Official support",
+     "Premium Support add-on and Enterprise programs (no times); community support",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0103 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free under $200k; prepaid credits per use; 3% revenue share above $15k/quarter for self-hosting",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Rooms max 100 CCU and worlds max 1000 CCU (custom on request); volume prices published",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s9",
@@ -1059,7 +4235,449 @@
      }
     }
    },
-   "why": "Strongest: platforms (3.0), costs (2.5); weakest: performance (1.6), reliability and security (1.7)"
+   "why": "Strongest: platforms (3.0), costs (2.5); weakest: performance (1.6), reliability and security (1.7)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "75%: Server-authoritative, Client-authoritative / shared",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "0%: ",
+     0.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "57%: Dedicated server",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "72%: UDP, TCP, WebRTC",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "114.4 kbit/s (best 35.3)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "3.05 s (N1)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "not measured",
+     null,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "100% (N1, n=3)",
+     3.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.33 ms (best 0.22)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "29.28 per player-minute (N1)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "1.00 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "not run",
+     null,
+     0,
+     0,
+     0,
+     "not run (vendor terms)"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 2.53%, memory 64 MB",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2.5/3",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "0.5/2",
+     1.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "Encryption=1, Auth=0, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Public on vendor cloud; Private on AWS/GCP/Azure/DigitalOcean or on-premises",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary [6]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "not documented",
+     null,
+     1,
+     1,
+     2,
+     "no public release notes"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "7.6 years (first release 2019-05-07)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "6 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Dashboard; Connection Statistics API; no logs or alerts documented",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed Normcore Public hosting; Private hosted by vendor or on-premises",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.2",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/1/2/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Enterprise account manager and Slack with guaranteed times (no figures); Discord",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "79%",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free tier; then $49/month base plus room-hours and GB",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Unlimited CCU and rooms; autoscaling not documented; volume discounts via sales",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s10",
@@ -1112,7 +4730,169 @@
      }
     }
    },
-   "why": "Strongest: developer experience (3.0), platforms (3.0); weakest: operations and life cycle (1.5), costs (1.5)"
+   "why": "Strongest: developer experience (3.0), platforms (3.0); weakest: operations and life cycle (1.5), costs (1.5)",
+   "trace": [
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "EU data location",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary [6]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "not documented",
+     null,
+     1,
+     1,
+     2,
+     "no public release notes"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "7.6 years (first release 2019-05-07)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "6 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0162 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ]
+   ]
   },
   {
    "id": "s11",
@@ -1190,7 +4970,439 @@
     },
     "mature": true
    },
-   "why": "Strongest: costs (3.0), business fit (2.0); weakest: reliability and security (0.0), operations and life cycle (1.6)"
+   "why": "Strongest: costs (3.0), business fit (2.0); weakest: reliability and security (0.0), operations and life cycle (1.6)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "75%: Server-authoritative, Client-authoritative / shared",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "100%: prediction/rollback, lag compensation, interest management",
+     3.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "57%: Dedicated server",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "52%: UDP, TCP",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "90.6 kbit/s (best 35.3)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "0.93 s (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "19.1%",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "50% (N1, n=3)",
+     2.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.32 ms (best 0.22)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "1.75 per player-minute (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.22 m (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "32 players (best 196)",
+     0.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 3.88%, memory 22 MB",
+     3.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "0/3",
+     0.0,
+     1,
+     1,
+     2,
+     "Encryption=0, Auth=0, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Self-host on any cloud but limited to 32 CCU per room until licensed",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary [3]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "4 releases in 12 months",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "5.7 years (first release 2021-03-10)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "4 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Reactor Cloud with region choice; or self-host on any cloud",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "public Discord, no user discussion seen",
+     1.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/1/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Priority Support with scheduled times (no figures); vendor answers its Unity Discussions thread",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "91%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "3/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: no, Reactor Cloud from $20/month (self-hosting on request); setup (d)=2; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free self-host up to 32 CCU/room; Cloud plans $20/$100/$500 with usage credit",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Soft room limits per tier (raised on request); self-host 32 CCU/room until licensed",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s12",
@@ -1241,7 +5453,179 @@
     },
     "mature": true
    },
-   "why": "Strongest: platforms (2.0), operations and life cycle (1.4); weakest: developer experience (1.0), costs (1.0)"
+   "why": "Strongest: platforms (2.0), operations and life cycle (1.4); weakest: developer experience (1.0), costs (1.0)",
+   "trace": [
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary [3]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "4 releases in 12 months",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "5.7 years (first release 2021-03-10)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "4 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "public Discord, no user discussion seen",
+     1.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0143 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ]
+   ]
   },
   {
    "id": "s13",
@@ -1322,7 +5706,459 @@
     },
     "mature": true
    },
-   "why": "Strongest: business fit (2.7), reliability and security (2.6); weakest: performance (1.3), networking functions (1.4)"
+   "why": "Strongest: business fit (2.7), reliability and security (2.6); weakest: performance (1.3), networking functions (1.4)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "75%: Server-authoritative, Client-authoritative / shared",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "68%: lag compensation, interest management",
+     2.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "57%: Dedicated server",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "28%: WebSocket",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "153.5 kbit/s (best 35.3)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "1.07 s (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "86.4%",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "33% (N1, n=3)",
+     1.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.65 ms (best 0.22)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "46.15 per player-minute (N1)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.85 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "56 players (best 196)",
+     1.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 5.84%, memory 33 MB",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "30%: TypeScript, Go, Lua",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "22%: PlayStation, Xbox, Nintendo Switch",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/3",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "Encryption=1, Auth=1, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 nd, SOC 2 yes",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Open source; self-host anywhere",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – Apache 2.0 [9]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "9 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "9.9 years (first release 2017-01-14)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "8 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Graphs (requests/CPU/memory/DB) and searchable logs; not live; no alerts (export add-ons)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Heroic Cloud runs Nakama and DB; team picks CPU tiers and scales up at 70-80% CPU; or self-host",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/2/2/2/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Paid plans with 24 h / 8 h / 1 h times; free forum (staff answers to confirm)",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "57%",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free self-hosting; Heroic Cloud CPU tiers (prices not shown); support from $2000",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "No DAU/MAU/CCU limits; automated scale-out",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s14",
@@ -1377,7 +6213,179 @@
     },
     "mature": true
    },
-   "why": "Strongest: developer experience (3.0), reliability and security (2.8); weakest: costs (0.5), platforms (1.7)"
+   "why": "Strongest: developer experience (3.0), reliability and security (2.8); weakest: costs (0.5), platforms (1.7)",
+   "trace": [
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "30%: TypeScript, Go, Lua",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "22%: PlayStation, Xbox, Nintendo Switch",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 nd, SOC 2 yes",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – Apache 2.0 [9]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "9 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "9.9 years (first release 2017-01-14)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "8 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.4533 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     0.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ]
+   ]
   },
   {
    "id": "s15",
@@ -1457,7 +6465,319 @@
     },
     "mature": true
    },
-   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: costs (0.5), platforms (1.7)"
+   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: costs (0.5), platforms (1.7)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "49 ms",
+     null,
+     0,
+     0,
+     0,
+     "not comparable (local): self-hosted in local Docker"
+    ],
+    [
+     3,
+     "Backend functions",
+     "88%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Virtual currency / store, Receipt validation, Cloud code",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "30%: TypeScript, Go, Lua",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "22%: PlayStation, Xbox, Nintendo Switch",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "4/4",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/4",
+     2.0,
+     1,
+     1,
+     2,
+     "SLA 99.5/99.9% by support tier; status.heroiclabs.com does not resolve (checked in Chrome); GCP/AWS regions; RetryConfiguration in Unity client"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=1, RateLimit=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 nd, SOC 2 yes",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Open source; self-host anywhere",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – Apache 2.0 [9]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "9 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "9.9 years (first release 2017-01-14)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "8 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Graphs (requests/CPU/memory/DB) and searchable logs; not live; no alerts (export add-ons)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Heroic Cloud runs Nakama and DB; team picks CPU tiers and scales up at 70-80% CPU; or self-host",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.6",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/2/2/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Paid plans with 24 h / 8 h / 1 h times; free forum (staff answers to confirm)",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.2223 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     0.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free self-hosting; Heroic Cloud CPU tiers (prices not shown); support from $2000",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "No DAU/MAU/CCU limits; automated scale-out",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s16",
@@ -1534,7 +6854,439 @@
     },
     "mature": true
    },
-   "why": "Strongest: developer experience (2.4), business fit (2.3); weakest: networking functions (1.7), performance (2.0)"
+   "why": "Strongest: developer experience (2.4), business fit (2.3); weakest: networking functions (1.7), performance (2.0)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "43%: Server-authoritative",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "100%: prediction/rollback, lag compensation, interest management",
+     3.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "57%: Dedicated server",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "28%: WebSocket",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "45.3 kbit/s (best 35.3)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "1.12 s (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "76.9%",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "0% (N1, n=3)",
+     0.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.22 ms (best 0.22)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "0.75 per player-minute (N1)",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "2.75 m (N1)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "156 players (best 196)",
+     2.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 2.56%, memory 43 MB",
+     3.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "26%: JavaScript, TypeScript",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/2",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "Encryption=0, Auth=1, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=0"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Open source; self-host anywhere",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – MIT [6]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "24 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "11.0 years (first release 2015-11-22)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "3 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Cloud dashboard: CCU/rooms/CPU/memory per minute; last 500 log lines; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Self-host (PM2/Docker) or Colyseus Cloud: team picks location and plan and scales in dashboard",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "2.0",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/2/2/2"
+    ],
+    [
+     7,
+     "Official support",
+     "Cloud email support (no times); Discord",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "89%",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free self-hosting; Cloud from $15/month per location",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "No CCU limits; autoscaling not described; custom needs via founder call",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s17",
@@ -1589,7 +7341,269 @@
     },
     "mature": true
    },
-   "why": "Strongest: developer experience (2.5), reliability and security (2.3); weakest: performance (0.0), costs (1.5)"
+   "why": "Strongest: developer experience (2.5), reliability and security (2.3); weakest: performance (0.0), costs (1.5)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "26%: JavaScript, TypeScript",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "Cloud SLA 99.9%; no status page; 32 locations"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=1, IPHidden=0, Encryption=0, Auth=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=0"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Open source; self-host anywhere",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "open source – MIT [6]",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "24 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "11.0 years (first release 2015-11-22)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "3 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Cloud dashboard: CCU/rooms/CPU/memory per minute; last 500 log lines; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Self-host (PM2/Docker) or Colyseus Cloud: team picks location and plan and scales in dashboard",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Official support",
+     "Cloud email support (no times); Discord",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0093 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     2.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "2/3",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: no, Colyseus Cloud from $15/month; setup and intuitiveness not tested (not documented)"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free self-hosting; Cloud from $15/month per location",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "No CCU limits; autoscaling not described; custom needs via founder call",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s18",
@@ -1667,7 +7681,459 @@
     },
     "mature": false
    },
-   "why": "Strongest: costs (2.5), platforms (2.5); weakest: performance (1.4), networking functions (1.5)"
+   "why": "Strongest: costs (2.5), platforms (2.5); weakest: performance (1.4), networking functions (1.5)",
+   "trace": [
+    [
+     1,
+     "Authority model",
+     "43%: Server-authoritative",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: Server-authoritative 43%, Client-authoritative / shared 32%, Host-based 25%"
+    ],
+    [
+     1,
+     "Local network or offline play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "NAT traversal (punch-through)",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     1,
+     "Netcode features",
+     "68%: lag compensation, interest management",
+     2.0,
+     1,
+     1,
+     1,
+     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+    ],
+    [
+     1,
+     "Topology",
+     "57%: Dedicated server",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Dedicated server 57%, Client-hosted 33%, Peer-to-peer 10%"
+    ],
+    [
+     1,
+     "Transport protocol",
+     "28%: WebSocket",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: UDP 32%, TCP 20%, WebSocket 28%, WebRTC 20%"
+    ],
+    [
+     2,
+     "Bandwidth per player",
+     "220.8 kbit/s (best 35.3)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Connect and join times",
+     "1.26 s (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Interest management: bandwidth saved",
+     "77.3%",
+     3.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Lag compensation: hit agreement",
+     "50% (N1, n=3)",
+     2.0,
+     0,
+     0,
+     0,
+     "few shots per run: noisy"
+    ],
+    [
+     2,
+     "Latency / server load: tick work",
+     "0.71 ms (best 0.22)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (corrections)",
+     "22.01 per player-minute (N1)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Latency: prediction and smoothing (position error)",
+     "0.79 m (N1)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     2,
+     "Players per room and in total",
+     "168 players (best 196)",
+     3.0,
+     0,
+     0,
+     0,
+     "mean of the runs"
+    ],
+    [
+     2,
+     "Players per room and in total (capacity): server load",
+     "CPU 14.39%, memory 405 MB",
+     0.0,
+     0,
+     0,
+     0,
+     "mean of CPU and memory scores, rounded half up"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "53%: C#, TypeScript, Rust, C++",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/2",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "Encryption=0, Auth=1, AntiCheat=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 nd, SOC 2 no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Self-hosting documented",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "source-available – BSL 1.1, changes to AGPL v3 + linking exc",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "36 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "3.3 years (first release 2023-08-02)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "1 named",
+     0.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Maincloud dashboard with logs and metrics; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Maincloud fully managed and scales to zero; or self-host",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.6",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/2/2/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Email / priority email / 24x7 for Enterprise; no times",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Ready-made components",
+     "77%",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free tier; Pro $25 and Team $250 steps; overage per use",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Dynamic scaling; storage limits suspend a DB; Enterprise prices not published",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s19",
@@ -1720,7 +8186,319 @@
     },
     "mature": false
    },
-   "why": "Strongest: performance (3.0), platforms (2.5); weakest: reliability and security (1.5), costs (1.5)"
+   "why": "Strongest: performance (3.0), platforms (2.5); weakest: reliability and security (1.5), costs (1.5)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "0.73 s (kind A, fastest offered)",
+     3.0,
+     0,
+     0,
+     0,
+     "kind A: 0.73 s; kind C: 5.09 s"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "53%: C#, TypeScript, Rust, C++",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "Maincloud SLA 99.5% (Pro only); status.spacetimedb.com; regions not documented"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=0, IPHidden=0, Encryption=0, Auth=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 nd, SOC 2 no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Self-hosting documented",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "source-available – BSL 1.1, changes to AGPL v3 + linking exc",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "36 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "3.3 years (first release 2023-08-02)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "1 named",
+     0.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Maincloud dashboard with logs and metrics; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Maincloud fully managed and scales to zero; or self-host",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "2.4",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 3/3/1/2/3"
+    ],
+    [
+     7,
+     "Official support",
+     "Email / priority email / 24x7 for Enterprise; no times",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0114 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=3"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free tier; Pro $25 and Team $250 steps; overage per use",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Dynamic scaling; storage limits suspend a DB; Enterprise prices not published",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s20",
@@ -1786,7 +8564,279 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), business fit (2.7); weakest: platforms (1.3), reliability and security (1.5)"
+   "why": "Strongest: costs (3.0), business fit (2.7); weakest: platforms (1.3), reliability and security (1.5)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "170 ms",
+     null,
+     0,
+     0,
+     0,
+     "not comparable (local): local Steam Cloud copy first (note T)"
+    ],
+    [
+     3,
+     "Backend functions",
+     "79%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Voice, Virtual currency / store",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "no SLA; no official status page; SDR relays in several regions"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "4/4",
+     3.0,
+     1,
+     1,
+     2,
+     "DDoS=1, Encryption=1, Auth=1, RateLimit=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "0/2",
+     0.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Needs Steam",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "4 releases in 12 months",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "12.8 years (first release 2014-02-07)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "not documented",
+     null,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented (to confirm: Steamworks partner site has stats pages)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Valve runs the services and SDR relays; team hosts its own game servers if needed",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.6",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/2/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Support wizard and Steamworks Discussions; staff answers not stated",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "$100 per app once (recoupable after $1000 revenue); services free",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "No quotas listed for SDR",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s21",
@@ -1857,7 +8907,299 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), business fit (2.7); weakest: performance (1.0), developer experience (1.8)"
+   "why": "Strongest: costs (3.0), business fit (2.7); weakest: performance (1.0), developer experience (1.8)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "629 ms (mean of medians)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "54%: Authentication, Player data, Lobbies, Leaderboards, Friends / social, Voice",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "1/3",
+     1.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "status.epicgames.com lists EOS"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=1, RateLimit=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Epic-operated services only",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary [2]",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "8 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "5.3 years (first release 2021-08-19)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "100 (vendor claim \"hundreds\")",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented (to confirm: EOS Developer Portal)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Epic runs the services and P2P relays",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "0.8",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/1/1/1/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Free EOS developer support tickets and community",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "3/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free; no royalty or hosting fees",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "No limit on accounts or games",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s22",
@@ -1905,7 +9247,279 @@
      }
     }
    },
-   "why": "Strongest: business fit (3.0), developer experience (2.5); weakest: platforms (1.0), costs (1.0)"
+   "why": "Strongest: business fit (3.0), developer experience (2.5); weakest: platforms (1.0), costs (1.0)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "62%: Containers",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "6.28 s (kind B, fastest offered)",
+     2.0,
+     0,
+     0,
+     0,
+     "kind B: 6.28 s; kind C: 10.40 s"
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "75%: JavaScript, TypeScript, Go, Lua, Rust, C++, Java, Python",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/3",
+     3.0,
+     1,
+     1,
+     2,
+     "SLA 99.9%; status.edgegap.com; 615+ locations and failover"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=1, IPHidden=0, Encryption=0, Auth=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Edgegap network; standard containers can move to another host",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "33 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "not documented",
+     null,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "25 named",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Deployment logs and metrics via API; log export to own S3; no dashboard alerts documented",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Edgegap places and runs containers per match across locations; team builds the container",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.8",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/2/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "SLA support times (15 min to 1 business day); dedicated channel; community",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0110 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits nd, alerts yes",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Per vCPU-minute and per GB; no base fee",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Per-match deployments with published usage prices; enterprise discounts on request",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s23",
@@ -1959,7 +9573,249 @@
      }
     }
    },
-   "why": "Strongest: developer experience (3.0), performance (3.0); weakest: costs (1.5), operations and life cycle (1.9)"
+   "why": "Strongest: developer experience (3.0), performance (3.0); weakest: costs (1.5), operations and life cycle (1.9)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "100%: Containers, Virtual machines",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "44%: C#, Go, C++",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/3",
+     3.0,
+     1,
+     1,
+     2,
+     "SLA 99.95% region-level; AWS health page; queues fail over across locations"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "4/4",
+     3.0,
+     1,
+     1,
+     2,
+     "DDoS=1, IPHidden=1, Encryption=1, Auth=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 no, SOC 2 no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "AWS only; Anywhere fleets allow own hardware",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "4 releases in 12 months",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "5.3 years (first release 2021-08-27)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "5 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Console graphs of CloudWatch metrics; CloudWatch alarms; session logs",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "GameLift manages instances in fleets the team creates (locations and quotas)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Official support",
+     "AWS support plans with times; re:Post",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0065 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     2.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits no, alerts yes",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "2/3",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: credits for 6 months only; self-service: yes; no minimum fee: yes; setup and intuitiveness not tested (not documented)"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Usage-based (instance hours and egress)",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Fleet and location quotas (adjustable on request); some fixed limits",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s24",
@@ -2014,7 +9870,279 @@
     },
     "mature": true
    },
-   "why": "Strongest: reliability and security (2.5), platforms (2.5); weakest: costs (1.5), networking functions (2.0)"
+   "why": "Strongest: reliability and security (2.5), platforms (2.5); weakest: costs (1.5), networking functions (2.0)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "62%: Containers",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "1.95 s (kind B, fastest offered)",
+     2.0,
+     0,
+     0,
+     0,
+     "kind B: 1.95 s"
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "75%: JavaScript, TypeScript, Go, Lua, Rust, C++, Java, Python",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/3",
+     3.0,
+     1,
+     1,
+     2,
+     "SLA 99.9%; gameye.com/status; failover between providers"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=1, IPHidden=0, Encryption=0, Auth=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Bare metal on Gcore/OVHcloud plus cloud burst; standard containers",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "9 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     "no public release notes | 2026-12-01: 9 monthly platform updates Jan-Oct 2026 (gameye.com/docs/changelogs)"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "7.9 years (first release 2019-01-01)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "2 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Customer dashboard; server logs via API for 4 h; metrics and alerts not documented",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed; scales and bursts from bare metal into cloud",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "customer-only channels",
+     null,
+     1,
+     10,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.6",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 3/2/2/1/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Times 30 min to best effort; helpdesk and dedicated channel; 24/7",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0090 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     2.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "3/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: 120 min one-time server time; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Capacity-based (reserved vCPU/memory); quotes on request",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Automatic burst into cloud; large use by quote",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s25",
@@ -2068,7 +10196,319 @@
     },
     "mature": true
    },
-   "why": "Strongest: networking functions (3.0), performance (2.5); weakest: platforms (1.8), operations and life cycle (2.0)"
+   "why": "Strongest: networking functions (3.0), performance (2.5); weakest: platforms (1.8), operations and life cycle (2.0)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "100%: Containers, Virtual machines",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "1.69 s (kind A, fastest offered)",
+     2.0,
+     0,
+     0,
+     0,
+     "kind A: 1.69 s"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "39%: C#, JavaScript",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "backend: no SLA; status.playfab.com since 2015; hosting: MPS regions with ranked-region fallback (learn.microsoft.com QoS beacons page) -> hosting regions 1"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, IPHidden=0, Encryption=1, Auth=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "MPS on Azure only",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "7 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "12.2 years (first release 2014-09-25)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "171 named",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented in the search (to confirm from the tests: MPS server views)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "MPS scales servers by demand; team supplies builds and sets regions and standby",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 3/1/1/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Same PlayFab support",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0046 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "3/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "750 free hours then VM hours and egress",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Default core limits; more via support (1000+ cores takes days)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s26",
@@ -2147,7 +10587,319 @@
     },
     "mature": true
    },
-   "why": "Strongest: backend functions (3.0), business fit (2.3); weakest: performance (1.0), platforms (1.8)"
+   "why": "Strongest: backend functions (3.0), business fit (2.3); weakest: performance (1.0), platforms (1.8)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "715 ms (mean of medians)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "90%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Chat, Voice, Virtual currency / store, Receipt validation, Cloud code, Remote config",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "39%: C#, JavaScript",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "100%: Windows, PlayStation, Xbox, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "backend: no SLA; status.playfab.com since 2015; hosting: MPS regions with ranked-region fallback (learn.microsoft.com QoS beacons page) -> hosting regions 1"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=1, RateLimit=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=1, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Microsoft Azure only",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "7 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "12.2 years (first release 2014-09-25)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "171 named",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented in the search (to confirm from the tests: Game Manager dashboards)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed backend",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/1/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Standard: 1 business day (support page says 3); Discord for all plans",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0001 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Pay-as-you-go from $0; Standard $99 and Premium $1999 optional",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Plan steps; large use via sales",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s27",
@@ -2200,7 +10952,319 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), performance (2.5); weakest: networking functions (1.0), operations and life cycle (1.9)"
+   "why": "Strongest: costs (3.0), performance (2.5); weakest: networking functions (1.0), operations and life cycle (1.9)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "38%: Virtual machines",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "1.78 s (kind A, fastest offered)",
+     2.0,
+     0,
+     0,
+     0,
+     "kind A: 1.78 s; kind B: 9.77 s; kind C: 297.27 s"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "51%: C#, Go, Java, Python",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "SLA 99.9%; status.accelbyte.io does not resolve (checked in Chrome); SDK HTTP retry with backoff (AccelByteHttpClient.cs); hosting: AMS fleets across regions (docs.accelbyte.io multiplayer servers) -> hosting regions 1"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=0, IPHidden=0, Encryption=1, Auth=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 yes, SOC 2 nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=1, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "AMS across cloud and bare metal",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "8 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "7.1 years (first release 2019-10-16)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "7 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "AMS dashboards (beta) with key metrics; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "AMS fleets per region set up by the team",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "1-9 user discussions",
+     2.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.6",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 3/2/1/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Same AccelByte support",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0055 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "AMS usage-based",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Starter fleets limited to one region; capacity limits per account",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s28",
@@ -2279,7 +11343,319 @@
      }
     }
    },
-   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: developer experience (1.8), performance (2.0)"
+   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: developer experience (1.8), performance (2.0)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "483 ms (mean of medians)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "88%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Virtual currency / store, Receipt validation, Cloud code",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "51%: C#, Go, Java, Python",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "SLA 99.9%; status.accelbyte.io does not resolve (checked in Chrome); SDK HTTP retry with backoff (AccelByteHttpClient.cs); hosting: AMS fleets across regions (docs.accelbyte.io multiplayer servers) -> hosting regions 1"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=0, RateLimit=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 yes, SOC 2 nd",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2/3",
+     2.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=1, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Vendor cloud; Private Cloud option",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "8 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "7.1 years (first release 2019-10-16)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "7 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "AGS Observability dashboards (beta) with key metrics; no alerts",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed Public Cloud",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "1-9 user discussions",
+     2.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/2/1/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Standard/Professional plans with 15 min to 8 h times; community",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0016 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     2.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "First 30 CCU free; per daily peak CCU with volume steps",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "25000 CCU quota on Public Cloud (403 beyond); rates above 250k CCU published",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s29",
@@ -2353,7 +11729,319 @@
      }
     }
    },
-   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: performance (1.0), operations and life cycle (1.6)"
+   "why": "Strongest: backend functions (3.0), business fit (2.7); weakest: performance (1.0), operations and life cycle (1.6)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "636 ms (mean of medians)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "100%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Voice, Virtual currency / store, Receipt validation, Cloud code, Remote config, Environments",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "39%: C#, JavaScript",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "93%: Windows, PlayStation, Nintendo Switch, iOS, Android",
+     3.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "partly",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "status.unity.com"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "3/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=1, RateLimit=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 no, SOC 2 yes",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "0/2",
+     0.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Unity-run services only",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "18 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "5.1 years (first release 2021-10-21)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "2 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented in the search (to confirm from the tests: Unity Dashboard)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed per service; Relay scales automatically",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/2/2/2/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Not documented",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits no, alerts yes",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free allowance per service then pay-as-you-go",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Relay scales automatically; per-player rate limits; large pricing via sales",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s30",
@@ -2430,7 +12118,319 @@
      }
     }
    },
-   "why": "Strongest: backend functions (3.0), operations and life cycle (2.1); weakest: platforms (1.8), developer experience (1.8)"
+   "why": "Strongest: backend functions (3.0), operations and life cycle (2.1); weakest: platforms (1.8), developer experience (1.8)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "not measured",
+     null,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "95%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Virtual currency / store, Receipt validation, Cloud code, Remote config",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "14%: JavaScript",
+     0.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/4",
+     2.0,
+     1,
+     1,
+     2,
+     "SLA 99.9% (Business plans); statuspage since 2016; SDK RetryRequest + RetryCachedMessages (braincloud-csharp BrainCloudComms.cs)"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=0, Auth=0, RateLimit=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "AWS/GCP/Azure; private or bring-your-own-cloud deployments",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "8 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "12.0 years (first release 2014-11-12)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "51 named",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented for customers (vendor's own monitoring only)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed BaaS",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "public channel, no user discussion seen",
+     1.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/2/2/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Plans with 8 h / 2 h / 1 h times; free forums and chat",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0006 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits nd, alerts nd",
+     1.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free development; plans from $15 with steps; extra API calls per million",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Limits tunable via support; prices published up to 1B calls",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s31",
@@ -2505,7 +12505,319 @@
      }
     }
    },
-   "why": "Strongest: backend functions (3.0), reliability and security (2.2); weakest: performance (0.0), costs (0.0)"
+   "why": "Strongest: backend functions (3.0), reliability and security (2.2); weakest: performance (0.0), costs (0.0)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "1299 ms (mean of medians)",
+     0.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "90%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Virtual currency / store, Cloud code, Remote config",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "25%: C#",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "42%: Windows, Android",
+     1.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "Upptime status monitor on GitHub"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=1, RateLimit=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "AWS; private cloud only for Enterprise",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "15 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "not documented",
+     null,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "not documented",
+     null,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed on AWS",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "no working public channel (Discord invite expired)",
+     0.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.0",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/1/1/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Docs/forum/Discord; Enterprise dedicated support (no times)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0678 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     0.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "1/5",
+     0.0,
+     5,
+     8,
+     4,
+     "free start: 90-day trial only; self-service: yes; no minimum fee: no, Developer $125/month; setup (d)=1; intuitiveness (b)=1"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "No free tier after 90 days; Developer $125/month before launch",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "MAU limits per plan; Enterprise custom",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s32",
@@ -2581,7 +12893,309 @@
     },
     "mature": true
    },
-   "why": "Strongest: platforms (2.5), developer experience (2.2); weakest: costs (0.5), business fit (1.7)"
+   "why": "Strongest: platforms (2.5), developer experience (2.2); weakest: costs (0.5), business fit (1.7)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "329 ms (mean of medians)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "57%: Authentication, Player data, Leaderboards, Friends / social, Virtual currency / store, Remote config",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Self-hosting",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "64%: Windows, PlayStation, Xbox, Nintendo Switch, Android",
+     2.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "terms: no uptime commitment; status.lootlocker.com (short history)"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=1, Auth=0, RateLimit=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 no, SOC 2 no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "1/3",
+     1.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Hetzner (EEA); self-hosting via Enterprise License",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "11 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "4.6 years (first release 2022-05-11)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "9 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented (to confirm from the tests: web console)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "10 or more user discussions",
+     3.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.8",
+     2.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/2/2/2/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Discord; Success Manager on Pro; custom SLAs for Publisher",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0062 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     1.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard nd, limits no, alerts nd",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "5/5",
+     3.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=2; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Free under 10k MAU and $100k; then Pro $500/month plus per MAU",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Free 10k MAU then a jump to $500/month Pro",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s33",
@@ -2631,7 +13245,319 @@
      }
     }
    },
-   "why": "Strongest: performance (2.0), networking functions (2.0); weakest: costs (0.0), platforms (1.0)"
+   "why": "Strongest: performance (2.0), networking functions (2.0); weakest: costs (0.0), platforms (1.0)",
+   "trace": [
+    [
+     1,
+     "Containers or virtual machines",
+     "62%: Containers",
+     2.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Automatic scaling",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     2,
+     "Server start-up time",
+     "1.67 s (kind A, fastest offered)",
+     2.0,
+     0,
+     0,
+     0,
+     "kind A: 1.67 s"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "75%: JavaScript, TypeScript, Go, Lua, Rust, C++, Java, Python",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "0/3",
+     0.0,
+     1,
+     1,
+     2,
+     "nothing documented"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "0/4",
+     0.0,
+     1,
+     1,
+     2,
+     "DDoS=0, IPHidden=0, Encryption=0, Auth=0"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "0/2",
+     0.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Not documented",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "no activity for about a year (author)",
+     1.0,
+     1,
+     1,
+     2,
+     "no activity for about a year (author) -> maintenance only"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "3.7 years (first release 2023-03-24)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "2 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Same Snapser dashboard",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Game Server Fleets set up by the team (from the tests)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "public Discord, no user discussion seen",
+     1.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.4",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 2/1/2/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Same Snapser support",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0463 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     0.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard partly, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "2/5",
+     1.0,
+     5,
+     8,
+     4,
+     ""
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Same Snapser plans",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Same Snapser plans",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s34",
@@ -2697,7 +13623,319 @@
      }
     }
    },
-   "why": "Strongest: backend functions (3.0), reliability and security (2.0); weakest: costs (0.0), performance (1.0)"
+   "why": "Strongest: backend functions (3.0), reliability and security (2.0); weakest: costs (0.0), performance (1.0)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "868 ms (mean of medians)",
+     1.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "90%: Authentication, Player data, Matchmaking, Lobbies, Leaderboards, Friends / social, Chat, Virtual currency / store, Cloud code, Remote config",
+     3.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "75%: JavaScript, TypeScript, Go, Lua, Rust, C++, Java, Python",
+     2.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "3/3",
+     3.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "0/4",
+     0.0,
+     1,
+     1,
+     2,
+     "nothing documented"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "1/4",
+     1.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=0, Auth=0, RateLimit=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "0/2",
+     0.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=0, MigrationGuide=0"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Not documented",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "no activity for about a year (author)",
+     1.0,
+     1,
+     1,
+     2,
+     "no activity for about a year (author) -> maintenance only"
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "3.7 years (first release 2023-03-24)",
+     2.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "2 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Advanced Monitoring listed (plan unclear); Premium adds 24/7 LiveOps monitoring",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed backend",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "public Discord, no user discussion seen",
+     1.0,
+     3,
+     4,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "1",
+     1.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.0",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/1/1/1/1"
+    ],
+    [
+     7,
+     "Official support",
+     "Discord; paid email/tickets and Slack (no times)",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0930 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     0.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard partly, limits nd, alerts nd",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "2/5",
+     1.0,
+     5,
+     8,
+     4,
+     ""
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Standard $99/month plus usage; Premium $4999/month",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Custom cluster limits per plan; production has no rate limit",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   },
   {
    "id": "s35",
@@ -2768,7 +14006,319 @@
      }
     }
    },
-   "why": "Strongest: costs (3.0), reliability and security (2.6); weakest: backend functions (1.0), platforms (1.0)"
+   "why": "Strongest: costs (3.0), reliability and security (2.6); weakest: backend functions (1.0), platforms (1.0)",
+   "trace": [
+    [
+     2,
+     "Call limits and throttling (backend latency)",
+     "349 ms (mean of medians)",
+     2.0,
+     0,
+     0,
+     0,
+     ""
+    ],
+    [
+     3,
+     "Backend functions",
+     "37%: Authentication, Player data, Cloud code, Remote config",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: Authentication 11%, Player data 11%, Matchmaking 8%, Lobbies 9%, Leaderboards 10%, Friends / social 9%, Chat 8%, Voice 4%, Virtual currency / store 9%, Receipt validation 5%, Cloud code 8%, Remote config 7%, Environments 1%"
+    ],
+    [
+     4,
+     "Cross-play",
+     "not documented",
+     null,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Languages for server logic",
+     "35%: JavaScript, TypeScript, Python",
+     1.0,
+     1,
+     1,
+     1,
+     "weights: C# 25%, JavaScript 14%, TypeScript 12%, Go 11%, Lua 7%, Rust 7%, C++ 9%, Java 7%, Python 9%"
+    ],
+    [
+     4,
+     "Self-hosting",
+     "no",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     4,
+     "Target platforms",
+     "56%: iOS, Android",
+     2.0,
+     1,
+     1,
+     1,
+     "test builds count as support (Windows, Android)"
+    ],
+    [
+     5,
+     "Cheating prevention",
+     "2/3",
+     2.0,
+     0,
+     2,
+     0,
+     ""
+    ],
+    [
+     5,
+     "Deletion of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "EU data location",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Export of player data",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Fault tolerance",
+     "3/4",
+     2.0,
+     1,
+     1,
+     2,
+     "SLA 99.95%; status.firebase.google.com; Firestore multi-region; offline persistence not for Unity"
+    ],
+    [
+     5,
+     "GDPR data processing agreement",
+     "yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     5,
+     "Protection against attacks",
+     "2/4",
+     2.0,
+     1,
+     1,
+     2,
+     "DDoS=0, Encryption=0, Auth=1, RateLimit=1"
+    ],
+    [
+     5,
+     "Security certifications",
+     "ISO 27001 yes, SOC 2 yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "API stability",
+     "2.5/3",
+     3.0,
+     1,
+     1,
+     2,
+     "DeprecationPolicy=1, MigrationGuide=0.5, Stable=1"
+    ],
+    [
+     6,
+     "Dependence on other providers",
+     "Google proprietary managed service",
+     1.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Licence type",
+     "proprietary",
+     0.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     6,
+     "Maintenance status",
+     "15 releases in 12 months",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: first release",
+     "10.0 years (first release 2016-11-14)",
+     3.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Maturity: number of published games",
+     "5 named",
+     1.0,
+     1,
+     1,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Monitoring and analytics",
+     "Not documented in the search (to confirm: Firebase console)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     6,
+     "Operational effort",
+     "Fully managed Google services",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Community size and activity",
+     "well known, large public community",
+     3.0,
+     2,
+     9,
+     2,
+     ""
+    ],
+    [
+     7,
+     "Documentation",
+     "2",
+     2.0,
+     4,
+     5,
+     0,
+     ""
+    ],
+    [
+     7,
+     "Learning curve",
+     "1.2",
+     1.0,
+     0,
+     6,
+     0,
+     "ratings (a)–(e): 1/2/2/1/0"
+    ],
+    [
+     7,
+     "Official support",
+     "Free support case form and community; no times",
+     2.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     8,
+     "Cost per MAU",
+     "USD 0.0000 per MAU and month (mean of 1k, 10k and 100k MAU)",
+     3.0,
+     1,
+     7,
+     3,
+     ""
+    ],
+    [
+     8,
+     "Usage dashboards, spending limits and cost alerts",
+     "dashboard yes, limits yes, alerts yes",
+     3.0,
+     1,
+     1,
+     1,
+     ""
+    ],
+    [
+     9,
+     "Fit for small teams",
+     "4/5",
+     2.0,
+     5,
+     8,
+     4,
+     "free start: yes; self-service: yes; no minimum fee: yes; setup (d)=1; intuitiveness (b)=2"
+    ],
+    [
+     9,
+     "Fit with monetization",
+     "Spark free; Blaze pay-as-you-go",
+     3.0,
+     2,
+     3,
+     2,
+     ""
+    ],
+    [
+     9,
+     "Risk at fast growth",
+     "Not documented in the search (to confirm: Firebase quotas page)",
+     null,
+     2,
+     3,
+     2,
+     ""
+    ]
+   ]
   }
  ],
  "compat": [
@@ -3765,5 +15315,35 @@
    "10k": 0.0,
    "100k": 0.0025
   }
+ },
+ "traceKeys": {
+  "basis": [
+   "Test",
+   "Document",
+   "Author judgment",
+   "Author check",
+   "Test (author rating)",
+   "Documents and test"
+  ],
+  "source": [
+   "Measurements in the Unity test project",
+   "Vendor documentation",
+   "Feature checks in the Unity test project",
+   "Vendor documentation, judged with fixed meanings of 0–3",
+   "Public community channels (Discord, forum, Reddit)",
+   "Integration of the solution in the Unity test project, rated by the author",
+   "Integration effort in the Unity test project",
+   "Public price lists of the vendor and the usage profiles of the project types",
+   "Vendor pricing pages and the integration in the test project",
+   "Well-known product with a large community (discussions not countable)",
+   "Community channels open to customers only"
+  ],
+  "checked": [
+   "17–29 Nov 2026",
+   "30 Nov–1 Dec 2026",
+   "29 Nov 2026",
+   "30 Nov 2026",
+   "14 Nov 2026 (prices), 17–29 Nov 2026 (tests)"
+  ]
  }
 }
