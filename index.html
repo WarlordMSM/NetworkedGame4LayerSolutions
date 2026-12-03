@@ -65,6 +65,7 @@
   .fit-no { color: #991b1b; border-color: #fca5a5; background: #fef2f2; }
   .fit-nd { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
   .fit-info { color: #1e40af; border-color: #93c5fd; background: #eff6ff; }
+  .autonote { margin: 4px 0 8px; padding: 6px 8px; font-size: 13px; color: #1e40af; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 6px; }
   #stackcol { padding: 14px; }
   .tofilters { display: none; float: right; font-size: 13px; font-weight: 600; color: #2563eb; }
   @media (max-width: 900px) { .tofilters { display: inline; } }
@@ -450,6 +451,41 @@ function setT(key, val) {
     else delete state.sel.Tr;
   }
 }
+// a pick that only works with one solution in another layer (a product cloud hosts only its own networking solution,
+// Normcore brings its own servers) switches that layer too, so the stack stays one that works; state.note says what changed
+const solOf = (l, name) => D.solutions.find(s => s.layer === l && s.name === name);
+function setLayer(l, v) {
+  const S = LAST && LAST.stack, sel = state.sel, auto = state.auto || (state.auto = {});
+  const curN = () => sel.N || (S && S.n ? S.n.s.name : null);
+  const isHc = name => { const h = name && solOf('H', name); return !!(h && h.type === 'H-c'); };
+  const nKept = name => LAST && LAST.N.kept.some(x => x.s.name === name);
+  const msg = [];
+  if (!v) {
+    delete sel[l];
+    if (l === 'N') { delete sel.Tt; delete sel.Tr; const n2 = compute(sel).stack.n; if (isHc(sel.H) && sel.H !== (n2 && n2.s.name)) { msg.push(`Hosting went back to the recommended one too, because ${sel.H} hosts only its own server.`); delete sel.H; delete auto.N; } }
+    if (l === 'H' && auto.N) { msg.push(`Networking went back to the recommended one too (it had changed to ${auto.N} with the hosting).`); delete sel.N; delete sel.Tt; delete sel.Tr; delete auto.N; }
+    state.note = msg.join(' '); return;
+  }
+  sel[l] = v;
+  if (l === 'N') {
+    delete sel.Tt; delete sel.Tr; delete auto.N;
+    const own = ((solOf('N', v) || {}).props || {}).ownStack || [];
+    if (sel.H && own.includes('H') && sel.H !== v) { msg.push(`${v} runs only on its vendor's servers, so your hosting choice ${sel.H} was dropped.`); delete sel.H; }
+    else if (isHc(sel.H) && sel.H !== v) { msg.push(`${sel.H} hosts only its own server, so the hosting changed to one that runs ${v}.`); delete sel.H; }
+  }
+  if (l === 'H') {
+    delete auto.N;
+    if (isHc(v) && curN() !== v) {
+      if (nKept(v)) { msg.push(`${v} hosts only its own server, so the networking changed from ${curN()} to ${v}.`); sel.N = v; auto.N = v; delete sel.Tt; delete sel.Tr; }
+      else msg.push(`${v} hosts only its own server, and ${v} networking is removed by your filters, so this stack does not work.`);
+    }
+  }
+  if (l === 'B' && sel.H) {
+    const h = LAST && LAST.H.kept.find(x => x.s.name === sel.H), b = LAST && LAST.B.kept.find(x => x.s.name === v);
+    if (h && b && hostStatus(null, h, b).st === 'no') { msg.push(`${v} cannot start servers on ${sel.H}, so the hosting changed to one that works with it.`); delete sel.H; }
+  }
+  state.note = msg.join(' ');
+}
 function coopRelay(n) {
   if (!n) return null;
   const mine = SEL.Tr && tOpts(n, 'relay').find(x => x.opt === SEL.Tr && usable(x));
@@ -550,12 +586,12 @@ function fitOf(R, id, x, coop) {
   const S = R.stack;
   if (id === 'N') {
     if (((x.s.props || {}).ownStack || []).includes('H')) return chip('info', 'brings its own hosting', `${x.s.name} runs on its vendor's own servers, so choosing it also fixes the hosting layer.`);
-    if (!coop && S.h && S.h.s.type === 'H-c' && S.h.s.name !== x.s.name) return chip('no', `${S.h.s.name} hosts only its own server`, 'A product cloud runs only its own networking solution');
+    if (!coop && S.h && S.h.s.type === 'H-c' && S.h.s.name !== x.s.name) return chip('info', 'changes the hosting', `${S.h.s.name} hosts only its own server, so choosing ${x.s.name} also changes the hosting to one that runs it.`);
     return '';   // networking and backend are not checked as a pair
   }
   if (id === 'H') {
     if (coop || R.H.forcedBy) return '';
-    if (S.n && x.s.type === 'H-c' && x.s.name !== S.n.s.name) return chip('no', `hosts only ${x.s.name} servers`, `${x.s.name} does not run ${S.n.s.name}`);
+    if (S.n && x.s.type === 'H-c' && x.s.name !== S.n.s.name) return R.N.kept.some(y => y.s.name === x.s.name) ? chip('info', `brings ${x.s.name} networking`, `${x.s.name} hosts only its own server, so choosing it also changes the networking from ${S.n.s.name} to ${x.s.name}.`) : chip('no', `hosts only ${x.s.name} servers`, `${x.s.name} does not run ${S.n.s.name}, and ${x.s.name} networking is removed by your filters.`);
     if (!S.b || S.b.s.name === x.s.name) return chip('ok', 'same vendor', 'Hosting and backend come from the same vendor and are made to work together.');
     const st = hostStatus(null, x, S.b); return chip(st.st, `${pairText[st.st] || ''} ${S.b.s.name}`, st.why);
   }
@@ -657,9 +693,9 @@ function render() {
       if (e.target.closest('summary, details')) return;
       const g = e.target.closest('[data-go]');
       if (g) { const s = document.getElementById('layer-' + g.dataset.go); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-      if (e.target.closest('[data-reset]')) { state.sel = {}; render(); return; }
+      if (e.target.closest('[data-reset]')) { state.sel = {}; state.auto = {}; state.note = ''; render(); return; }
       const t = e.target.closest('[data-sel]'); if (!t) return;
-      const [l, n] = t.dataset.sel.split('|'); if (l === 'Tt' || l === 'Tr') setT(l, n); else if (n) state.sel[l] = n; else delete state.sel[l]; render();
+      const [l, n] = t.dataset.sel.split('|'); state.note = ''; if (l === 'Tt' || l === 'Tr') setT(l, n); else setLayer(l, n); render();
     };
     for (const el of [res, sp]) {
       el.addEventListener('click', go);
@@ -722,6 +758,8 @@ function stackPanel(rec, R, coop) {
       `<div class="sp-cell${diff && c[2] ? ' diff' : ''}" data-go="${id}" tabindex="0" role="button">${cellOf(c[1], id)}</div>`).join('');
   };
   const linkRow = (a, b) => coop ? '' : `<div></div>` + cols.map(c => `<div class="sp-link">${linkOf(c[1], a, b)}</div>`).join('');
+  if (state.note) html = html.replace('<div class="sp-grid"', `<p class="autonote">↔ ${esc(state.note)}</p><div class="sp-grid"`);
+  state.note = '';
   html += layerRow('N') + linkRow('N', 'H') + layerRow('T') + layerRow('H') + linkRow('H', 'B') + layerRow('B');
   // totals
   const mean = Rx => { const p = [Rx.stack.n, coop ? null : Rx.stack.h, Rx.stack.b].filter(Boolean); return p.length ? p.reduce((a, x) => a + x.t, 0) / p.length : 0; };
