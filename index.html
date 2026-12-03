@@ -15,18 +15,19 @@
   header h1 { margin: 0; font-size: 20px; font-weight: 600; }
   header p { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
   .sample { background: #fef3c7; color: #78350f; padding: 8px 24px; font-size: 13px; border-bottom: 1px solid #fde68a; }
-  main { display: grid; grid-template-columns: 300px minmax(0, 1fr) 360px; gap: 20px; padding: 20px 24px; max-width: 1640px; margin: 0 auto; align-items: start; }
-  main > aside.filters { grid-column: 1; grid-row: 1 / span 2; }
-  #rightcol { grid-column: 3; grid-row: 1; }
+  main { display: grid; grid-template-columns: 360px minmax(0, 1fr) 300px; gap: 20px; padding: 20px 24px; max-width: 1640px; margin: 0 auto; align-items: start; }
+  main > aside.filters { grid-column: 3; grid-row: 1 / span 2; }
+  #stackcol { grid-column: 1; grid-row: 1 / span 2; }
   #results { grid-column: 2; grid-row: 1 / span 2; }
   @media (max-width: 1279px) {
-    main { grid-template-columns: 290px minmax(0, 1fr); }
-    #rightcol { grid-column: 2; grid-row: 1; position: static; max-height: none; }
+    main { grid-template-columns: 340px minmax(0, 1fr); }
+    main > aside.filters { grid-column: 2; grid-row: 1; position: static; max-height: none; }
+    #stackcol { grid-column: 1; grid-row: 1 / span 2; }
     #results { grid-column: 2; grid-row: 2; }
   }
   @media (max-width: 900px) {
     main { grid-template-columns: 1fr; }
-    main > aside.filters, #rightcol, #results { grid-column: 1; grid-row: auto; }
+    main > aside.filters, #stackcol, #results { grid-column: 1; grid-row: auto; }
     main > aside.filters { position: static; max-height: none; }
   }
   aside, section.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
@@ -63,14 +64,14 @@
   .fit-no { color: #991b1b; border-color: #fca5a5; background: #fef2f2; }
   .fit-nd { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
   .fit-info { color: #1e40af; border-color: #93c5fd; background: #eff6ff; }
-  #rightcol { padding: 14px; }
-  #rightcol .proj { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
-  #rightcol .prow { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin: 6px 0; }
-  #rightcol .prow label.f { margin: 0 !important; }
-  #rightcol .proj h2 { margin-bottom: 4px; }
-  #rightcol .proj label.f { margin: 8px 0 3px; font-size: 12.5px; }
-  #rightcol .proj select { padding: 3px 6px; font-size: 13px; }
-  #rightcol .proj details.box > summary { padding: 5px 10px; font-size: 13px; }
+  #stackcol { padding: 14px; }
+  #stackcol .proj { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  #stackcol .prow { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin: 6px 0; }
+  #stackcol .prow label.f { margin: 0 !important; }
+  #stackcol .proj h2 { margin-bottom: 4px; }
+  #stackcol .proj label.f { margin: 8px 0 3px; font-size: 12.5px; }
+  #stackcol .proj select { padding: 3px 6px; font-size: 13px; }
+  #stackcol .proj details.box > summary { padding: 5px 10px; font-size: 13px; }
   .fgrp { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin: 12px 0 2px; padding-top: 8px; border-top: 1px solid var(--line); cursor: pointer; }
   .fgrp:first-child { border-top: 0; padding-top: 0; margin-top: 4px; }
   .fgrp .tag, .ltags i { color: #fff; border-radius: 4px; font-style: normal; font-weight: 700; }
@@ -167,7 +168,7 @@
     header h1 { font-size: 18px; }
     header p { margin: 0; }
     main { flex: 1; min-height: 0; width: 100%; grid-template-rows: minmax(0, 1fr); padding: 12px 24px; gap: 16px; }
-    main > aside.filters, #rightcol, #results { grid-row: 1; height: 100%; max-height: none; position: static; overflow: auto; }
+    main > aside.filters, #stackcol, #results { grid-row: 1; height: 100%; max-height: none; position: static; overflow: auto; }
     #results { padding-right: 4px; align-content: start; }
     main > aside.filters { padding: 12px 14px; }
     aside.filters h2 { margin-bottom: 4px; }
@@ -195,7 +196,7 @@
     <div id="filters"></div>
     <p style="margin-top:16px"><button id="reset">Clear all filters</button></p>
   </aside>
-  <aside id="rightcol">
+  <aside id="stackcol">
     <div class="proj">
     <h2>Project</h2>
     <div class="prow"><label class="f" for="ptype"><span class="tip" data-tip="Sets how much each of the nine dimensions counts and the usage profile behind the costs. Default is the average of the four project types.">Project type</span></label>
