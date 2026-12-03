@@ -161,6 +161,12 @@
   .frow { display: grid; grid-template-columns: minmax(0, 1fr) 122px; gap: 8px; align-items: center; margin: 8px 0; }
   .frow label.f { margin: 0; }
   .frow select, .frow input { font-size: 12.5px; padding: 3px 4px; }
+  .fblock { margin: 8px 0; }
+  .fblock .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .fblock .chips label { font-size: 12px; font-weight: 400; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; cursor: pointer; user-select: none; background: #fff; }
+  .fblock .chips label:hover { border-color: #2563eb; }
+  .fblock .chips input { display: none; }
+  .fblock .chips label:has(input:checked) { background: #1f2937; color: #fff; border-color: #1f2937; }
   label.fcheck { display: flex; gap: 6px; align-items: flex-start; font-weight: 600; cursor: pointer; }
   label.fcheck input { margin: 3px 0 0; flex: none; }
   /* wide screens: header and side columns stay, only the middle column scrolls */
@@ -319,6 +325,7 @@ function init() {
 
 // filters grouped by the layer they mainly concern (the small tags name every layer a filter applies to)
 const FGROUPS = [['all', 'Whole stack', ['F3', 'F4', 'F6', 'F10', 'F12', 'F13']], ['N', 'Real-Time Networking', ['F1', 'F2', 'F5', 'F7', 'F8', 'F11']], ['B', 'Backend Services', ['F9']]];
+const INLINE = new Set(['F8', 'F9']);   // netcode and backend features: tick boxes instead of a dropdown
 function buildFilters() {
   const box = document.getElementById('filters');
   const byId = Object.fromEntries(D.filters.map(f => [f.id, f]));
@@ -327,6 +334,11 @@ function buildFilters() {
     if (f.kind === 'single' || f.kind === 'level')
       ctl = `<select data-f="${f.id}"><option value="">No preference</option>${f.options.map((o, i) =>
         `<option value="${f.kind === 'level' ? i + 1 : esc(o)}">${esc(o)}</option>`).join('')}</select>`;
+    else if (f.kind === 'multi' && INLINE.has(f.id)) {
+      // feature lists: all options visible as tick boxes, so several can be picked without opening a list
+      const lab = `<label class="f">${tip(f.id + ' · ' + esc(SHORT[f.id] || f.label), f.label + '. ' + TIPS.filter[f.id] + ' Tick every feature the game needs.')}${ltags(f)}</label>`;
+      return `<div class="fblock">${lab}<div class="chips">${f.options.map(o => `<label><input type="checkbox" data-f="${f.id}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
+    }
     else if (f.kind === 'multi')
       ctl = `<details class="msel"><summary data-msum="${f.id}">Any</summary><div class="mlist">${f.options.map(o => `<label><input type="checkbox" data-f="${f.id}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div></details>`;
     else if (f.kind === 'bool')
