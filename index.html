@@ -169,6 +169,7 @@
     header p { margin: 0; }
     main { flex: 1; min-height: 0; width: 100%; grid-template-rows: minmax(0, 1fr); padding: 12px 24px; gap: 16px; }
     main > aside.filters, #stackcol, #results { grid-row: 1; height: 100%; max-height: none; position: static; overflow: auto; }
+    main > aside.filters, #stackcol { height: auto; max-height: 100%; align-self: start; }
     #results { padding-right: 4px; align-content: start; }
     main > aside.filters { padding: 12px 14px; }
     aside.filters h2 { margin-bottom: 4px; }
