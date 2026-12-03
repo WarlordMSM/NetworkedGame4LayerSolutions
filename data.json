@@ -1,14 +1,14 @@
 {
  "meta": {
   "title": "Online services for multiplayer Unity games - decision framework",
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "sample": false,
   "note": ""
  },
  "layers": [
   {
    "id": "N",
-   "name": "Real-time networking",
+   "name": "Real-Time Networking",
    "types": [
     {
      "id": "N-a",
@@ -26,7 +26,7 @@
   },
   {
    "id": "T",
-   "name": "Transport and relay",
+   "name": "Transport and Relay",
    "types": [
     {
      "id": "T-a",
@@ -40,7 +40,7 @@
   },
   {
    "id": "H",
-   "name": "Server hosting",
+   "name": "Server Hosting",
    "types": [
     {
      "id": "H-a",
@@ -54,7 +54,7 @@
   },
   {
    "id": "B",
-   "name": "Backend services",
+   "name": "Backend Services",
    "types": [
     {
      "id": "B-a",
@@ -866,7 +866,7 @@
     "5": 2.57,
     "6": 1.75,
     "7": 2.2,
-    "8": 2.0,
+    "8": 1.5,
     "9": 2.33
    },
    "notDocumented": 2,
@@ -907,18 +907,18 @@
     "costPerMau": {
      "default": {
       "1k": 0.0,
-      "10k": 0.0,
-      "100k": 0.00752
+      "10k": 0.0078,
+      "100k": 0.01412
      },
      "indie-coop": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.009
+      "100k": 0.0135
      },
      "comp-shooter": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.009
+      "100k": 0.0087
      },
      "mobile-f2p": {
       "1k": 0.0,
@@ -927,12 +927,12 @@
      },
      "mmo-world": {
       "1k": 0.0,
-      "10k": 0.0,
-      "100k": 0.009
+      "10k": 0.0312,
+      "100k": 0.0312
      }
     }
    },
-   "why": "Strongest: networking functions (2.7), reliability and security (2.6); weakest: operations and life cycle (1.8), performance (2.0)"
+   "why": "Strongest: networking functions (2.7), reliability and security (2.6); weakest: costs (1.5), operations and life cycle (1.8)"
   },
   {
    "id": "s8",
@@ -3672,27 +3672,27 @@
  "revenue": {
   "perMau": {
    "indie-coop": [
-    0.3,
-    0.82
+    0.45,
+    1.24
    ],
    "comp-shooter": [
-    0.3,
-    0.82
+    0.29,
+    0.79
    ],
    "mobile-f2p": [
     0.1029,
     0.4415
    ],
    "mmo-world": [
-    0.3,
-    0.82
+    1.04,
+    1.55
    ],
    "default": [
-    0.2507,
-    0.7254
+    0.4707,
+    1.0054
    ]
   },
-  "source": "PC: 25 Steam games (Gamalytic, SteamCharts); mobile: GameAnalytics, in-app purchases + ads"
+  "source": "PC types: Steam games per type (Gamalytic, SteamCharts); mobile: GameAnalytics, in-app purchases + ads"
  },
  "relayCost": {
   "Unity Relay": {

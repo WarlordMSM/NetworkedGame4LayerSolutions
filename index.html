@@ -15,7 +15,7 @@
   header h1 { margin: 0; font-size: 20px; font-weight: 600; }
   header p { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
   .sample { background: #fef3c7; color: #78350f; padding: 8px 24px; font-size: 13px; border-bottom: 1px solid #fde68a; }
-  main { display: grid; grid-template-columns: 290px minmax(0, 1fr) 360px; gap: 20px; padding: 20px 24px; max-width: 1640px; margin: 0 auto; align-items: start; }
+  main { display: grid; grid-template-columns: 300px minmax(0, 1fr) 360px; gap: 20px; padding: 20px 24px; max-width: 1640px; margin: 0 auto; align-items: start; }
   main > aside.filters { grid-column: 1; grid-row: 1 / span 2; }
   #stackp { grid-column: 3; grid-row: 1; }
   #results { grid-column: 2; grid-row: 1 / span 2; }
@@ -117,6 +117,10 @@
   table.tr th { font-weight: 600; color: #555; }
   table.tr td.num, table.tr th.num { text-align: right; padding-right: 24px; }
   table.tr td.num { white-space: nowrap; }
+  table.tr tr.pickable { cursor: pointer; }
+  table.tr tr.pickable:hover td { background: rgba(37,99,235,.07); }
+  table.tr tr.trmine td { background: #f0f7ff; }
+  table.tr .badge { font-size: 10px; padding: 0 5px; }
   .tie { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 0 0 10px; }
   .eq { font-size: 11px; font-weight: 700; color: #334155; background: #e2e8f0; border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
   .good { color: #166534; font-size: 12px; }
@@ -127,6 +131,41 @@
   .tip { border-bottom: 1px dotted #94a3b8; cursor: help; }
   #tipbox { position: fixed; z-index: 50; max-width: 300px; background: #1e293b; color: #f8fafc; font-size: 12.5px; line-height: 1.45; font-weight: 400;
     padding: 7px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; display: none; white-space: normal; text-align: left; }
+  details.msel { position: relative; margin: 0; }
+  details.msel > summary { display: flex; justify-content: space-between; width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; font-size: 12.5px; font-weight: 400; color: var(--ink); background: #fff; white-space: nowrap; overflow: hidden; }
+  details.msel > summary::before { content: none; }
+  details.msel > summary::after { content: '▾'; color: var(--muted); margin-left: 4px; }
+  details.msel > summary:hover { text-decoration: none; border-color: #2563eb; }
+  details.msel .mlist { position: absolute; right: 0; top: calc(100% + 2px); z-index: 30; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 6px 8px; min-width: 210px; }
+  details.msel .mlist label { display: flex; gap: 6px; align-items: center; font-size: 13px; padding: 2px 0; cursor: pointer; white-space: nowrap; }
+  .frow { display: grid; grid-template-columns: minmax(0, 1fr) 122px; gap: 8px; align-items: center; margin: 8px 0; }
+  .frow label.f { margin: 0; }
+  .frow select, .frow input { font-size: 12.5px; padding: 3px 4px; }
+  label.fcheck { display: flex; gap: 6px; align-items: flex-start; font-weight: 600; cursor: pointer; }
+  label.fcheck input { margin: 3px 0 0; flex: none; }
+  /* wide screens: header and side columns stay, only the middle column scrolls */
+  @media (min-width: 1280px) {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    header { padding: 8px 24px; display: flex; align-items: baseline; gap: 16px; }
+    header h1 { white-space: nowrap; }
+    header p { min-width: 0; font-size: 12px; }
+    header h1 { font-size: 18px; }
+    header p { margin: 0; }
+    main { flex: 1; min-height: 0; width: 100%; grid-template-rows: minmax(0, 1fr); padding: 12px 24px; gap: 16px; }
+    main > aside.filters, #stackp, #results { grid-row: 1; height: 100%; max-height: none; position: static; overflow: auto; }
+    #results { padding-right: 4px; align-content: start; }
+    main > aside.filters { padding: 12px 14px; }
+    aside.filters h2 { margin-bottom: 4px; }
+    aside.filters label.f { margin: 8px 0 3px; font-size: 12.5px; line-height: 1.3; }
+    aside.filters select, aside.filters input[type=number] { padding: 3px 6px; font-size: 13px; }
+    aside.filters .chips { gap: 4px; }
+    aside.filters .chips label { font-size: 11.5px; padding: 1px 7px; }
+    aside.filters button { font-size: 13px; padding: 4px 10px; }
+    aside.filters details.box > summary { padding: 5px 10px; font-size: 13px; }
+    footer { padding: 0 24px 6px; font-size: 11px; }
+    .frow { margin: 6px 0; }
+  }
   footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 24px 30px; }
 </style>
 </head>
@@ -209,6 +248,9 @@ const TIPS = {
     'not documented': 'No documentation was found for this combination; check it before you rely on it.', 'not checked': 'This combination was not checked.',
     'info': 'This networking solution runs only on its vendor\'s servers, so it also decides the hosting layer.' }
 };
+// short filter labels for the narrow column; the full label is in the hover text
+const SHORT = { F1: 'Architecture', F2: 'LAN or offline play', F3: 'Hosting', F4: 'Platforms (all)', F5: 'Scale per match', F6: 'Exit option',
+  F7: 'Server authority', F8: 'Netcode features', F9: 'Backend features', F10: 'EU data and DPA', F11: 'Server language', F12: 'Max USD per MAU', F13: 'Proven product' };
 const supportTip = s => String(s).split(',').map(x => TIPS.support[x.trim()]).filter(Boolean).join(' ');
 let D, state = { ptype: 'default', scale: '10k', f: {}, wOver: {}, sel: {} };
 
@@ -233,6 +275,7 @@ function initTips() {
 
 function init() {
   initTips();
+  document.addEventListener('click', e => { document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
   document.getElementById('title').textContent = D.meta.title;
   if (D.meta.sample) { const s = document.getElementById('sample'); s.hidden = false; s.textContent = D.meta.note; }
   document.getElementById('foot').textContent = 'Data generated ' + D.meta.generated + '. Scores 0–3 per dimension; total = weighted average of the documented dimensions. Picks less than ' + TIE + ' apart count as equal.';
@@ -255,12 +298,13 @@ function buildFilters() {
       ctl = `<select data-f="${f.id}"><option value="">No preference</option>${f.options.map((o, i) =>
         `<option value="${f.kind === 'level' ? i + 1 : esc(o)}">${esc(o)}</option>`).join('')}</select>`;
     else if (f.kind === 'multi')
-      ctl = `<div class="chips">${f.options.map(o => `<label><input type="checkbox" data-f="${f.id}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`;
+      ctl = `<details class="msel"><summary data-msum="${f.id}">Any</summary><div class="mlist">${f.options.map(o => `<label><input type="checkbox" data-f="${f.id}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div></details>`;
     else if (f.kind === 'bool')
-      ctl = `<label class="check"><input type="checkbox" data-f="${f.id}"> Required</label>`;
+      return `<label class="f fcheck"><input type="checkbox" data-f="${f.id}"><span>${tip(f.id + ' · ' + esc(SHORT[f.id] || f.label), f.label + '. ' + TIPS.filter[f.id] + ' Tick to require it.')}</span></label>`;
     else if (f.kind === 'max')
       ctl = `<input type="number" min="0" step="0.001" placeholder="No limit" data-f="${f.id}">`;
-    return `<label class="f">${tip(f.id + ' · ' + esc(f.label), TIPS.filter[f.id])}</label>${ctl}`;
+    const lab = `<label class="f">${tip(f.id + ' · ' + esc(SHORT[f.id] || f.label), f.label + '. ' + TIPS.filter[f.id])}</label>`;
+    return `<div class="frow">${lab}${ctl}</div>`;
   }).join('');
   box.querySelectorAll('[data-f]').forEach(el => el.addEventListener('change', () => { readFilters(); render(); }));
 }
@@ -269,7 +313,7 @@ function readFilters() {
   state.f = {};
   for (const f of D.filters) {
     const els = [...document.querySelectorAll(`[data-f="${f.id}"]`)];
-    if (f.kind === 'multi') { const v = els.filter(e => e.checked).map(e => e.value); if (v.length) state.f[f.id] = v; }
+    if (f.kind === 'multi') { const v = els.filter(e => e.checked).map(e => e.value); if (v.length) state.f[f.id] = v; const sm = document.querySelector(`[data-msum="${f.id}"]`); if (sm) sm.textContent = v.length ? (v.length > 1 ? v.length + ' selected' : v[0]) : 'Any'; }
     else if (f.kind === 'bool') { if (els[0].checked) state.f[f.id] = true; }
     else if (f.kind === 'max') { const v = parseFloat(els[0].value); if (!isNaN(v)) state.f[f.id] = v; }
     else { if (els[0].value) state.f[f.id] = f.kind === 'level' ? +els[0].value : els[0].value; }
@@ -334,8 +378,17 @@ function total(s) {
 }
 
 // relay of a co-op game: the first relay of the netcode that is built in or an official add-on (Table 4.4)
+let SEL = {};   // the user's choices while compute() runs (relay choice of the co-op game)
+const usable = x => !/not possible/.test(String(x.support));
+function tOpts(n, kind) { return n ? (D.transports || []).filter(o => o.n === n.s.name && o.kind === kind) : []; }
+function relayCostOf(name) {
+  const key = Object.keys(D.relayCost || {}).find(k => k.split(' ')[0].toLowerCase() === name.split(' ')[0].toLowerCase());
+  return key ? D.relayCost[key][state.scale] : undefined;
+}
 function coopRelay(n) {
   if (!n) return null;
+  const mine = SEL.Tr && tOpts(n, 'relay').find(x => x.opt === SEL.Tr && usable(x));
+  if (mine) return { name: mine.opt, cost: relayCostOf(mine.opt), chosen: true };
   const o = (D.transports || []).find(x => x.n === n.s.name && x.kind === 'relay' && /^built in|^official add-on or sample$/.test(String(x.support)));
   if (!o) return null;
   const key = Object.keys(D.relayCost || {}).find(k => k.split(' ')[0].toLowerCase() === o.opt.split(' ')[0].toLowerCase());
@@ -381,7 +434,7 @@ function evalStack(R, n, h, b, coop) {
 const better = (a, b) => a.rank !== b.rank ? a.rank < b.rank : Math.abs(a.cost - b.cost) > 1e-9 ? a.cost < b.cost : a.score > b.score;
 
 function compute(sel) {
-  const R = {};
+  SEL = sel; const R = {};
   for (const L of D.layers) {
     const all = D.solutions.filter(s => s.layer === L.id).map(s => ({ s, t: total(s), c: check(s) }));
     R[L.id] = { all, kept: all.filter(x => x.c.ok).sort((a, b) => b.t - a.t), removed: all.filter(x => !x.c.ok), pick: null, forcedBy: null };
@@ -412,6 +465,12 @@ function compute(sel) {
     });
   }
   R.stack = best;
+  // transport and relay: the default transport of the networking pick, or the user's choice among its options
+  const tDef = tOpts(best.n, 'transport').find(o => o.rtt === 0) || tOpts(best.n, 'transport')[0] || null;
+  const tMine = sel.Tt && tOpts(best.n, 'transport').find(o => o.opt === sel.Tt && usable(o));
+  const rMine = !coop && sel.Tr && tOpts(best.n, 'relay').find(o => o.opt === sel.Tr && usable(o));
+  R.Tsel = { t: tMine || tDef, tDefault: tDef, relay: coop ? best.relay : (rMine ? { name: rMine.opt, cost: undefined, chosen: true } : null) };
+  if (R.T) R.T.chosen = !!((tMine && tMine !== tDef) || (best.relay && best.relay.chosen) || rMine);
   return R;
 }
 
@@ -466,9 +525,14 @@ function render() {
       const opts = n ? (D.transports || []).filter(o => o.n === n.s.name) : [];
       html += r.pick ? '' : `<p class="meta">Transports and relays are chosen inside the networking solution (Section 4.2)${coop ? '; the co-op game needs a relay because one player hosts the game' : ''}.</p>`;
       const cls = s => /not possible/.test(s) ? 'none' : /^built in|^official add-on or sample$/.test(s) ? 'ok' : 'warn';
+      const T = R.Tsel || {}, recT = rec.Tsel || {};
+      const isMine = (x, kind) => kind === 'transport' ? T.t === x : !!(T.relay && T.relay.name === x.opt);
+      const isRec = (x, kind) => kind === 'transport' ? recT.t === x : !!(recT.relay && recT.relay.name === x.opt);
+      const badge = (x, kind) => (isRec(x, kind) ? ' <span class="badge b-rec" data-tip="The option the recommended stack uses.">★</span>' : '') + (isMine(x, kind) && (state.sel.Tt || state.sel.Tr) ? ' <span class="badge b-mine" data-tip="Your choice.">✓</span>' : '');
+      const rowAttr = (x, kind) => { if (!usable(x)) return ''; const key = kind === 'transport' ? 'Tt' : 'Tr'; const on = state.sel[key] === x.opt; return ` class="pickable${isMine(x, kind) ? ' trmine' : ''}" tabindex="0" role="button" data-sel="${key}|${on ? '' : esc(x.opt)}" data-tip="${on ? 'Click to go back to the recommended option' : 'Click to use this option in your stack'}"`; };
       const tab = (kind, title) => { const o = opts.filter(x => x.kind === kind); return o.length ? `<table class="tr"><tr><th>${tip(title, TIPS.type[kind === 'transport' ? 'T-a' : 'T-b'])}</th><th class="num">${tip('Added round-trip time', 'Measured extra delay of a message to the server and back, compared with the default transport of this networking solution. A minus sign means faster; – means not measured.')}</th><th>${tip('Support', 'How the option is provided: built in, by the vendor as an add-on or sample, by a third party, or with your own code.')}</th></tr>` + o.map(x =>
-        `<tr><td>${esc(x.opt)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? tip('baseline', 'The default transport; the delays of the other options are compared with it.') : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${tip(esc(x.support), supportTip(x.support))}</td></tr>`).join('') + '</table>' : ''; };
-      if (n && !r.pick) html += opts.length ? `<div class="meta">Options compared for ${esc(n.s.name)} (Table 4.4); change the networking pick to see its options:</div>` + tab('transport', 'Transport') + tab('relay', 'Relay or P2P connection')
+        `<tr${rowAttr(x, kind)}><td>${esc(x.opt)}${badge(x, kind)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? tip('baseline', 'The default transport; the delays of the other options are compared with it.') : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${tip(esc(x.support), supportTip(x.support))}</td></tr>`).join('') + '</table>' : ''; };
+      if (n && !r.pick) html += opts.length ? `<div class="meta">Options compared for ${esc(n.s.name)} (Table 4.4). Click an option to use it in your stack; change the networking pick to see its options.</div>` + tab('transport', 'Transport') + tab('relay', 'Relay or P2P connection')
         : `<p class="meta">No transport or relay options recorded for ${esc(n.s.name)}.</p>`;
       if (!r.pick) { out.push(html + '</section>'); continue; }
     }
@@ -536,7 +600,7 @@ function render() {
 // the recommended stack and the user's stack side by side, with the links between the layers (Section 6.2)
 function stackPanel(rec, R, coop) {
   const k = x => (1000 * x).toFixed(2);
-  const changed = Object.keys(state.sel).some(l => R[l] && R[l].chosen);
+  const changed = Object.keys(state.sel).some(l => R[l] && R[l].chosen) || !!(R.T && R.T.chosen);
   const cols = changed ? [['Recommended', rec, false], ['Your stack', R, true]] : [['Recommended = your stack', R, true]];
   const nc = cols.length;
   const name = (Rx, id) => {
@@ -549,11 +613,12 @@ function stackPanel(rec, R, coop) {
   const cellOf = (Rx, id) => {
     const S = Rx.stack;
     if (id === 'T') {
-      if (coop) return S.relay ? `<b>${esc(S.relay.name)}</b><div class="meta">${tip('relay', 'A relay forwards the traffic between the players, because one player hosts the game and others cannot always connect to that player directly.')} · ${S.relay.cost === undefined ? 'cost n.d.' : k(S.relay.cost) + ' USD'}</div>` : '<span class="meta">relay not recorded</span>';
-      const tr = S.n && (D.transports || []).find(o => o.n === S.n.s.name && o.kind === 'transport' && o.rtt === 0);
-      if (tr) return `<b>${esc(tr.opt)}</b><div class="meta">${tip(/only/.test(tr.note || '') ? `only transport of ${esc(S.n.s.name)}` : `default of ${esc(S.n.s.name)}`, 'The transport is part of the networking solution, so it is chosen there and not as a separate service. This is its default; the Transport and relay section lists the other options and their added delay.')}</div>`;
-      if (Rx.T && Rx.T.forcedBy) return `<span class="meta">fixed by ${esc(Rx.T.forcedBy)}</span>`;
-      return `<span class="meta">${tip('chosen inside N', 'The transport is part of the networking solution, so it is chosen there and not as a separate service. The Transport and relay section lists the options.')}</span>`;
+      const T = Rx.Tsel || {}, tr = T.t;
+      const relayLine = T.relay ? `<div class="meta">${tip('Relay', 'A relay forwards the traffic between the players when they cannot connect directly, for example because one player hosts the game.')}: ${esc(T.relay.name)}${coop ? ` · ${T.relay.cost === undefined ? 'cost n.d.' : k(T.relay.cost) + ' USD'}` : ''}</div>` : '';
+      if (coop && !T.relay) return '<span class="meta">Relay not recorded</span>';
+      if (!tr) return (relayLine || `<span class="meta">${tip('chosen inside N', 'The transport is part of the networking solution, so it is chosen there and not as a separate service.')}</span>`);
+      const lab = tr === T.tDefault ? (/only/.test(tr.note || '') ? `only transport of ${esc(S.n.s.name)}` : `default of ${esc(S.n.s.name)}`) : `your choice · ${tr.rtt === null || tr.rtt === undefined ? 'delay not measured' : (tr.rtt > 0 ? '+' : '−') + Math.abs(tr.rtt) + ' ms'}`;
+      return `<b>${esc(tr.opt)}</b><div class="meta">${tip(lab, 'The transport is part of the networking solution. Pick another one in the Transport and Relay section; the panel shows the added round-trip time against the default.')}</div>` + relayLine;
     }
     if (id === 'H' && coop) return '<span class="meta">not needed (a player hosts)</span>';
     const x = name(Rx, id); if (!x) return '<span class="none">none</span>';
@@ -579,7 +644,8 @@ function stackPanel(rec, R, coop) {
   let html = `<h2>${tip('Stack', 'One solution per layer. N networking, T transport and relay, H server hosting, B backend. The small labels between the layers show whether the neighbouring picks work together.')}</h2><div class="sp-grid" ${grid}><div></div>${cols.map(c => `<div class="sp-head${c[2] && changed ? ' yours' : ''}">${c[0]}</div>`).join('')}`;
   const layerRow = id => {
     const recN = name(rec, id), curN = name(R, id);
-    const diff = changed && (recN && recN.s.name) !== (curN && curN.s.name);
+    const tKey = Rx => Rx.Tsel ? (Rx.Tsel.t ? Rx.Tsel.t.opt : '') + '|' + (Rx.Tsel.relay ? Rx.Tsel.relay.name : '') : '';
+    const diff = changed && (id === 'T' ? tKey(rec) !== tKey(R) : (recN && recN.s.name) !== (curN && curN.s.name));
     return `<div class="sp-tag" style="background:${COLORS[id]}" data-go="${id}" data-tip="${esc(TIPS.layer[id])} Click to go to the layer.">${id}</div>` + cols.map(c =>
       `<div class="sp-cell${diff && c[2] ? ' diff' : ''}" data-go="${id}" tabindex="0" role="button">${cellOf(c[1], id)}</div>`).join('');
   };

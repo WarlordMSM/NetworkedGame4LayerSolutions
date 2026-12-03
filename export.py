@@ -26,10 +26,10 @@ from openpyxl import load_workbook
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')
 LISTS = {'topology', 'hosting', 'platforms', 'exit', 'netcode', 'backend', 'languages', 'ownStack'}
 BOOLS = {'lanPlay', 'serverAuthority', 'euData'}
-# Revenue per MAU and month, [lower case, successful game] (Section 3.5, decisions 2026-12-03):
-# PC types: median of 25 Steam multiplayer games (Gamalytic lifetime revenue / SteamCharts player-months), lower- and main-case profile;
+# Revenue per MAU and month, [lower case, successful game] (Section 3.5, decisions 2026-12-03): PC types = median of Steam games per type
+# (Gamalytic lifetime revenue / SteamCharts player-months, lower- and main-case profile of the type; data/Steam revenue check.xlsx);
 # mobile: ARPDAU incl. ads, median $0.043 and upper quartile $0.1844 (GameAnalytics, Oct 2026) x DAU/MAU 7.98% x 30.
-REV_PC = [0.30, 0.82]
+REV_PC = {'indie-coop': [0.45, 1.24], 'comp-shooter': [0.29, 0.79], 'mmo-world': [1.04, 1.55]}
 REV_MOBILE = [round(0.043 * 0.0798 * 30, 4), round(0.1844 * 0.0798 * 30, 4)]
 PROFILE_IDS = {'Indie co-op': 'indie-coop', 'Competitive shooter': 'comp-shooter', 'Mobile free-to-play': 'mobile-f2p',
                'MMO-scale persistent world': 'mmo-world', 'Default (mean of the four)': 'default'}
@@ -82,9 +82,9 @@ def cost_model(path):
     wb = load_workbook(path, data_only=True)
     ws = wb['Profiles']; head = [c.value for c in ws[1]]
     dau = next(r for r in ws.iter_rows(values_only=True) if r[0] == 'DAU / MAU')
-    per = {t: (REV_MOBILE if t == 'mobile-f2p' else REV_PC) for t in PROFILE_IDS.values() if t != 'default'}
+    per = {t: (REV_MOBILE if t == 'mobile-f2p' else REV_PC[t]) for t in PROFILE_IDS.values() if t != 'default'}
     per['default'] = [round(sum(v[k] for v in per.values()) / len(per), 4) for k in (0, 1)]
-    revenue = {'perMau': per, 'source': 'PC: 25 Steam games (Gamalytic, SteamCharts); mobile: GameAnalytics, in-app purchases + ads'}
+    revenue = {'perMau': per, 'source': 'PC types: Steam games per type (Gamalytic, SteamCharts); mobile: GameAnalytics, in-app purchases + ads'}
     relay = {}
     for r in list(wb['Relay costs (co-op)'].iter_rows(values_only=True))[1:]:
         if r[0]: relay[r[0]] = {'1k': (r[1] or 0) / 1000, '10k': (r[2] or 0) / 10000, '100k': (r[3] or 0) / 100000}
