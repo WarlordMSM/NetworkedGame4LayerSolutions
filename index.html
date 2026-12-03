@@ -16,19 +16,20 @@
   header p { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
   .sample { background: #fef3c7; color: #78350f; padding: 8px 24px; font-size: 13px; border-bottom: 1px solid #fde68a; }
   main { display: grid; grid-template-columns: 360px minmax(0, 1fr) 300px; gap: 20px; padding: 20px 24px; max-width: 1640px; margin: 0 auto; align-items: start; }
-  main > aside.filters { grid-column: 3; grid-row: 1 / span 2; }
-  #stackcol { grid-column: 1; grid-row: 1 / span 2; }
-  #results { grid-column: 2; grid-row: 1 / span 2; }
+  main { grid-template-areas: "stack results filters"; }
+  main > aside.filters { grid-area: filters; }
+  #stackcol { grid-area: stack; }
+  #results { grid-area: results; }
+  /* not wide enough for three columns: project, stack and filters share one column on the left, and the whole page scrolls */
   @media (max-width: 1279px) {
-    main { grid-template-columns: 340px minmax(0, 1fr); }
-    main > aside.filters { grid-column: 2; grid-row: 1; position: static; max-height: none; }
-    #stackcol { grid-column: 1; grid-row: 1 / span 2; }
-    #results { grid-column: 2; grid-row: 2; }
+    main { grid-template-columns: 330px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "stack results" "filters results"; }
+    main > aside.filters, #stackcol { position: static; max-height: none; overflow: visible; }
+    main > aside.filters { align-self: start; }
   }
+  /* narrow screens: one column, project and stack above the results, filters below them */
   @media (max-width: 900px) {
-    main { grid-template-columns: 1fr; }
-    main > aside.filters, #stackcol, #results { grid-column: 1; grid-row: auto; }
-    main > aside.filters { position: static; max-height: none; }
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "stack" "results" "filters"; padding: 12px; gap: 12px; }
+    header { padding: 12px; }
   }
   aside, section.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
   aside { align-self: start; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
@@ -65,6 +66,8 @@
   .fit-nd { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
   .fit-info { color: #1e40af; border-color: #93c5fd; background: #eff6ff; }
   #stackcol { padding: 14px; }
+  .tofilters { display: none; float: right; font-size: 13px; font-weight: 600; color: #2563eb; }
+  @media (max-width: 900px) { .tofilters { display: inline; } }
   #stackcol .proj { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
   #stackcol .prow { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin: 6px 0; }
   #stackcol .prow label.f { margin: 0 !important; }
@@ -135,6 +138,7 @@
   table.tr tr.pickable { cursor: pointer; }
   table.tr tr.pickable:hover td { background: rgba(37,99,235,.07); }
   table.tr tr.trmine td { background: #f0f7ff; }
+  table.tr tr.trblocked td { color: #9ca3af; }
   table.tr .badge { font-size: 10px; padding: 0 5px; }
   .tie { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 0 0 10px; }
   .eq { font-size: 11px; font-weight: 700; color: #334155; background: #e2e8f0; border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
@@ -192,14 +196,14 @@
 </header>
 <div id="sample" class="sample" hidden></div>
 <main>
-  <aside class="filters">
+  <aside class="filters" id="filters-card">
     <h2><span class="tip" data-tip="Filters remove the solutions that do not meet a hard requirement. A solution with no information for a filter is kept and marked.">Filters</span> <span class="hint">(optional)</span></h2>
     <div id="filters"></div>
     <p style="margin-top:16px"><button id="reset">Clear all filters</button></p>
   </aside>
   <aside id="stackcol">
     <div class="proj">
-    <h2>Project</h2>
+    <h2>Project <a class="tofilters" href="#filters-card">Filters ↓</a></h2>
     <div class="prow"><label class="f" for="ptype"><span class="tip" data-tip="Sets how much each of the nine dimensions counts and the usage profile behind the costs. Default is the average of the four project types.">Project type</span></label>
     <select id="ptype"></select></div>
     <div class="prow"><label class="f" for="scale"><span class="tip" data-tip="Monthly active users (MAU): the number of different players in a month. It changes the costs, because many prices have free allowances, fixed fees or volume steps.">Scale (MAU)</span></label>
@@ -417,6 +421,35 @@ function relayCostOf(name) {
   const key = Object.keys(D.relayCost || {}).find(k => k.split(' ')[0].toLowerCase() === name.split(' ')[0].toLowerCase());
   return key ? D.relayCost[key][state.scale] : undefined;
 }
+// a relay or P2P option either runs on one transport option of the networking solution (Unity Relay on Unity Transport)
+// or is a transport plug-in of its own that replaces the transport ('own plug-in: name'); data column 'Runs on transport'
+const plugin = r => r && /^own plug-in:/.test(r.via || '') ? r.via.replace(/^own plug-in:\s*/, '') : null;
+const relayRow = (n, name) => tOpts(n, 'relay').find(o => o.opt === name);
+function relayFits(rr, t) { if (!rr) return true; if (plugin(rr)) return false; if (!rr.via || rr.via === 'own transport') return true; return rr.via === t.opt; }
+function effTransport(n, relayName, tChosen, tDef) {
+  const rr = relayName && relayRow(n, relayName);
+  if (rr) {
+    const pl = plugin(rr); if (pl) return { opt: pl, plugin: true, relay: rr.opt, rtt: rr.rtt };
+    if (rr.via && rr.via !== 'own transport') { const t = tOpts(n, 'transport').find(o => o.opt === rr.via); if (t) return t; }
+  }
+  return tChosen || tDef;
+}
+let LAST = null;   // the user's stack of the last render (for the transport and relay clicks)
+function setT(key, val) {
+  const n = LAST && LAST.stack.n, coop = state.ptype === 'indie-coop';
+  if (!val) { delete state.sel[key]; return; }
+  if (key === 'Tr') {
+    state.sel.Tr = val; const rr = relayRow(n, val);
+    if (rr && (plugin(rr) || (rr.via && rr.via !== 'own transport'))) delete state.sel.Tt;
+    return;
+  }
+  state.sel.Tt = val; const t = tOpts(n, 'transport').find(o => o.opt === val);
+  const cur = state.sel.Tr || (coop && LAST.stack.relay && LAST.stack.relay.name), rr = cur && relayRow(n, cur);
+  if (rr && t && !relayFits(rr, t)) {
+    if (coop) { const alt = tOpts(n, 'relay').find(o => usable(o) && relayFits(o, t)); if (alt) state.sel.Tr = alt.opt; else delete state.sel.Tt; }
+    else delete state.sel.Tr;
+  }
+}
 function coopRelay(n) {
   if (!n) return null;
   const mine = SEL.Tr && tOpts(n, 'relay').find(x => x.opt === SEL.Tr && usable(x));
@@ -501,7 +534,8 @@ function compute(sel) {
   const tDef = tOpts(best.n, 'transport').find(o => o.rtt === 0) || tOpts(best.n, 'transport')[0] || null;
   const tMine = sel.Tt && tOpts(best.n, 'transport').find(o => o.opt === sel.Tt && usable(o));
   const rMine = !coop && sel.Tr && tOpts(best.n, 'relay').find(o => o.opt === sel.Tr && usable(o));
-  R.Tsel = { t: tMine || tDef, tDefault: tDef, relay: coop ? best.relay : (rMine ? { name: rMine.opt, cost: undefined, chosen: true } : null) };
+  const relayNow = coop ? best.relay : (rMine ? { name: rMine.opt, cost: undefined, chosen: true } : null);
+  R.Tsel = { t: effTransport(best.n, relayNow && relayNow.name, tMine, tDef), tDefault: tDef, relay: relayNow };
   if (R.T) R.T.chosen = !!((tMine && tMine !== tDef) || (best.relay && best.relay.chosen) || rMine);
   return R;
 }
@@ -546,6 +580,7 @@ function render() {
   }));
   const rec = compute({});            // the recommended stack
   const R = compute(state.sel);       // the stack with the user's choices
+  LAST = R;
   const coop = state.ptype === 'indie-coop';
   const notes = strengths();
   const out = [];
@@ -557,13 +592,17 @@ function render() {
       const opts = n ? (D.transports || []).filter(o => o.n === n.s.name) : [];
       html += r.pick ? '' : `<p class="meta">Transports and relays are chosen inside the networking solution${coop ? '; the co-op game needs a relay because one player hosts the game' : ''}.</p>`;
       const cls = s => /not possible/.test(s) ? 'none' : /^built in|^official add-on or sample$/.test(s) ? 'ok' : 'warn';
-      const T = R.Tsel || {}, recT = rec.Tsel || {};
+      const T = R.Tsel || {}, recT = (rec.stack.n && rec.stack.n.s.name === n.s.name ? rec.Tsel : null) || {};
       const isMine = (x, kind) => kind === 'transport' ? T.t === x : !!(T.relay && T.relay.name === x.opt);
       const isRec = (x, kind) => kind === 'transport' ? recT.t === x : !!(recT.relay && recT.relay.name === x.opt);
       const badge = (x, kind) => (isRec(x, kind) ? ' <span class="badge b-rec" data-tip="The option the recommended stack uses.">★</span>' : '') + (isMine(x, kind) && (state.sel.Tt || state.sel.Tr) ? ' <span class="badge b-mine" data-tip="Your choice.">✓</span>' : '');
-      const rowAttr = (x, kind) => { if (!usable(x)) return ''; const key = kind === 'transport' ? 'Tt' : 'Tr'; const on = state.sel[key] === x.opt; return ` class="pickable${isMine(x, kind) ? ' trmine' : ''}" tabindex="0" role="button" data-sel="${key}|${on ? '' : esc(x.opt)}" data-tip="${on ? 'Click to go back to the recommended option' : 'Click to use this option in your stack'}"`; };
-      const tab = (kind, title) => { const o = opts.filter(x => x.kind === kind); return o.length ? `<table class="tr"><tr><th>${tip(title, TIPS.type[kind === 'transport' ? 'T-a' : 'T-b'])}</th><th class="num">${tip('Added round-trip time', 'Measured extra delay of a message to the server and back, compared with the default transport of this networking solution. A minus sign means faster; – means not measured.')}</th><th>${tip('Support', 'How the option is provided: built in, by the vendor as an add-on or sample, by a third party, or with your own code.')}</th></tr>` + o.map(x =>
-        `<tr${rowAttr(x, kind)}><td>${esc(x.opt)}${badge(x, kind)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? tip('baseline', 'The default transport; the delays of the other options are compared with it.') : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${tip(esc(x.support), supportTip(x.support))}</td></tr>`).join('') + '</table>' : ''; };
+      const curRelay = T.relay && relayRow(n, T.relay.name);
+      const coopBlocked = x => coop && !tOpts(n, 'relay').some(o => usable(o) && relayFits(o, x));
+      const rowAttr = (x, kind) => { if (!usable(x)) return '';
+        if (kind === 'transport' && coopBlocked(x)) return ` class="trblocked" data-tip="The co-op game needs a relay, and no relay of ${esc(n.s.name)} runs on this transport."`; const key = kind === 'transport' ? 'Tt' : 'Tr'; const on = state.sel[key] === x.opt; return ` class="pickable${isMine(x, kind) ? ' trmine' : ''}" tabindex="0" role="button" data-sel="${key}|${on ? '' : esc(x.opt)}" data-tip="${on ? 'Click to go back to the recommended option' : 'Click to use this option in your stack'}"`; };
+      const plRow = kind => kind === 'transport' && T.t && T.t.plugin ? `<tr class="trmine"><td>${esc(T.t.opt)}${(recT.t && recT.t.plugin && recT.t.opt === T.t.opt) ? ' <span class="badge b-rec">★</span>' : ''}${state.sel.Tr ? ' <span class="badge b-mine">✓</span>' : ''}<div class="meta">transport plug-in of ${esc(T.t.relay)}; it replaces the transports below</div></td><td class="num">–</td><td></td></tr>` : '';
+      const tab = (kind, title) => { const o = opts.filter(x => x.kind === kind); return o.length ? `<table class="tr"><tr><th>${tip(title, TIPS.type[kind === 'transport' ? 'T-a' : 'T-b'])}</th><th class="num">${tip('Added round-trip time', 'Measured extra delay of a message to the server and back, compared with the default transport of this networking solution. A minus sign means faster; – means not measured.')}</th><th>${tip('Support', 'How the option is provided: built in, by the vendor as an add-on or sample, by a third party, or with your own code.')}</th></tr>` + plRow(kind) + o.map(x =>
+        `<tr${rowAttr(x, kind)}><td>${esc(x.opt)}${badge(x, kind)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}${kind === 'relay' && x.via && usable(x) ? `<div class="meta">${plugin(x) ? 'own transport: ' + esc(plugin(x)) : 'runs on ' + esc(x.via)}</div>` : ''}${kind === 'transport' && curRelay && !relayFits(curRelay, x) && !coopBlocked(x) ? `<div class="meta">not with ${esc(curRelay.opt)}; choosing it ${coop ? 'switches the relay' : 'removes the relay'}</div>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? tip('baseline', 'The default transport; the delays of the other options are compared with it.') : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${tip(esc(x.support), supportTip(x.support))}</td></tr>`).join('') + '</table>' : ''; };
       if (n && !r.pick) html += opts.length ? `<div class="meta">Options compared for ${esc(n.s.name)}. Click an option to use it in your stack; change the networking pick to see its options.</div>` + tab('transport', 'Transport') + tab('relay', 'Relay or P2P connection')
         : `<p class="meta">No transport or relay options recorded for ${esc(n.s.name)}.</p>`;
       if (!r.pick) { out.push(html + '</section>'); continue; }
@@ -620,7 +659,7 @@ function render() {
       if (g) { const s = document.getElementById('layer-' + g.dataset.go); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('[data-reset]')) { state.sel = {}; render(); return; }
       const t = e.target.closest('[data-sel]'); if (!t) return;
-      const [l, n] = t.dataset.sel.split('|'); if (n) state.sel[l] = n; else delete state.sel[l]; render();
+      const [l, n] = t.dataset.sel.split('|'); if (l === 'Tt' || l === 'Tr') setT(l, n); else if (n) state.sel[l] = n; else delete state.sel[l]; render();
     };
     for (const el of [res, sp]) {
       el.addEventListener('click', go);
@@ -649,7 +688,8 @@ function stackPanel(rec, R, coop) {
       const relayLine = T.relay ? `<div class="meta">${tip('Relay', 'A relay forwards the traffic between the players when they cannot connect directly, for example because one player hosts the game.')}: ${esc(T.relay.name)}${coop ? ` · ${T.relay.cost === undefined ? 'cost n.d.' : k(T.relay.cost) + ' USD'}` : ''}</div>` : '';
       if (coop && !T.relay) return '<span class="meta">Relay not recorded</span>';
       if (!tr) return (relayLine || `<span class="meta">${tip('chosen inside N', 'The transport is part of the networking solution, so it is chosen there and not as a separate service.')}</span>`);
-      const lab = tr === T.tDefault ? (/only/.test(tr.note || '') ? `only transport of ${esc(S.n.s.name)}` : `default of ${esc(S.n.s.name)}`) : `your choice · ${tr.rtt === null || tr.rtt === undefined ? 'delay not measured' : (tr.rtt > 0 ? '+' : '−') + Math.abs(tr.rtt) + ' ms'}`;
+      const byRelay = T.relay && S.n && (relayRow(S.n, T.relay.name) || {}).via === tr.opt;
+      const lab = tr.plugin ? `transport of ${esc(tr.relay)}` : byRelay && tr !== T.tDefault ? `used by ${esc(T.relay.name)}` : tr === T.tDefault ? (/only/.test(tr.note || '') ? `only transport of ${esc(S.n.s.name)}` : `default of ${esc(S.n.s.name)}`) : `your choice · ${tr.rtt === null || tr.rtt === undefined ? 'delay not measured' : (tr.rtt > 0 ? '+' : '−') + Math.abs(tr.rtt) + ' ms'}`;
       return `<b>${esc(tr.opt)}</b><div class="meta">${tip(lab, 'The transport is part of the networking solution. Pick another one in the Transport and Relay section; the panel shows the added round-trip time against the default.')}</div>` + relayLine;
     }
     if (id === 'H' && coop) return '<span class="meta">not needed (a player hosts)</span>';

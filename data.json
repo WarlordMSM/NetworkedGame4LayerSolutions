@@ -3314,7 +3314,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "default"
+   "note": "default",
+   "via": ""
   },
   {
    "n": "Unity Netcode for GameObjects",
@@ -3322,7 +3323,8 @@
    "kind": "relay",
    "rtt": 42,
    "support": "official add-on or sample",
-   "note": ""
+   "note": "",
+   "via": "Unity Transport"
   },
   {
    "n": "Unity Netcode for GameObjects",
@@ -3330,7 +3332,8 @@
    "kind": "relay",
    "rtt": 47,
    "support": "third-party tool",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: Photon Realtime transport (community)"
   },
   {
    "n": "Unity Netcode for GameObjects",
@@ -3338,7 +3341,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "third-party tool, own code",
-   "note": "not measured"
+   "note": "not measured",
+   "via": "own plug-in: Steam Networking Sockets transport (community)"
   },
   {
    "n": "Mirror",
@@ -3346,7 +3350,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "default"
+   "note": "default",
+   "via": ""
   },
   {
    "n": "Mirror",
@@ -3354,7 +3359,8 @@
    "kind": "transport",
    "rtt": 2,
    "support": "built in",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Mirror",
@@ -3362,7 +3368,8 @@
    "kind": "transport",
    "rtt": 3,
    "support": "built in",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Mirror",
@@ -3370,7 +3377,8 @@
    "kind": "transport",
    "rtt": 11,
    "support": "built in",
-   "note": "default of a WebGL build"
+   "note": "default of a WebGL build",
+   "via": ""
   },
   {
    "n": "Mirror",
@@ -3378,7 +3386,8 @@
    "kind": "transport",
    "rtt": -5,
    "support": "third-party tool",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Mirror",
@@ -3386,7 +3395,8 @@
    "kind": "relay",
    "rtt": 30,
    "support": "built in",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: EdgegapKcpTransport"
   },
   {
    "n": "Mirror",
@@ -3394,7 +3404,8 @@
    "kind": "relay",
    "rtt": -11,
    "support": "third-party tool, own code",
-   "note": "direct or relay not reported"
+   "note": "direct or relay not reported",
+   "via": "own plug-in: EpicOnlineTransport"
   },
   {
    "n": "Mirror",
@@ -3402,7 +3413,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "third-party tool, own code",
-   "note": "hand test on two PCs"
+   "note": "hand test on two PCs",
+   "via": "own plug-in: FizzySteamworks"
   },
   {
    "n": "Fish-Networking",
@@ -3410,7 +3422,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "default"
+   "note": "default",
+   "via": ""
   },
   {
    "n": "Fish-Networking",
@@ -3418,7 +3431,8 @@
    "kind": "transport",
    "rtt": 37,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Fish-Networking",
@@ -3426,7 +3440,8 @@
    "kind": "relay",
    "rtt": 48,
    "support": "official add-on or sample",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: EdgegapKcpTransport"
   },
   {
    "n": "Fish-Networking",
@@ -3434,7 +3449,8 @@
    "kind": "relay",
    "rtt": 105,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": "Unity Transport"
   },
   {
    "n": "Fish-Networking",
@@ -3442,7 +3458,8 @@
    "kind": "relay",
    "rtt": 118,
    "support": "third-party tool, own code",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: FishyRealtime"
   },
   {
    "n": "Fish-Networking",
@@ -3450,7 +3467,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "official add-on, own code",
-   "note": "hand test on two PCs"
+   "note": "hand test on two PCs",
+   "via": "own plug-in: FishySteamworks"
   },
   {
    "n": "Fish-Networking",
@@ -3458,7 +3476,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "not possible",
-   "note": "the add-on fails in the Linux build"
+   "note": "the add-on fails in the Linux build",
+   "via": "own plug-in: FishyEOS"
   },
   {
    "n": "PurrNet",
@@ -3466,7 +3485,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "default"
+   "note": "default",
+   "via": ""
   },
   {
    "n": "PurrNet",
@@ -3474,7 +3494,8 @@
    "kind": "transport",
    "rtt": 7,
    "support": "official add-on or sample",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "PurrNet",
@@ -3482,7 +3503,8 @@
    "kind": "transport",
    "rtt": 2,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "PurrNet",
@@ -3490,7 +3512,8 @@
    "kind": "relay",
    "rtt": 16,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: PurrNet EOS Transport"
   },
   {
    "n": "PurrNet",
@@ -3498,7 +3521,8 @@
    "kind": "relay",
    "rtt": 56,
    "support": "official add-on or sample",
-   "note": ""
+   "note": "",
+   "via": "Unity Transport"
   },
   {
    "n": "Netick",
@@ -3506,7 +3530,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "default"
+   "note": "default",
+   "via": ""
   },
   {
    "n": "Netick",
@@ -3514,7 +3539,8 @@
    "kind": "transport",
    "rtt": 29,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Netick",
@@ -3522,7 +3548,8 @@
    "kind": "transport",
    "rtt": 28,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Netick",
@@ -3530,7 +3557,8 @@
    "kind": "relay",
    "rtt": 6,
    "support": "official add-on, own code",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: NetickEOSTransport"
   },
   {
    "n": "Netick",
@@ -3538,7 +3566,8 @@
    "kind": "relay",
    "rtt": 89,
    "support": "works (kind not stated)",
-   "note": ""
+   "note": "",
+   "via": "Unity Transport"
   },
   {
    "n": "Netick",
@@ -3546,7 +3575,8 @@
    "kind": "relay",
    "rtt": 100,
    "support": "third-party tool, own code",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: NetickRealtimeTransport"
   },
   {
    "n": "Netick",
@@ -3554,7 +3584,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "third-party tool, own code",
-   "note": "not measured"
+   "note": "not measured",
+   "via": "own plug-in: Netick2-Steamworks-Transport"
   },
   {
    "n": "Photon Fusion",
@@ -3562,7 +3593,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "only option"
+   "note": "only option",
+   "via": ""
   },
   {
    "n": "Photon Fusion",
@@ -3570,7 +3602,8 @@
    "kind": "relay",
    "rtt": 99,
    "support": "built in",
-   "note": "no other relay possible"
+   "note": "no other relay possible",
+   "via": "own transport"
   },
   {
    "n": "Coherence",
@@ -3578,7 +3611,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "only option"
+   "note": "only option",
+   "via": ""
   },
   {
    "n": "Coherence",
@@ -3586,7 +3620,8 @@
    "kind": "relay",
    "rtt": 22,
    "support": "official add-on or sample",
-   "note": ""
+   "note": "",
+   "via": "own plug-in: EOSTransport (coherence sample)"
   },
   {
    "n": "Coherence",
@@ -3594,7 +3629,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "official add-on or sample",
-   "note": "not run"
+   "note": "not run",
+   "via": "own plug-in: Steam relay integration (coherence)"
   },
   {
    "n": "Coherence",
@@ -3602,7 +3638,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "not possible",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Nakama",
@@ -3610,7 +3647,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "default"
+   "note": "default",
+   "via": ""
   },
   {
    "n": "Nakama",
@@ -3618,7 +3656,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "built in",
-   "note": "added delay not measured"
+   "note": "added delay not measured",
+   "via": "WebSocket (with or without TLS)"
   },
   {
    "n": "Nakama",
@@ -3626,7 +3665,8 @@
    "kind": "transport",
    "rtt": null,
    "support": "third-party tool",
-   "note": ""
+   "note": "",
+   "via": ""
   },
   {
    "n": "Normcore",
@@ -3634,7 +3674,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "only option"
+   "note": "only option",
+   "via": ""
   },
   {
    "n": "Normcore",
@@ -3642,7 +3683,8 @@
    "kind": "relay",
    "rtt": null,
    "support": "built in",
-   "note": "no other relay or P2P option"
+   "note": "no other relay or P2P option",
+   "via": "own transport"
   },
   {
    "n": "Reactor",
@@ -3650,7 +3692,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "own transports only"
+   "note": "own transports only",
+   "via": ""
   },
   {
    "n": "Colyseus",
@@ -3658,7 +3701,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "own transport only"
+   "note": "own transport only",
+   "via": ""
   },
   {
    "n": "SpacetimeDB",
@@ -3666,7 +3710,8 @@
    "kind": "transport",
    "rtt": 0,
    "support": "built in",
-   "note": "own transport only"
+   "note": "own transport only",
+   "via": ""
   }
  ],
  "revenue": {

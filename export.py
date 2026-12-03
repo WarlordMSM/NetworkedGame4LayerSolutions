@@ -131,7 +131,7 @@ def main(sol_path, out_dir, cost_path=None):
     tro = []
     for r in rows(load_workbook(sol_path, data_only=True)['Transport options']):
         if not r.get('Networking solution') or not r.get('Option'): continue
-        tro.append({'n': r['Networking solution'], 'opt': r['Option'], 'kind': r.get('Kind'), 'rtt': r.get('Added RTT (ms)'), 'support': r.get('Support'), 'note': r.get('Note') or ''})
+        tro.append({'n': r['Networking solution'], 'opt': r['Option'], 'kind': r.get('Kind'), 'rtt': r.get('Added RTT (ms)'), 'support': r.get('Support'), 'note': r.get('Note') or '', 'via': r.get('Runs on transport') or ''})
     base['transports'] = tro
     base['solutions'], base['projectTypes'] = sols, types
     if cost_path:
