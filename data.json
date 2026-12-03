@@ -908,7 +908,7 @@
      "default": {
       "1k": 0.0,
       "10k": 0.0078,
-      "100k": 0.01412
+      "100k": 0.01392
      },
      "indie-coop": {
       "1k": 0.0,
@@ -923,7 +923,7 @@
      "mobile-f2p": {
       "1k": 0.0,
       "10k": 0.0,
-      "100k": 0.00309
+      "100k": 0.00227
      },
      "mmo-world": {
       "1k": 0.0,
@@ -3718,23 +3718,23 @@
   "perMau": {
    "indie-coop": [
     0.45,
-    1.24
+    0.57
    ],
    "comp-shooter": [
     0.29,
-    0.79
+    0.39
    ],
    "mobile-f2p": [
-    0.1029,
+    0.0756,
     0.4415
    ],
    "mmo-world": [
     1.04,
-    1.55
+    1.79
    ],
    "default": [
-    0.4707,
-    1.0054
+    0.4639,
+    0.7979
    ]
   },
   "source": "PC types: Steam games per type (Gamalytic, SteamCharts); mobile: GameAnalytics, in-app purchases + ads"
