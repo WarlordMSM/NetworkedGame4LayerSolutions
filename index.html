@@ -674,7 +674,7 @@ function render() {
     if (r.forcedBy && r.missing) html += `<p class="none">${esc(r.forcedBy)} needs its own part in this layer, but that part was removed by a filter.</p>`;
     else if (!r.pick) html += `<p class="none">No solution in this layer passes the selected filters.</p>`;
     else {
-      // the recommended solution stays on top; a chosen alternative opens in its own place in the list
+      // the recommended solution heads the list inside its own type; a chosen alternative opens in its own place in the list
       const recName = rec[L.id] && rec[L.id].pick ? rec[L.id].pick.s.name : null;
       const top = r.forcedBy ? r.pick : (r.kept.find(x => x.s.name === recName) || r.kept[0]);
       const tieSet = new Set((r.ties || []).map(x => x.s.name));
@@ -690,17 +690,20 @@ function render() {
         ${flagLine(x.c.flags)}
         ${bars(x.s, color)}${traceBox(x.s)}</div>`;
       const mine = r.chosen && r.pick !== top;
-      html += card(top, !r.forcedBy, !mine, mine ? '' : (r.chosen ? '' : undefined));
-      if (!r.chosen) html += tieBox(r, top);
+      // every solution sits under its type; the type of the recommended solution comes first, the recommended card first in it
       const byType = {};
-      r.kept.filter(x => x !== top).forEach(x => (byType[x.s.type] = byType[x.s.type] || []).push(x));
-      if (Object.keys(byType).length) {
-        html += `<div class="meta" style="margin-top:4px">Alternatives by type, best first within each type${pickable ? ' (click one to use it in your stack; the stack panel shows what changes)' : ''}</div>`;
-        for (const t of L.types) {
-          if (!byType[t.id]) continue;
-          html += `<div class="typename" style="color:${color}">${tip(esc(t.name), TIPS.type[t.id])}<span class="n">${byType[t.id].length} ${byType[t.id].length === 1 ? 'solution' : 'solutions'}</span></div>` + byType[t.id].map(x => mine && x === r.pick
+      (r.kept.includes(top) ? r.kept : [top, ...r.kept]).forEach(x => (byType[x.s.type] = byType[x.s.type] || []).push(x));
+      const order = [...L.types].sort((a, b) => (b.id === top.s.type) - (a.id === top.s.type));
+      if (Object.values(byType).flat().length > 1) html += `<div class="meta" style="margin-top:4px">Solutions by type, best first within each type${pickable ? ' (click one to use it in your stack; the stack panel shows what changes)' : ''}</div>`;
+      for (const t of order) {
+        if (!byType[t.id]) continue;
+        const list = [top, ...byType[t.id].filter(x => x !== top)].filter(x => byType[t.id].includes(x));
+        html += `<div class="typename" style="color:${color}">${tip(esc(t.name), TIPS.type[t.id])}<span class="n">${list.length} ${list.length === 1 ? 'solution' : 'solutions'}</span></div>`;
+        for (const x of list) {
+          if (x === top) { html += card(top, !r.forcedBy, !mine, mine ? '' : (r.chosen ? '' : undefined)); if (!r.chosen) html += tieBox(r, top); continue; }
+          html += mine && x === r.pick
             ? card(x, false, true, '')
-            : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${eq(x)} ${fitOf(R, L.id, x, coop)} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`).join('');
+            : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${eq(x)} ${fitOf(R, L.id, x, coop)} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`;
         }
       }
     }
