@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Online services for multiplayer Unity games - decision framework",
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "sample": false,
   "note": ""
  },
@@ -530,7 +530,7 @@
     [
      2,
      "Connect and join times",
-     "0.84 s (N1)",
+     "0.84 s (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -550,7 +550,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "50% (N1, n=3)",
+     "50% (50 ms delay, 1% loss; 3 runs)",
      2.0,
      0,
      0,
@@ -570,7 +570,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "31.77 per player-minute (N1)",
+     "31.77 per player-minute (50 ms delay, 1% loss)",
      0.0,
      0,
      0,
@@ -580,7 +580,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.71 m (N1)",
+     "0.71 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -1002,7 +1002,7 @@
     [
      2,
      "Connect and join times",
-     "0.77 s (N1)",
+     "0.77 s (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -1022,7 +1022,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "40% (N1, n=3)",
+     "40% (50 ms delay, 1% loss; 3 runs)",
      1.0,
      0,
      0,
@@ -1042,7 +1042,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "0.00 per player-minute (N1)",
+     "0.00 per player-minute (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -1052,7 +1052,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.11 m (N1)",
+     "0.11 m (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -1471,7 +1471,7 @@
     [
      2,
      "Connect and join times",
-     "0.97 s (N1)",
+     "0.97 s (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -1491,7 +1491,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "53% (N1, n=2)",
+     "53% (50 ms delay, 1% loss; 2 runs)",
      2.0,
      0,
      0,
@@ -1511,7 +1511,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "1.50 per player-minute (N1)",
+     "1.50 per player-minute (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -1521,7 +1521,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "1.10 m (N1)",
+     "1.10 m (50 ms delay, 1% loss)",
      1.0,
      0,
      0,
@@ -1943,7 +1943,7 @@
     [
      2,
      "Connect and join times",
-     "1.46 s (N1)",
+     "1.46 s (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -1963,7 +1963,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "50% (N1, n=3)",
+     "50% (50 ms delay, 1% loss; 3 runs)",
      2.0,
      0,
      0,
@@ -1983,7 +1983,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "2.00 per player-minute (N1)",
+     "2.00 per player-minute (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -1993,7 +1993,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.60 m (N1)",
+     "0.60 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -2411,7 +2411,7 @@
     [
      2,
      "Connect and join times",
-     "0.93 s (N1)",
+     "0.93 s (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -2431,7 +2431,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "43% (N1, n=3)",
+     "43% (50 ms delay, 1% loss; 3 runs)",
      1.0,
      0,
      0,
@@ -2451,7 +2451,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "4.13 per player-minute (N1)",
+     "4.13 per player-minute (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -2461,7 +2461,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "1.03 m (N1)",
+     "1.03 m (50 ms delay, 1% loss)",
      1.0,
      0,
      0,
@@ -2887,7 +2887,7 @@
     [
      2,
      "Connect and join times",
-     "3.66 s (N1)",
+     "3.66 s (50 ms delay, 1% loss)",
      1.0,
      0,
      0,
@@ -2907,7 +2907,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "100% (N1, n=3)",
+     "100% (50 ms delay, 1% loss; 3 runs)",
      3.0,
      0,
      0,
@@ -2927,7 +2927,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "0.00 per player-minute (N1)",
+     "0.00 per player-minute (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -2937,7 +2937,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.88 m (N1)",
+     "0.88 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -3419,7 +3419,7 @@
     [
      2,
      "Connect and join times",
-     "0.96 s (N1)",
+     "0.96 s (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -3439,7 +3439,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "60% (N1, n=3)",
+     "60% (50 ms delay, 1% loss; 3 runs)",
      2.0,
      0,
      0,
@@ -3459,7 +3459,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "0.00 per player-minute (N1)",
+     "0.00 per player-minute (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -3469,7 +3469,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.58 m (N1)",
+     "0.58 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -4310,7 +4310,7 @@
     [
      2,
      "Connect and join times",
-     "3.05 s (N1)",
+     "3.05 s (50 ms delay, 1% loss)",
      1.0,
      0,
      0,
@@ -4330,7 +4330,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "100% (N1, n=3)",
+     "100% (50 ms delay, 1% loss; 3 runs)",
      3.0,
      0,
      0,
@@ -4350,7 +4350,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "29.28 per player-minute (N1)",
+     "29.28 per player-minute (50 ms delay, 1% loss)",
      0.0,
      0,
      0,
@@ -4360,7 +4360,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "1.00 m (N1)",
+     "1.00 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -5045,7 +5045,7 @@
     [
      2,
      "Connect and join times",
-     "0.93 s (N1)",
+     "0.93 s (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -5065,7 +5065,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "50% (N1, n=3)",
+     "50% (50 ms delay, 1% loss; 3 runs)",
      2.0,
      0,
      0,
@@ -5085,7 +5085,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "1.75 per player-minute (N1)",
+     "1.75 per player-minute (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -5095,7 +5095,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.22 m (N1)",
+     "0.22 m (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -5781,7 +5781,7 @@
     [
      2,
      "Connect and join times",
-     "1.07 s (N1)",
+     "1.07 s (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -5801,7 +5801,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "33% (N1, n=3)",
+     "33% (50 ms delay, 1% loss; 3 runs)",
      1.0,
      0,
      0,
@@ -5821,7 +5821,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "46.15 per player-minute (N1)",
+     "46.15 per player-minute (50 ms delay, 1% loss)",
      0.0,
      0,
      0,
@@ -5831,7 +5831,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.85 m (N1)",
+     "0.85 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -6929,7 +6929,7 @@
     [
      2,
      "Connect and join times",
-     "1.12 s (N1)",
+     "1.12 s (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -6949,7 +6949,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "0% (N1, n=3)",
+     "0% (50 ms delay, 1% loss; 3 runs)",
      0.0,
      0,
      0,
@@ -6969,7 +6969,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "0.75 per player-minute (N1)",
+     "0.75 per player-minute (50 ms delay, 1% loss)",
      3.0,
      0,
      0,
@@ -6979,7 +6979,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "2.75 m (N1)",
+     "2.75 m (50 ms delay, 1% loss)",
      0.0,
      0,
      0,
@@ -7756,7 +7756,7 @@
     [
      2,
      "Connect and join times",
-     "1.26 s (N1)",
+     "1.26 s (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
@@ -7776,7 +7776,7 @@
     [
      2,
      "Lag compensation: hit agreement",
-     "50% (N1, n=3)",
+     "50% (50 ms delay, 1% loss; 3 runs)",
      2.0,
      0,
      0,
@@ -7796,7 +7796,7 @@
     [
      2,
      "Latency: prediction and smoothing (corrections)",
-     "22.01 per player-minute (N1)",
+     "22.01 per player-minute (50 ms delay, 1% loss)",
      0.0,
      0,
      0,
@@ -7806,7 +7806,7 @@
     [
      2,
      "Latency: prediction and smoothing (position error)",
-     "0.79 m (N1)",
+     "0.79 m (50 ms delay, 1% loss)",
      2.0,
      0,
      0,
