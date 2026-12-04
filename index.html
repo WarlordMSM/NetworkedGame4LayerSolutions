@@ -256,7 +256,7 @@ const TIPS = {
     'T-a': 'The low-level layer that moves the packets, for example KCP over UDP, or WebSockets for browser games.',
     'T-b': 'Connects players directly (peer-to-peer, P2P) or forwards their traffic through a relay server when a direct connection is not possible.',
     'H-a': 'Runs any game server build you upload, in containers or virtual machines.',
-    'H-c': 'The cloud of a networking vendor. It runs only that vendor\'s own server, not other networking solutions.',
+    'H-c': 'Vendor-only hosting: the cloud of a networking vendor. It runs only that vendor\'s own server, not other networking solutions.',
     'B-a': 'A backend run by the vendor as a service; the game only calls its API.',
     'B-b': 'Backend software you can run on your own servers, often also sold as a hosted plan.',
     'B-c': 'Services of a store or platform, such as Steam or Epic, for the players of that platform.' },
@@ -477,7 +477,7 @@ function setT(key, val) {
     else delete state.sel.Tr;
   }
 }
-// a pick that only works with one solution in another layer (a product cloud hosts only its own networking solution,
+// a pick that only works with one solution in another layer (a vendor-only hosting service hosts only its own networking solution,
 // Normcore brings its own servers) switches that layer too, so the stack stays one that works; state.note says what changed
 const solOf = (l, name) => D.solutions.find(s => s.layer === l && s.name === name);
 function setLayer(l, v) {
@@ -522,7 +522,7 @@ function coopRelay(n) {
   return { name: o.opt, cost: key ? D.relayCost[key][state.scale] : undefined };
 }
 
-// hosting and the other picks (Section 6.2): a product cloud hosts only its own netcode; backend-host pairs from the compatibility table
+// hosting and the other picks (Section 6.2): a vendor-only hosting service hosts only its own netcode; backend-host pairs from the compatibility table
 function hostStatus(n, h, b) {
   if (!h) return { st: 'ok' };
   if (n && h.s.type === 'H-c' && h.s.name !== n.s.name) return { st: 'no', why: `${h.s.name} hosts only its own server, not ${n.s.name}` };
@@ -769,7 +769,7 @@ function stackPanel(rec, R, coop) {
       if (!S.h || !S.n) return '';
       if (Rx.H.forcedBy) return chip('info', 'own servers', `${S.n.s.name} runs only on its vendor's servers, so the hosting comes with it.`);
       if (S.h.s.type === 'H-c' && S.h.s.name !== S.n.s.name) return chip('no', 'does not fit', `${S.h.s.name} hosts only its own server, not ${S.n.s.name}`);
-      return chip('ok', 'runs on this host', `The server of ${S.n.s.name} can run on ${S.h.s.name}. General hosting services run any server build; product clouds run only their own server.`);
+      return chip('ok', 'runs on this host', `The server of ${S.n.s.name} can run on ${S.h.s.name}. General hosting services run any server build; vendor-only hosting services run only their own server.`);
     }
     if (!S.h || !S.b) return '';
     if (Rx.H.forcedBy) return chip('nd', 'not checked', 'Backend with the vendor servers of the networking solution: not checked');
