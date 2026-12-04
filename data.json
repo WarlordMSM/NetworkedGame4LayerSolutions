@@ -495,7 +495,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -675,7 +675,7 @@
      1,
      1,
      2,
-     "Encryption=1, Auth=0, AntiCheat=0 | NGO encryption is opt-in (off by default; C4 test found it unencrypted)"
+     "encryption 1, sign-in 0, anti-cheat 0; NGO encryption is opt-in (off by default; the traffic encryption test found it unencrypted)"
     ],
     [
      6,
@@ -967,7 +967,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -1147,7 +1147,7 @@
      1,
      1,
      2,
-     "Encryption=1, Auth=1, AntiCheat=1"
+     "encryption 1, sign-in 1, anti-cheat 1"
     ],
     [
      6,
@@ -1436,7 +1436,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -1616,7 +1616,7 @@
      1,
      1,
      2,
-     "Encryption=0, Auth=1, AntiCheat=0"
+     "encryption 0, sign-in 1, anti-cheat 0"
     ],
     [
      6,
@@ -1908,7 +1908,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -2088,7 +2088,7 @@
      1,
      1,
      2,
-     "Encryption=0, Auth=0, AntiCheat=0"
+     "encryption 0, sign-in 0, anti-cheat 0"
     ],
     [
      6,
@@ -2376,7 +2376,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -2556,7 +2556,7 @@
      1,
      1,
      2,
-     "Encryption=0, Auth=0, AntiCheat=0"
+     "encryption 0, sign-in 0, anti-cheat 0"
     ],
     [
      6,
@@ -2852,7 +2852,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -3072,7 +3072,7 @@
      1,
      1,
      2,
-     "Encryption=1, Auth=1, AntiCheat=0"
+     "encryption 1, sign-in 1, anti-cheat 0"
     ],
     [
      5,
@@ -3384,7 +3384,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -3604,7 +3604,7 @@
      1,
      1,
      2,
-     "Encryption=1, Auth=1, AntiCheat=0"
+     "encryption 1, sign-in 1, anti-cheat 0"
     ],
     [
      5,
@@ -4275,7 +4275,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -4485,7 +4485,7 @@
      1,
      1,
      2,
-     "Encryption=1, Auth=0, AntiCheat=0"
+     "encryption 1, sign-in 0, anti-cheat 0"
     ],
     [
      5,
@@ -5010,7 +5010,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -5210,7 +5210,7 @@
      1,
      1,
      2,
-     "Encryption=0, Auth=0, AntiCheat=0"
+     "encryption 0, sign-in 0, anti-cheat 0"
     ],
     [
      5,
@@ -5746,7 +5746,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -5966,7 +5966,7 @@
      1,
      1,
      2,
-     "Encryption=1, Auth=1, AntiCheat=0"
+     "encryption 1, sign-in 1, anti-cheat 0"
     ],
     [
      5,
@@ -6894,7 +6894,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -7094,7 +7094,7 @@
      1,
      1,
      2,
-     "Encryption=0, Auth=1, AntiCheat=0"
+     "encryption 0, sign-in 1, anti-cheat 0"
     ],
     [
      5,
@@ -7721,7 +7721,7 @@
      1,
      1,
      1,
-     "prediction from search; lag compensation from feature check M2; interest management from test MT21"
+     "prediction from search; lag compensation from the lag compensation feature check; interest management from the interest management test"
     ],
     [
      1,
@@ -7941,7 +7941,7 @@
      1,
      1,
      2,
-     "Encryption=0, Auth=1, AntiCheat=0"
+     "encryption 0, sign-in 1, anti-cheat 0"
     ],
     [
      5,
