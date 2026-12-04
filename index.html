@@ -103,6 +103,12 @@
   .row:first-of-type { border-top: 0; }
   .typename { font-size: 15px; font-weight: 700; margin: 18px 0 4px; padding: 5px 10px; border-left: 4px solid currentColor; border-radius: 4px; background: color-mix(in srgb, currentColor 9%, transparent); }
   .typename .n { font-weight: 400; font-size: 12px; opacity: .8; margin-left: 6px; }
+  .tgroup { display: grid; grid-template-columns: 36px 1fr; gap: 10px; margin: 14px 0 0; }
+  .tlabel { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 13px; font-weight: 700; padding: 8px 0; border-radius: 6px;
+            border-right: 4px solid currentColor; background: color-mix(in srgb, currentColor 10%, transparent); white-space: nowrap; line-height: 1.2; }
+  .tlabel .n { font-weight: 400; font-size: 11px; opacity: .8; margin-top: 6px; }
+  .tbody { min-width: 0; }
+  .tbody > .pick:last-child { margin-bottom: 0; }
   details.trace .tsum { font-size: 12px; color: var(--muted); margin: 6px 0; }
   details.trace .twrap { overflow-x: auto; }
   table.ttab { border-collapse: collapse; width: 100%; font-size: 12px; }
@@ -681,7 +687,7 @@ function render() {
       const eq = x => tieSet.size > 1 && tieSet.has(x.s.name) ? `<span class="eq" data-tip="Less than ${TIE} below the best score of the layer. A difference this small does not matter, so the stack takes the one that works best with the other picks, then the cheaper one.">equal pick</span>` : '';
       const pickable = !r.forcedBy;
       const card = (x, isRec, isMine, sel) => `<div class="pick${isRec ? ' rec' : ''}${isMine ? ' mine' : ''}${sel !== undefined ? ' pickable' : ''}"${sel !== undefined ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(sel)}" data-tip="${isMine ? 'Click to go back to the recommended solution' : 'Click to use it in your stack again'}"` : ''}>
-        <div class="badges">${isRec ? BADGE_REC : ''}${isMine ? BADGE_MINE : isRec ? '<span class="badge b-out">not in your stack · click to use it</span>' : ''}${r.forcedBy ? `<span class="badge b-out" data-tip="${esc(r.forcedBy)} runs only on its vendor's servers, so this part comes with it.">included with ${esc(r.forcedBy)}</span>` : ''}<span class="meta">${tip(esc(typeName(L, x.s.type)), TIPS.type[x.s.type])}</span></div>
+        <div class="badges">${isRec ? BADGE_REC : ''}${isMine ? BADGE_MINE : isRec ? '<span class="badge b-out">not in your stack · click to use it</span>' : ''}${r.forcedBy ? `<span class="badge b-out" data-tip="${esc(r.forcedBy)} runs only on its vendor's servers, so this part comes with it.">included with ${esc(r.forcedBy)}</span>` : ''}</div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="name">${esc(x.s.name)}${eq(x)}</span><span class="score" data-tip="Total score: the weighted average of the dimension scores, from 0 (poor) to 3 (best), with the weights of the project type.">${x.t.toFixed(2)} / 3</span></div>
         <div class="fits">${fitOf(R, L.id, x, coop)}</div>
         <div>${esc(x.s.why || '')}</div>
@@ -698,13 +704,14 @@ function render() {
       for (const t of order) {
         if (!byType[t.id]) continue;
         const list = [top, ...byType[t.id].filter(x => x !== top)].filter(x => byType[t.id].includes(x));
-        html += `<div class="typename" style="color:${color}">${tip(esc(t.name), TIPS.type[t.id])}<span class="n">${list.length} ${list.length === 1 ? 'solution' : 'solutions'}</span></div>`;
+        html += `<div class="tgroup"><div class="tlabel" style="color:${color}">${tip(list.length === 1 ? twoLines(t.name) : esc(t.name), TIPS.type[t.id])}<span class="n"> · ${list.length}</span></div><div class="tbody">`;
         for (const x of list) {
           if (x === top) { html += card(top, !r.forcedBy, !mine, mine ? '' : (r.chosen ? '' : undefined)); if (!r.chosen) html += tieBox(r, top); continue; }
           html += mine && x === r.pick
             ? card(x, false, true, '')
             : `<div class="row${pickable ? ' pickable' : ''}"${pickable ? ` tabindex="0" role="button" data-sel="${L.id}|${esc(x.s.name)}"` : ''}><span>${esc(x.s.name)}${eq(x)} ${fitOf(R, L.id, x, coop)} <span class="meta">– ${esc(x.s.why || '')}</span>${noteLines(x.s, notes, true)}${flagLine(x.c.flags)}</span><span class="score">${x.t.toFixed(2)}</span></div>`;
         }
+        html += '</div></div>';
       }
     }
     if (r.removed.length)
@@ -883,6 +890,12 @@ function coverage(s) {
 const BADGE_REC = '<span class="badge b-rec" data-tip="The pick of the framework with the weights of the project type and your filters.">★ Recommended</span>';
 const BADGE_MINE = '<span class="badge b-mine" data-tip="What you have selected. Click an alternative in the lists to try it; the stack panel compares it with the recommended stack.">✓ In your stack</span>';
 const BEST_TIP = 'The top score of its layer in this dimension, at least 2.5 and shared by at most two solutions.';
+// a group with one solution is short, so its vertical label is split into two lines
+function twoLines(s) {
+  const sp = [...s.matchAll(/ /g)].map(m => m.index); if (!sp.length) return esc(s);
+  const i = sp.reduce((a, b) => Math.abs(b - s.length / 2) < Math.abs(a - s.length / 2) ? b : a);
+  return esc(s.slice(0, i)) + '<br>' + esc(s.slice(i + 1));
+}
 function typeName(L, id) { const t = L.types.find(t => t.id === id); return t ? t.name : id; }
 function costLine(s) { const c = costOf(s); return c === undefined ? '' : ` · ${tip(`est. ${(1000 * c).toFixed(2)} USD per 1,000 MAU and month`, 'Estimated list-price cost for the usage profile of the project type at the chosen scale. The team\'s own work is not included.')}`; }
 function flagLine(f) { return f && f.length ? `<div class="warn">${tip('Filter value not documented', 'No information was found for this filter, so the solution is kept but marked. Check it yourself.')}, kept: ${esc(f.map(x => x.replace(' not documented', '')).join(', '))}</div>` : ''; }
