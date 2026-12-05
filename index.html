@@ -812,6 +812,7 @@ function stackPanel(rec, R, coop) {
   const scaleTxt = { '1k': '1,000', '10k': '10,000', '100k': '100,000' }[state.scale];
   if (lo) html += `<p class="hint" style="margin:8px 0 0">At ${scaleTxt} MAU. Revenue per 1,000 MAU a month: ${k(lo)} USD (typical game), ${k(hi)} USD (successful game).</p>`;
   html += costAdvice(R, coop, lo);
+  html += `<p class="hint" style="margin:4px 0 0"><a href="how-it-works.html#usage" target="_blank" rel="noopener" style="color:inherit">Usage assumed for the costs (playtime, sessions, players online)</a></p>`;
   html += `<div class="legend">${BADGE_REC} ${BADGE_MINE}<br>${chip('ok', 'works')} ${chip('own code', 'own code')} ${chip('no', 'does not fit')} ${chip('not documented', 'not documented')} ${chip('info', 'own servers')}</div>`;
   return html;
 }
@@ -897,7 +898,7 @@ function twoLines(s) {
   return esc(s.slice(0, i)) + '<br>' + esc(s.slice(i + 1));
 }
 function typeName(L, id) { const t = L.types.find(t => t.id === id); return t ? t.name : id; }
-function costLine(s) { const c = costOf(s); return c === undefined ? '' : ` · ${tip(`est. ${(1000 * c).toFixed(2)} USD per 1,000 MAU and month`, 'Estimated list-price cost for the usage profile of the project type at the chosen scale. The team\'s own work is not included.')}`; }
+function costLine(s) { const c = costOf(s); return c === undefined ? '' : ` · ${tip(`est. ${(1000 * c).toFixed(2)} USD per 1,000 MAU and month`, 'Estimated list-price cost for the usage profile of the project type at the chosen scale (listed on the How it works page). The team\'s own work is not included.')}`; }
 function flagLine(f) { return f && f.length ? `<div class="warn">${tip('Filter value not documented', 'No information was found for this filter, so the solution is kept but marked. Check it yourself.')}, kept: ${esc(f.map(x => x.replace(' not documented', '')).join(', '))}</div>` : ''; }
 function bars(s, color) {
   return `<details><summary>Scores per dimension</summary><div class="bars">${D.dimensions.filter(d => s.scores[d.id] !== undefined).map(d =>

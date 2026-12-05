@@ -54,7 +54,7 @@
   <h2>How a recommendation is built</h2>
   <ol>
     <li><b>Project type sets the weights.</b> The user chooses one of five project types. Each type has its own weights for the nine evaluation dimensions (table below). The weights come from pairwise comparisons (Analytic Hierarchy Process).</li>
-    <li><b>Scale sets the costs.</b> The user chooses the number of monthly active users (MAU). The costs of each solution are calculated for that scale from its public price list and a usage profile, and shown in USD per 1,000 MAU and month.</li>
+    <li><b>Scale sets the costs.</b> The user chooses the number of monthly active users (MAU). The costs of each solution are calculated for that scale from its public price list and a usage profile, and shown in USD per 1,000 MAU and month. The usage assumed for each project type is listed under <a href="#usage">Usage behind the costs</a>.</li>
     <li><b>Filters remove what does not fit (optional).</b> Thirteen filter questions (F1–F13), for example network architecture, target platforms, hosting preference, needed backend features, EU data location, budget or risk tolerance. A solution that clearly does not meet a filter is removed. If the needed fact is not documented, the solution is kept and marked, so the team can check it.</li>
     <li><b>Scores.</b> Every solution has a score from 0 to 3 in each of the nine dimensions. A dimension score is the average of its criteria (measured values, documented features and judged criteria, each converted to 0–3). The total score is the weighted average of the dimension scores. Each solution shows how many criteria its score rests on. Under <b>Where the score comes from</b>, each solution lists every criterion with its value, its 0–3 score, its basis (a test in the Unity project, a vendor document or the author's judgment, kept apart), its source and the date it was checked. Almost all networking solutions are free, so when the paid ones cost less than 10% of an average backend, the cost weight of the networking layer is lowered in that proportion.</li>
     <li><b>Pick per layer.</b> The solution with the highest total score in each layer is recommended; the others are listed by score. Solutions less than 0.05 below the best count as <b>equal picks</b>: among them the stack takes the one that works best with the other picks, then the cheaper one, then the higher score, and the tool shows what each equal pick would change. The user can click an alternative to use it in the stack instead.</li>
@@ -62,6 +62,29 @@
     <li><b>Costs against revenue.</b> The costs of the layers are added up for the stack and compared with two revenue cases per MAU and month: a typical game (the median, neither a hit nor a failure) and a successful game. For the PC types they come from Steam games of that type (estimated sales from Gamalytic, players from SteamCharts): the median game is the typical game and the upper-quartile game, which earns more per player, the successful one: co-op USD 0.45 and 0.57 (10 games), competitive shooter 0.29 and 0.39 (11 games), MMO 1.04 and 1.79 (10 games). Sales do not grow with playtime, so both cases use the same playtime; a hit mainly has more players, which the scale setting covers. For mobile, where ads grow with playtime, they come from the median and upper-quartile in-app purchase and ad revenue and share of daily players (GameAnalytics): USD 0.08 and 0.44. If the stack takes more than half of the revenue of a typical game, the tool warns and names a cheaper alternative that scores almost as well.</li>
     <li><b>Strengths and limits.</b> Each solution shows the dimensions where it is the best of its layer and its known limits, for example "only for games sold on Steam" or "scored from vendor documents only".</li>
   </ol>
+</section>
+
+<section id="usage">
+  <h2>Usage behind the costs</h2>
+  <p>The costs of each solution are calculated from its public price list and a usage profile of the project type. The profile does not use the length of a session directly. It uses how many of the monthly players play on a given day and how long they play in total that day. The daily playtime sets the traffic, the server time and the number of players online, and the number of sessions sets only the backend calls (log-ins, saves and similar calls once per session). The average session below is the daily playtime divided by the sessions per day and is shown only for orientation.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Value</th><th class="num">Indie co-op</th><th class="num">Competitive shooter</th><th class="num">Mobile free-to-play</th><th class="num">Persistent world (MMO)</th></tr>
+    <tr><td>Network setup</td><td class="num">player host and relay</td><td class="num">dedicated servers</td><td class="num">dedicated servers</td><td class="num">dedicated servers</td></tr>
+    <tr><td>Players per match, room or server</td><td class="num">4</td><td class="num">10</td><td class="num">4</td><td class="num">100</td></tr>
+    <tr><td>Daily players per MAU (DAU/MAU)</td><td class="num">6.43% (4.32%)</td><td class="num">6.43% (4.32%)</td><td class="num">7.98% (5.86%)</td><td class="num">6.43% (4.32%)</td></tr>
+    <tr><td>Daily playtime per daily player (min)</td><td class="num">69.9 (37.7)</td><td class="num">69.9 (37.7)</td><td class="num">27.1 (13.0)</td><td class="num">186</td></tr>
+    <tr><td>Sessions per day</td><td class="num">1.66</td><td class="num">1.66</td><td class="num">2.35</td><td class="num">1.66</td></tr>
+    <tr><td><i>Average session (min), derived</i></td><td class="num"><i>42 (23)</i></td><td class="num"><i>42 (23)</i></td><td class="num"><i>11.5 (5.5)</i></td><td class="num"><i>112</i></td></tr>
+    <tr><td>Playing hours per MAU and month</td><td class="num">2.25 (0.82)</td><td class="num">2.25 (0.82)</td><td class="num">1.08 (0.38)</td><td class="num">5.98 (4.02)</td></tr>
+    <tr><td>MAU per peak of players online (CCU)</td><td class="num">160 (442)</td><td class="num">160 (442)</td><td class="num">333 (944)</td><td class="num">60 (90)</td></tr>
+    <tr><td>Data per player and hour (MB)</td><td class="num">9*</td><td class="num">18</td><td class="num">5*</td><td class="num">3.15</td></tr>
+    <tr><td>Players per vCPU on dedicated servers</td><td class="num">–</td><td class="num">30</td><td class="num">40*</td><td class="num">25*</td></tr>
+    <tr><td>Servers kept ready (share of use)</td><td class="num">–</td><td class="num">20%*</td><td class="num">20%*</td><td class="num">10%*</td></tr>
+    <tr><td>Backend calls per session</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">10*</td></tr>
+  </table>
+  </div>
+  <p class="note">The costs in the tool use the main case: the upper quartile of the GameAnalytics benchmarks of October 2026, because the framework is meant for games that keep their players. The lower case (the median) is in brackets. Sessions per day are medians for PC and mobile (GameAnalytics). The playtime of the persistent world is the median for World of Warcraft players (Tarng et al., 2008), the peak is about twice the mean number of players online (Chambers et al., 2005), the data per hour follows Chen et al. (2006) and the shooter server load follows VALORANT (Reid, 2020). * Author's assumption, no source found. The default project type uses the mean of the four profiles.</p>
 </section>
 
 <section>
