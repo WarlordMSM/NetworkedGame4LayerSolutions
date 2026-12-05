@@ -235,6 +235,8 @@
     <select id="ptype"></select></div>
     <div class="prow"><label class="f" for="scale"><span class="tip" data-tip="Monthly active users (MAU): the number of different players in a month. It changes the costs, because many prices have free allowances, fixed fees or volume steps.">Scale (MAU)</span></label>
     <select id="scale"><option value="1k">1,000 MAU</option><option value="10k" selected>10,000 MAU</option><option value="100k">100,000 MAU</option></select></div>
+    <div class="prow"><label class="f" for="host"><span class="tip" data-tip="Dedicated servers run the game on a hosting service. When a player hosts, one player's machine runs the game and the others connect through a relay or a P2P connection, so no hosting service is needed and the relay cost is counted instead. The default follows the project type: a player hosts the co-op game.">Game servers</span></label>
+    <select id="host"><option value="dedicated">Dedicated servers</option><option value="player">A player hosts (relay or P2P)</option></select></div>
     <details class="box"><summary><span class="tip" data-tip="The weight is how much a dimension counts in the total score of a solution. Change them to your own priorities; they are rescaled to add up to 100%.">Show and change the weights</span></summary><table class="w" id="wtable"></table><p style="margin:6px 0 0"><button id="wreset">Reset to the framework weights</button></p><p class="hint">Weights in %, rescaled to add up to 100.</p></details>
     </div>
     <div id="stackp" aria-label="Recommended stack and your stack"></div>
@@ -304,7 +306,11 @@ const SHORT = { F1: 'Architecture', F2: 'LAN or offline play', F3: 'Hosting', F4
   F7: 'Server authority', F8: 'Netcode features', F9: 'Backend features', F10: 'EU data and DPA', F11: 'Server language', F12: 'Max USD per MAU', F13: 'Proven product' };
 const ltags = f => f.layers.length >= 4 ? '' : `<span class="ltags" data-tip="Layers this filter applies to: ${f.layers.join(', ')}">${f.layers.map(l => `<i style="background:${COLORS[l]}">${l}</i>`).join('')}</span>`;
 const supportTip = s => String(s).split(',').map(x => TIPS.support[x.trim()]).filter(Boolean).join(' ');
-let D, state = { ptype: 'default', scale: '10k', f: {}, wOver: {}, sel: {} };
+let D, state = { ptype: 'default', scale: '10k', host: null, f: {}, wOver: {}, sel: {} };
+// game servers: dedicated servers, or one player hosts and the others connect through a relay or P2P; default by project type (co-op: a player hosts)
+const playerHosted = () => state.host ? state.host === 'player' : state.ptype === 'indie-coop';
+// a networking solution a player can host: client-hosted or peer-to-peer topology, or its own relayed mode (not a vendor room server)
+const canPlayerHost = s => { const t = (s.props || {}).topology || []; return t.includes('Client-hosted') || t.includes('Peer-to-peer') || (D.transports || []).some(x => x.n === s.name && x.kind === 'relay' && /^built in/.test(String(x.support)) && !/vendor room server/i.test(x.opt)); };
 
 fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(data => { D = data; init(); })
   .catch(e => { document.getElementById('results').innerHTML =
@@ -334,7 +340,11 @@ function init() {
   document.getElementById('foot').textContent = 'Data generated ' + D.meta.generated + '. Scores 0–3 per dimension; total = weighted average of the documented dimensions. Picks less than ' + TIE + ' apart count as equal.';
   const sel = document.getElementById('ptype');
   sel.innerHTML = D.projectTypes.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  sel.onchange = () => { state.ptype = sel.value; render(); };
+  const hs = document.getElementById('host');
+  const showHost = () => { hs.value = playerHosted() ? 'player' : 'dedicated'; };
+  sel.onchange = () => { state.ptype = sel.value; state.host = null; showHost(); render(); };
+  hs.onchange = () => { state.host = hs.value; delete state.sel.H; render(); };
+  showHost();
   document.getElementById('wreset').onclick = () => { delete state.wOver[state.ptype]; render(); };
   const sc = document.getElementById('scale');
   sc.onchange = () => { state.scale = sc.value; render(); };
@@ -446,13 +456,14 @@ function total(s) {
   return ws ? sum / ws : 0;
 }
 
-// relay of a co-op game: the first relay of the netcode that is built in or an official add-on (Table 4.4)
-let SEL = {};   // the user's choices while compute() runs (relay choice of the co-op game)
+// relay of a player-hosted game: the first relay of the netcode that is built in or an official add-on (Table 4.4)
+let SEL = {};   // the user's choices while compute() runs (relay choice of a player-hosted game)
 const usable = x => !/not possible/.test(String(x.support));
 function tOpts(n, kind) { return n ? (D.transports || []).filter(o => o.n === n.s.name && o.kind === kind) : []; }
+const relayTable = () => (D.relayCostByType || {})[state.ptype] || D.relayCost || {};
 function relayCostOf(name) {
-  const key = Object.keys(D.relayCost || {}).find(k => k.split(' ')[0].toLowerCase() === name.split(' ')[0].toLowerCase());
-  return key ? D.relayCost[key][state.scale] : undefined;
+  const T = relayTable(), key = Object.keys(T).find(k => k.split(' ')[0].toLowerCase() === name.split(' ')[0].toLowerCase());
+  return key ? T[key][state.scale] : undefined;
 }
 // a relay or P2P option either runs on one transport option of the networking solution (Unity Relay on Unity Transport)
 // or is a transport plug-in of its own that replaces the transport ('own plug-in: name'); data column 'Runs on transport'
@@ -469,7 +480,7 @@ function effTransport(n, relayName, tChosen, tDef) {
 }
 let LAST = null;   // the user's stack of the last render (for the transport and relay clicks)
 function setT(key, val) {
-  const n = LAST && LAST.stack.n, coop = state.ptype === 'indie-coop';
+  const n = LAST && LAST.stack.n, coop = playerHosted();
   if (!val) { delete state.sel[key]; return; }
   if (key === 'Tr') {
     state.sel.Tr = val; const rr = relayRow(n, val);
@@ -524,8 +535,7 @@ function coopRelay(n) {
   if (mine) return { name: mine.opt, cost: relayCostOf(mine.opt), chosen: true };
   const o = (D.transports || []).find(x => x.n === n.s.name && x.kind === 'relay' && /^built in|^official add-on or sample$/.test(String(x.support)));
   if (!o) return null;
-  const key = Object.keys(D.relayCost || {}).find(k => k.split(' ')[0].toLowerCase() === o.opt.split(' ')[0].toLowerCase());
-  return { name: o.opt, cost: key ? D.relayCost[key][state.scale] : undefined };
+  return { name: o.opt, cost: relayCostOf(o.opt) };
 }
 
 // hosting and the other picks (Section 6.2): a vendor-only hosting service hosts only its own netcode; backend-host pairs from the compatibility table
@@ -572,7 +582,9 @@ function compute(sel) {
     const all = D.solutions.filter(s => s.layer === L.id).map(s => ({ s, t: total(s), c: check(s) }));
     R[L.id] = { all, kept: all.filter(x => x.c.ok).sort((a, b) => b.t - a.t), removed: all.filter(x => !x.c.ok), pick: null, forcedBy: null };
   }
-  const coop = state.ptype === 'indie-coop';
+  const coop = playerHosted();
+  // a player-hosted game needs networking that a player can host
+  if (coop && R.N) { const out = R.N.kept.filter(x => !canPlayerHost(x.s)); for (const x of out) x.c = { ok: false, reason: 'Needs a dedicated or vendor server, so a player cannot host it' }; R.N.kept = R.N.kept.filter(x => x.c.ok); R.N.removed = R.N.removed.concat(out); }
   // equal picks: everything less than TIE below the best of the layer; the user's choice fixes a layer
   for (const id of ['N', 'H', 'B']) {
     const r = R[id]; if (!r) continue;
@@ -649,7 +661,7 @@ function render() {
   const rec = compute({});            // the recommended stack
   const R = compute(state.sel);       // the stack with the user's choices
   LAST = R;
-  const coop = state.ptype === 'indie-coop';
+  const coop = playerHosted();
   const notes = strengths();
   const out = [];
   for (const L of D.layers) {
@@ -658,7 +670,7 @@ function render() {
     if (L.id === 'T') {
       const n = R.N && R.N.pick;
       const opts = n ? (D.transports || []).filter(o => o.n === n.s.name) : [];
-      html += r.pick ? '' : `<p class="meta">Transports and relays are chosen inside the networking solution${coop ? '; the co-op game needs a relay because one player hosts the game' : ''}.</p>`;
+      html += r.pick ? '' : `<p class="meta">Transports and relays are chosen inside the networking solution${coop ? '; the game needs a relay because one player hosts it' : ''}.</p>`;
       const cls = s => /not possible/.test(s) ? 'none' : /^built in|^official add-on or sample$/.test(s) ? 'ok' : 'warn';
       const T = R.Tsel || {}, recT = (rec.stack.n && rec.stack.n.s.name === n.s.name ? rec.Tsel : null) || {};
       const isMine = (x, kind) => kind === 'transport' ? T.t === x : !!(T.relay && T.relay.name === x.opt);
@@ -667,7 +679,7 @@ function render() {
       const curRelay = T.relay && relayRow(n, T.relay.name);
       const coopBlocked = x => coop && !tOpts(n, 'relay').some(o => usable(o) && relayFits(o, x));
       const rowAttr = (x, kind) => { if (!usable(x)) return '';
-        if (kind === 'transport' && coopBlocked(x)) return ` class="trblocked" data-tip="The co-op game needs a relay, and no relay of ${esc(n.s.name)} runs on this transport."`; const key = kind === 'transport' ? 'Tt' : 'Tr'; const on = state.sel[key] === x.opt; return ` class="pickable${isMine(x, kind) ? ' trmine' : ''}" tabindex="0" role="button" data-sel="${key}|${on ? '' : esc(x.opt)}" data-tip="${on ? 'Click to go back to the recommended option' : 'Click to use this option in your stack'}"`; };
+        if (kind === 'transport' && coopBlocked(x)) return ` class="trblocked" data-tip="A player hosts the game, so it needs a relay, and no relay of ${esc(n.s.name)} runs on this transport."`; const key = kind === 'transport' ? 'Tt' : 'Tr'; const on = state.sel[key] === x.opt; return ` class="pickable${isMine(x, kind) ? ' trmine' : ''}" tabindex="0" role="button" data-sel="${key}|${on ? '' : esc(x.opt)}" data-tip="${on ? 'Click to go back to the recommended option' : 'Click to use this option in your stack'}"`; };
       const plRow = kind => kind === 'transport' && T.t && T.t.plugin ? `<tr class="trmine"><td>${esc(T.t.opt)}${(recT.t && recT.t.plugin && recT.t.opt === T.t.opt) ? ' <span class="badge b-rec">★</span>' : ''}${state.sel.Tr ? ' <span class="badge b-mine">✓</span>' : ''}<div class="meta">transport plug-in of ${esc(T.t.relay)}; it replaces the transports below</div></td><td class="num">–</td><td></td></tr>` : '';
       const tab = (kind, title) => { const o = opts.filter(x => x.kind === kind); return o.length ? `<table class="tr"><tr><th>${tip(title, TIPS.type[kind === 'transport' ? 'T-a' : 'T-b'])}</th><th class="num">${tip('Added round-trip time', 'Measured extra delay of a message to the server and back, compared with the default transport of this networking solution. A minus sign means faster; – means not measured.')}</th><th>${tip('Support', 'How the option is provided: built in, by the vendor as an add-on or sample, by a third party, or with your own code.')}</th></tr>` + plRow(kind) + o.map(x =>
         `<tr${rowAttr(x, kind)}><td>${esc(x.opt)}${badge(x, kind)}${x.note ? ` <span class="meta">(${esc(x.note)})</span>` : ''}${kind === 'relay' && x.via && usable(x) ? `<div class="meta">${plugin(x) ? 'own transport: ' + esc(plugin(x)) : 'runs on ' + esc(x.via)}</div>` : ''}${kind === 'transport' && curRelay && !relayFits(curRelay, x) && !coopBlocked(x) ? `<div class="meta">not with ${esc(curRelay.opt)}; choosing it ${coop ? 'switches the relay' : 'removes the relay'}</div>` : ''}</td><td class="num">${x.rtt === null || x.rtt === undefined ? '–' : x.rtt === 0 && kind === 'transport' ? tip('baseline', 'The default transport; the delays of the other options are compared with it.') : (x.rtt > 0 ? '+' : '−') + Math.abs(x.rtt) + ' ms'}</td><td class="${cls(String(x.support))}">${tip(esc(x.support), supportTip(x.support))}</td></tr>`).join('') + '</table>' : ''; };
@@ -675,7 +687,7 @@ function render() {
         : `<p class="meta">No transport or relay options recorded for ${esc(n.s.name)}.</p>`;
       if (!r.pick) { out.push(html + '</section>'); continue; }
     }
-    if (r.coop) { out.push(html + `<p class="meta">Not needed: the co-op game is hosted by one of the players and connected through a relay.</p></section>`); continue; }
+    if (r.coop) { out.push(html + `<p class="meta">Not needed: one of the players hosts the game, and the others connect through a relay or P2P (Game servers, under Project).</p></section>`); continue; }
     if (L.id === 'N') html += netCostNote();
     if (r.forcedBy && r.missing) html += `<p class="none">${esc(r.forcedBy)} needs its own part in this layer, but that part was removed by a filter.</p>`;
     else if (!r.pick) html += `<p class="none">No solution in this layer passes the selected filters.</p>`;

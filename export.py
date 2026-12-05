@@ -81,7 +81,7 @@ def ahp_types(wb):
 
 
 def cost_model(path):
-    """Revenue per MAU inputs (DAU/MAU per project type) and relay costs per MAU (co-op) from Cost model.xlsx."""
+    """Revenue per MAU inputs (DAU/MAU per project type) and relay costs per MAU (co-op, and per project type) from Cost model.xlsx."""
     wb = load_workbook(path, data_only=True)
     ws = wb['Profiles']; head = [c.value for c in ws[1]]
     dau = next(r for r in ws.iter_rows(values_only=True) if r[0] == 'DAU / MAU')
@@ -91,7 +91,17 @@ def cost_model(path):
     relay = {}
     for r in list(wb['Relay costs (co-op)'].iter_rows(values_only=True))[1:]:
         if r[0]: relay[r[0]] = {'1k': (r[1] or 0) / 1000, '10k': (r[2] or 0) / 10000, '100k': (r[3] or 0) / 100000}
-    return revenue, relay
+    # relay costs per project type (a team can choose a player-hosted game for any type); default = mean of the four types
+    COSTTYPE = {'co-op': 'indie-coop', 'shooter': 'comp-shooter', 'mobile': 'mobile-f2p', 'mmo': 'mmo-world'}
+    by = {}
+    if 'Relay costs (by type)' in wb.sheetnames:
+        for r in list(wb['Relay costs (by type)'].iter_rows(values_only=True))[1:]:
+            if r[0] and r[1] in COSTTYPE:
+                by.setdefault(COSTTYPE[r[1]], {})[r[0]] = {'1k': (r[2] or 0) / 1000, '10k': (r[3] or 0) / 10000, '100k': (r[4] or 0) / 100000}
+        if by:
+            names = list(next(iter(by.values())).keys())
+            by['default'] = {n: {k: sum(by[t][n][k] for t in by if t != 'default') / 4 for k in ('1k', '10k', '100k')} for n in names}
+    return revenue, relay, by
 
 
 def main(sol_path, out_dir, cost_path=None):
@@ -153,7 +163,7 @@ def main(sol_path, out_dir, cost_path=None):
     base['transports'] = tro
     base['solutions'], base['projectTypes'] = sols, types
     if cost_path:
-        base['revenue'], base['relayCost'] = cost_model(cost_path)
+        base['revenue'], base['relayCost'], base['relayCostByType'] = cost_model(cost_path)
     base['meta'].update({'generated': datetime.date.today().isoformat(), 'sample': False, 'note': ''})
     out = os.path.join(out_dir, 'data.json')
     json.dump(base, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
