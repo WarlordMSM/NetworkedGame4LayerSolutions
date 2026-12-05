@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Online services for multiplayer Unity games - decision framework",
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "sample": false,
   "note": ""
  },
@@ -300,7 +300,8 @@
     "Prediction",
     "Rollback",
     "Lag compensation",
-    "Interest management"
+    "Interest management",
+    "Host migration"
    ]
   },
   {
@@ -2758,7 +2759,8 @@
     "netcode": [
      "Prediction",
      "Lag compensation",
-     "Interest management"
+     "Interest management",
+     "Host migration"
     ],
     "scale": 1,
     "hosting": [
