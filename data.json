@@ -298,7 +298,6 @@
    ],
    "options": [
     "Prediction",
-    "Rollback",
     "Lag compensation",
     "Interest management",
     "Host migration"
