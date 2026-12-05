@@ -4189,6 +4189,7 @@
     ],
     "lanPlay": true,
     "serverAuthority": true,
+    "netcode": [],
     "hosting": [
      "Managed",
      "Self-hosted"

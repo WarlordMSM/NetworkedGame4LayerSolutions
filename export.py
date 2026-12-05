@@ -26,11 +26,12 @@ from openpyxl import load_workbook
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')
 LISTS = {'topology', 'hosting', 'platforms', 'exit', 'netcode', 'backend', 'languages', 'ownStack'}
 BOOLS = {'lanPlay', 'serverAuthority', 'euData'}
-# Revenue per MAU and month, [lower case, successful game] (Section 3.5, decisions 2026-12-03): PC types = median of Steam games per type
-# (Gamalytic lifetime revenue / SteamCharts player-months, lower- and main-case profile of the type; data/Steam revenue check.xlsx);
-# mobile: ARPDAU incl. ads, median $0.043 and upper quartile $0.1844 (GameAnalytics, Oct 2026) x DAU/MAU 7.98% x 30.
-REV_PC = {'indie-coop': [0.45, 1.24], 'comp-shooter': [0.29, 0.79], 'mmo-world': [1.04, 1.55]}
-REV_MOBILE = [round(0.043 * 0.0798 * 30, 4), round(0.1844 * 0.0798 * 30, 4)]
+# Revenue per MAU and month, [typical game, successful game] (Section 3.5, decisions 2026-12-03, option B): PC types = Steam games per type
+# (Gamalytic lifetime revenue / SteamCharts player-months, median playtime profile of the type for both cases); typical = median game,
+# successful = upper-quartile game (data/Steam revenue check.xlsx, sheet Per type). Mobile: ARPDAU incl. ads x DAU/MAU x 30:
+# typical = median $0.043 x 5.86%, successful = upper quartile $0.1844 x 7.98% (GameAnalytics, Oct 2026).
+REV_PC = {'indie-coop': [0.45, 0.57], 'comp-shooter': [0.29, 0.39], 'mmo-world': [1.04, 1.79]}
+REV_MOBILE = [round(0.043 * 0.0586 * 30, 4), round(0.1844 * 0.0798 * 30, 4)]
 PROFILE_IDS = {'Indie co-op': 'indie-coop', 'Competitive shooter': 'comp-shooter', 'Mobile free-to-play': 'mobile-f2p',
                'MMO-scale persistent world': 'mmo-world', 'Default (mean of the four)': 'default'}
 
@@ -44,6 +45,8 @@ def rows(ws):
 
 
 def as_list(v):
+    # 'none' = checked and nothing offered (an empty list), unlike an empty cell (not documented)
+    if isinstance(v, str) and v.strip().lower() == 'none': return []
     return [x.strip() for x in str(v).split(';') if x.strip()] if v not in (None, '') else None
 
 
@@ -95,6 +98,20 @@ def main(sol_path, out_dir, cost_path=None):
     base = json.load(open(TEMPLATE, encoding='utf-8'))
     wb = load_workbook(sol_path, data_only=True)
     props = {(r['Solution'], r['Layer']): r for r in rows(wb['Properties']) if r.get('Layer') in ('N', 'T', 'H', 'B')}
+    # R3 traceability: every criterion behind a score with value, score, basis (test / document / judgment), source and check date
+    lut = {'basis': [], 'source': [], 'checked': []}
+    def ix(kind, v):
+        v = str(v or ''); L = lut[kind]
+        if v not in L: L.append(v)
+        return L.index(v)
+    trace = {}
+    if 'Trace' in wb.sheetnames:
+        for t in rows(wb['Trace']):
+            if t.get('Layer') not in ('N', 'H', 'B') or not t.get('Criterion'): continue
+            sc = t.get('Score 0-3')
+            trace.setdefault((t['Solution'], t['Layer']), []).append(
+                [int(str(t['Dimension'])[1:]), t['Criterion'], str(t.get('Value') or ''), None if sc in (None, '', 'not documented') else float(sc),
+                 ix('basis', t.get('Basis')), ix('source', t.get('Source')), ix('checked', t.get('Checked')), str(t.get('Note') or '')])
     sols = []
     for i, r in enumerate([x for x in rows(wb['Scores']) if x.get('Layer') in ('N', 'T', 'H', 'B')], 1):
         key = (r['Solution'], r['Layer'])
@@ -116,7 +133,7 @@ def main(sol_path, out_dir, cost_path=None):
         scores = {str(d): float(r[f'D{d}']) for d in range(1, 10) if r.get(f'D{d}') not in (None, '')}
         sols.append({'id': f's{i}', 'name': r['Solution'], 'layer': r['Layer'], 'type': r['Type'],
                      'scores': scores, 'notDocumented': int(r.get('Not documented') or 0), 'criteriaScored': int(r.get('Criteria scored') or 0),
-                     'props': pr, 'why': r.get('Why') or ''})
+                     'props': pr, 'why': r.get('Why') or '', 'trace': trace.get(key, [])})
     types = ahp_types(load_workbook(sol_path))
     # compatibility pairs (Section 4.5): relay options of a netcode and backend-host pairs
     comp = []
@@ -127,6 +144,7 @@ def main(sol_path, out_dir, cost_path=None):
         st = {'official': 'ok', 'works (kind not stated)': 'ok', 'community or own code': 'own code', 'not possible': 'no', 'not documented': 'not documented'}.get(str(r.get('Status') or ''), 'not checked')
         comp.append({'a': r['Solution A'], 'b': r['Solution B'], 'kind': kind, 'status': st})
     base['compat'] = comp
+    base['traceKeys'] = lut
     # transport and relay options per networking solution (Table 4.4)
     tro = []
     for r in rows(load_workbook(sol_path, data_only=True)['Transport options']):
